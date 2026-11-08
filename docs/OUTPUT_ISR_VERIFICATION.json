@@ -1,0 +1,96 @@
+{
+  "checked_at": "2026-11-08T18:49:42.733685+00:00",
+  "scope": "ELF/disassembly inspection; GPIO timing is a separate physical test",
+  "devices": [
+    {
+      "device": "blind-01",
+      "elf_sha256": "1327ff68b33ee002aa8633928bba4def0b1ed7c727677af38ca0859b60971add",
+      "section": ".iram0.text",
+      "address": "0x40380eda",
+      "bytes": 238,
+      "direct_calls": [
+        {
+          "address": "0x40380318",
+          "symbol": "esp_timer_get_time"
+        },
+        {
+          "address": "0x40380318",
+          "symbol": "esp_timer_get_time"
+        },
+        {
+          "address": "0x40385780",
+          "symbol": "vPortEnterCritical"
+        },
+        {
+          "address": "0x403857ae",
+          "symbol": "vPortExitCritical"
+        },
+        {
+          "address": "0x40380318",
+          "symbol": "esp_timer_get_time"
+        }
+      ],
+      "iram_rom_calls_only": true
+    },
+    {
+      "device": "blind-02",
+      "elf_sha256": "cd0d4e22bdd2f6df451497f4485e349554852679a87f3561421154c24783afc9",
+      "section": ".iram0.text",
+      "address": "0x40380eda",
+      "bytes": 238,
+      "direct_calls": [
+        {
+          "address": "0x40380318",
+          "symbol": "esp_timer_get_time"
+        },
+        {
+          "address": "0x40380318",
+          "symbol": "esp_timer_get_time"
+        },
+        {
+          "address": "0x40385780",
+          "symbol": "vPortEnterCritical"
+        },
+        {
+          "address": "0x403857ae",
+          "symbol": "vPortExitCritical"
+        },
+        {
+          "address": "0x40380318",
+          "symbol": "esp_timer_get_time"
+        }
+      ],
+      "iram_rom_calls_only": true
+    },
+    {
+      "device": "blind-03",
+      "elf_sha256": "a13c30ed754c5b582934f0093f1151a07ecc55479dec6f8d79d3971b943147ec",
+      "section": ".iram0.text",
+      "address": "0x40380eda",
+      "bytes": 238,
+      "direct_calls": [
+        {
+          "address": "0x40380318",
+          "symbol": "esp_timer_get_time"
+        },
+        {
+          "address": "0x40380318",
+          "symbol": "esp_timer_get_time"
+        },
+        {
+          "address": "0x40385780",
+          "symbol": "vPortEnterCritical"
+        },
+        {
+          "address": "0x403857ae",
+          "symbol": "vPortExitCritical"
+        },
+        {
+          "address": "0x40380318",
+          "symbol": "esp_timer_get_time"
+        }
+      ],
+      "iram_rom_calls_only": true
+    }
+  ]
+}

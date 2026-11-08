@@ -1,0 +1,5 @@
+substitutions:
+  device_id: blind-03
+  friendly_name: Ролета 3
+packages:
+  base: !include ../base/roller.yaml

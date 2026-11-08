@@ -1,0 +1,375 @@
+{
+  "checked_at": "2026-11-08T19:20:19.088783+00:00",
+  "firmware_version": "1.0.17",
+  "conditions": "One real ESP32-C3 SuperMini, COM12, USB only; no driver, motor, buttons or external 12 V",
+  "same_local_web_password_in_all_three_images": true,
+  "unique_device_and_ota_credentials": true,
+  "source_sha256": "f386d64f9e83d3e19c96e9e7407af22a41dcdf7a3550e02c6ca7d5d54b6c3491",
+  "artifacts": {
+    "blind-01": {
+      "elf_sha256": "1327ff68b33ee002aa8633928bba4def0b1ed7c727677af38ca0859b60971add",
+      "app_bytes": 1186656
+    },
+    "blind-02": {
+      "elf_sha256": "cd0d4e22bdd2f6df451497f4485e349554852679a87f3561421154c24783afc9",
+      "app_bytes": 1186672
+    },
+    "blind-03": {
+      "elf_sha256": "a13c30ed754c5b582934f0093f1151a07ecc55479dec6f8d79d3971b943147ec",
+      "app_bytes": 1186672
+    }
+  },
+  "software_tests": {
+    "core_scenarios": 700,
+    "protocol": 10,
+    "api": 47,
+    "bot": 27,
+    "dashboard": 11,
+    "openapi_operations": 36
+  },
+  "integration": {
+    "checked_at": "2026-11-08T19:10:57.475Z",
+    "checks": {
+      "bot_blinds_voice_and_temperature_fix": true,
+      "all_dashboard_assets_match": true,
+      "voice_proxy_reaches_audio_validation": true,
+      "live_direct_sensor_and_daily_extrema_answers": true,
+      "real_blind_still_online": true
+    },
+    "workers": [
+      {
+        "name": "smart-home-api-v2",
+        "created_on": "2026-11-08T16:15:33.687194Z",
+        "versions": [
+          {
+            "version_id": "d8caac7c-8678-4064-a5e5-1dc63efa63cf",
+            "percentage": 100
+          }
+        ]
+      },
+      {
+        "name": "home-monitor-bot",
+        "created_on": "2026-11-08T18:59:20.686722Z",
+        "versions": [
+          {
+            "version_id": "a6ab1fe7-fc7e-4397-bdbf-21f15976cff4",
+            "percentage": 100
+          }
+        ]
+      },
+      {
+        "name": "home-monitor-dashboard",
+        "created_on": "2026-11-08T16:11:54.231176Z",
+        "versions": [
+          {
+            "version_id": "ff40e5e6-0de9-4635-9072-104750684b9e",
+            "percentage": 100
+          }
+        ]
+      }
+    ],
+    "assets": [
+      {
+        "path": "/index.html",
+        "bytes": 34267,
+        "exact_match": true
+      },
+      {
+        "path": "/js/dashboard.js",
+        "bytes": 130818,
+        "exact_match": true
+      },
+      {
+        "path": "/js/blinds.js",
+        "bytes": 54979,
+        "exact_match": true
+      },
+      {
+        "path": "/css/blinds.css",
+        "bytes": 5486,
+        "exact_match": true
+      },
+      {
+        "path": "/js/voice.js",
+        "bytes": 13596,
+        "exact_match": true
+      },
+      {
+        "path": "/css/dashboard.css",
+        "bytes": 91786,
+        "exact_match": true
+      }
+    ],
+    "google_tts_configured": false,
+    "bot_crons": [
+      "* * * * *",
+      "*/5 * * * *"
+    ],
+    "blind": {
+      "id": "blind-01",
+      "connectivity": "online",
+      "boot_id": "f46b0290-a01d-4553-8486-b9c821602161",
+      "firmware": "1.0.17"
+    }
+  },
+  "soak_at_report_time": {
+    "status": "running",
+    "pid": 40656,
+    "device": "blind-01",
+    "firmware_version": "1.0.17",
+    "firmware_elf_sha256": "1327ff68b33ee002aa8633928bba4def0b1ed7c727677af38ca0859b60971add",
+    "started_at": "2026-11-08T19:15:10.140192+00:00",
+    "planned_hours": 8.0,
+    "sample_interval_s": 30,
+    "successful_samples": 6,
+    "read_errors": 5,
+    "host_observation_gaps": 0,
+    "unexpected_boots": 0,
+    "stale_snapshots": 0,
+    "elapsed_s": 306.0,
+    "conditions": "USB only; no motor or physical output timing measurement",
+    "updated_at": "2026-11-08T19:20:16.133357+00:00",
+    "initial_boot_id": "f46b0290-a01d-4553-8486-b9c821602161"
+  },
+  "physical_pending": [
+    "GPIO/reset/STOP oscilloscope timing",
+    "driver and motor wiring/directions/buttons",
+    "Mini360 measured 3.3 V and 12 V/1 A current capability",
+    "NVS controlled power cuts and brownout",
+    "calibration and actual position error",
+    "20 real cycles per blind",
+    "24-hour installed motor system run",
+    "physical boards blind-02 and blind-03"
+  ],
+  "limits": [
+    "HTTP acceptance required a repeated full run after one POST timeout; successful run recorded five read retries",
+    "Cloud STOP roundtrip is an application observation, not a physical GPIO latency",
+    "ISR counters in each state describe that boot, not all earlier flash/update periods",
+    "USB soak is still running; its snapshot is not an eight-hour pass; read timeouts are recorded and LAN stability remains unresolved",
+    "Google TTS key is not configured; browser speech fallback remains available"
+  ],
+  "password": {
+    "checked_at": "2026-11-08T18:59:51.056849+00:00",
+    "checks": {
+      "new_web_credential_accepted": true,
+      "retired_web_credential_rejected": true,
+      "wifi_persisted_without_reprovisioning": true,
+      "ota_and_device_credentials_preserved": true
+    },
+    "state": {
+      "device_id": "blind-01",
+      "boot_id": "f46b0290-a01d-4553-8486-b9c821602161",
+      "firmware_version": "1.0.17",
+      "firmware_elf_sha256": "1327ff68b33ee002aa8633928bba4def0b1ed7c727677af38ca0859b60971add",
+      "boot_healthy": true,
+      "storage_verified": true,
+      "clock_valid": true,
+      "provisioning_active": false,
+      "state": "idle",
+      "moving": false,
+      "position_pct": null,
+      "uptime_ms": 114752
+    }
+  },
+  "lan": {
+    "checked_at": "2026-11-08T19:05:36.870921+00:00",
+    "host": "192.168.0.99",
+    "read_retries": 5,
+    "conditions": "USB only, no driver/motor/buttons",
+    "checks": {
+      "full_elf_identity": true,
+      "storage_clock_and_boot_health": true,
+      "digest_required": true,
+      "http_ota_stock_cover_and_url_wifi_blocked": true,
+      "method_and_csrf_gates": true,
+      "self_contained_local_ui": true,
+      "service_requires_physical_presence": true,
+      "uncalibrated_motion_rejected": true,
+      "stop_accepted_without_motion": true,
+      "local_action_status_202": true
+    },
+    "state": {
+      "device_id": "blind-01",
+      "boot_id": "f46b0290-a01d-4553-8486-b9c821602161",
+      "firmware_version": "1.0.17",
+      "firmware_elf_sha256": "1327ff68b33ee002aa8633928bba4def0b1ed7c727677af38ca0859b60971add",
+      "uptime_ms": 459396,
+      "state": "idle",
+      "moving": false,
+      "position_pct": null,
+      "position_quality": "unknown",
+      "calibration_valid": false,
+      "config_revision": 1,
+      "boot_healthy": true,
+      "storage_verified": true,
+      "clock_valid": true,
+      "provisioning_active": false,
+      "guard_loop_max_gap_ms": 2392,
+      "guard_loop_max_gap_at_ms": 419833,
+      "guard_loop_max_work_ms": 42,
+      "guard_loop_slowest_work": "state_publish",
+      "output_guard_started": true,
+      "output_guard_samples": 91863,
+      "output_guard_max_gap_ms": 5,
+      "output_guard_max_work_us": 3,
+      "output_guard_heartbeat_limit_ms": 30,
+      "output_guard_dispatch": "iram_isr"
+    }
+  },
+  "cloud": {
+    "checked_at": "2026-11-08T19:05:59.121Z",
+    "device": "blind-01",
+    "conditions": "USB only, no driver/motor/buttons",
+    "checks": {
+      "real_board_online": true,
+      "exact_elf_and_healthy_boot": true,
+      "private_local_fields_filtered": true,
+      "real_wss_stop_ack": true,
+      "same_idempotency_command": true,
+      "changed_payload_conflict": true,
+      "manual_pause_cleared_on_real_board": true
+    },
+    "command": {
+      "id": "4322c13b-a468-4156-8ae6-4680ba397d6c",
+      "status": "completed",
+      "code": "motor_disabled",
+      "observed_roundtrip_ms": 5070
+    },
+    "state": {
+      "device_id": "blind-01",
+      "boot_id": "f46b0290-a01d-4553-8486-b9c821602161",
+      "firmware_version": "1.0.17",
+      "firmware_elf_sha256": "1327ff68b33ee002aa8633928bba4def0b1ed7c727677af38ca0859b60971add",
+      "boot_healthy": true,
+      "storage_verified": true,
+      "clock_valid": true,
+      "uptime_ms": 469100,
+      "state": "idle",
+      "moving": false,
+      "position_quality": "unknown",
+      "position_pct": null,
+      "guard_loop_max_gap_ms": 2392,
+      "guard_loop_max_gap_at_ms": 419833,
+      "guard_loop_max_work_ms": 42,
+      "guard_loop_slowest_work": "state_publish",
+      "output_guard_started": true,
+      "output_guard_samples": 93804,
+      "output_guard_max_gap_ms": 5,
+      "output_guard_max_work_us": 3,
+      "output_guard_heartbeat_limit_ms": 30,
+      "output_guard_dispatch": "iram_isr"
+    },
+    "devices": [
+      {
+        "id": "blind-01",
+        "connectivity": "online",
+        "boot_id": "f46b0290-a01d-4553-8486-b9c821602161",
+        "position_quality": "unknown"
+      },
+      {
+        "id": "blind-02",
+        "connectivity": "offline",
+        "boot_id": null,
+        "position_quality": "unknown"
+      },
+      {
+        "id": "blind-03",
+        "connectivity": "offline",
+        "boot_id": null,
+        "position_quality": "unknown"
+      }
+    ],
+    "physical_output_latency_measured": false
+  },
+  "ota_recovery": {
+    "checked_at": "2026-11-08T18:54:38.056185+00:00",
+    "firmware_version": "1.0.17",
+    "device": "blind-01",
+    "conditions": "USB only, no driver/motor/buttons",
+    "checks": {
+      "invalid_auth_rejected_without_reboot_or_motor_change": true,
+      "corrupt_image_rejected_by_device": true,
+      "automatic_reboot_same_good_image": true,
+      "network_and_storage_recovered": true,
+      "valid_image_restored_to_inactive_slot": true,
+      "restored_ota_new_healthy_boot": true
+    },
+    "bad_image_sha256": "7ca87a28603ff1527c0ab5c7f8dce394c2bb8247f630c413f6727ab1eedab3cf",
+    "ota_statuses": {
+      "invalid_auth": 1,
+      "corrupt": 1,
+      "restore": 0
+    },
+    "boot_ids": {
+      "before": "10339009-39ea-4b18-93e9-dce6958d0051",
+      "after_rejected_image": "cc580b39-02cf-44c7-b85c-d78a1d0a69d3",
+      "after_valid_restore": "cf0c0860-0853-474d-8e31-aa917ac66f5d"
+    },
+    "corrupt_upload_to_healthy_recovery_s": 97.92,
+    "state": {
+      "device_id": "blind-01",
+      "boot_id": "cf0c0860-0853-474d-8e31-aa917ac66f5d",
+      "firmware_version": "1.0.17",
+      "firmware_elf_sha256": "1327ff68b33ee002aa8633928bba4def0b1ed7c727677af38ca0859b60971add",
+      "boot_healthy": true,
+      "storage_verified": true,
+      "clock_valid": true,
+      "state": "idle",
+      "moving": false,
+      "position_pct": null,
+      "position_quality": "unknown",
+      "config_revision": 1,
+      "uptime_ms": 68972,
+      "output_guard_dispatch": "iram_isr",
+      "output_guard_heartbeat_limit_ms": 30,
+      "output_guard_max_gap_ms": 5,
+      "output_guard_max_work_us": 3
+    },
+    "physical_output_latency_measured": false
+  },
+  "rollback": {
+    "checked_at": "2026-11-08T18:59:06.860405+00:00",
+    "firmware_version": "1.0.17",
+    "conditions": "USB only, no driver/motor/buttons",
+    "probe_sha256": "e23ad83396f0546944bffddccba978d3dcc6e982396da2a2071020e8233b1db1",
+    "checks": {
+      "probe_was_pending_verify": true,
+      "probe_did_not_confirm_health": true,
+      "bootloader_returned_exact_good_image": true,
+      "wifi_and_config_preserved": true,
+      "probe_replaced_with_valid_image": true
+    },
+    "boot_ids": {
+      "before": "cf0c0860-0853-474d-8e31-aa917ac66f5d",
+      "after_rollback": "6d2bd11c-5ed9-4bdf-b359-b8efde957a97",
+      "after_valid_restore": "f46b0290-a01d-4553-8486-b9c821602161"
+    },
+    "state": {
+      "device_id": "blind-01",
+      "firmware_version": "1.0.17",
+      "firmware_elf_sha256": "1327ff68b33ee002aa8633928bba4def0b1ed7c727677af38ca0859b60971add",
+      "boot_id": "f46b0290-a01d-4553-8486-b9c821602161",
+      "boot_healthy": true,
+      "storage_verified": true,
+      "clock_valid": true,
+      "state": "idle",
+      "moving": false,
+      "position_pct": null,
+      "config_revision": 1
+    }
+  },
+  "installer": {
+    "checked_at": "2026-11-08T19:06:00.059844+00:00",
+    "device": "blind-01",
+    "firmware_version": "1.0.17",
+    "firmware_elf_sha256": "1327ff68b33ee002aa8633928bba4def0b1ed7c727677af38ca0859b60971add",
+    "checks": {
+      "valid_package": true,
+      "corruption_rejected_before_hardware": true,
+      "foreign_chip_rejected_with_matching_checksum": true,
+      "wrong_device_manifest_rejected": true
+    },
+    "hardware_touched": false,
+    "bad_images_uploaded": 0
+  }
+}

@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="uk">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>TarON · Ролета</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font: 16px system-ui;
+      background: #101820;
+      color: #e8f2f4;
+    }
+    body {
+      max-width: 800px;
+      margin: auto;
+      padding: 22px;
+    }
+    h1 {
+      color: #67dbc1;
+    }
+    section {
+      background: #1a2935;
+      padding: 18px;
+      border-radius: 16px;
+      margin: 16px 0;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      padding: 12px;
+      border-radius: 9px;
+      border: 1px solid #526875;
+      margin: 5px;
+    }
+    button {
+      background: #255764;
+      color: white;
+      cursor: pointer;
+      touch-action: none;
+    }
+    button:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+    .stop {
+      background: #a12f46;
+      font-weight: bold;
+    }
+    label {
+      display: block;
+      margin: 12px 0;
+    }
+    input[type="range"] {
+      width: 85%;
+    }
+    small {
+      color: #abc4cd;
+    }
+    .bad {
+      color: #ffacac;
+    }
+    .good {
+      color: #70e3b7;
+    }
+    #message {
+      min-height: 1.5em;
+    }
+    output {
+      font-size: 2em;
+    }
+    details {
+      margin-top: 15px;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    a {
+      color: #78d6ec;
+    }
+  </style>
+  <h1>TarON · Ролета</h1>
+  <p id="identity"></p>
+  <p id="message" role="status" aria-live="polite"></p>
+  <section>
+    <output id="position">—</output>
+    <p id="status"></p>
+    <div class="row">
+      <button data-action="open">↑ Відкрити</button
+      ><button class="stop" data-action="stop">■ СТОП</button
+      ><button data-action="close">↓ Закрити</button>
+    </div>
+    <label
+      >Задана позиція <span id="target">50</span>%<input
+        id="slider"
+        type="range"
+        min="0"
+        max="100"
+        value="50"
+        aria-label="Задана позиція" /></label
+    ><small
+      >0% — закрито, 100% — відкрито. Позиція є часовою оцінкою, датчика
+      положення немає.</small
+    >
+  </section>
+  <section>
+    <h2>Калібрування і відновлення позиції</h2>
+    <p>
+      Будьте біля ролети. Одночасно утримуйте обидві фізичні кнопки 3 секунди.
+      Це зупиняє мотор і дозволяє почати сервіс протягом хвилини.
+    </p>
+    <p id="presence"></p>
+    <button id="start">Повне калібрування</button
+    ><button id="reference">Підтвердити опорну точку</button>
+    <p id="stage"></p>
+    <p id="samples"></p>
+    <div id="service" hidden>
+      <p>
+        Рух під час вимірювання триває тільки поки утримується кнопка.
+        Відпустіть її точно в кінцевій точці. Для нового повного калібрування
+        потрібні 3 проходи в кожен бік.
+      </p>
+      <div class="row">
+        <button id="jog-up">Крок ↑</button><button id="jog-down">Крок ↓</button
+        ><button id="mark-closed">Це повністю закрито</button
+        ><button id="mark-open">Це повністю відкрито</button>
+      </div>
+      <div class="row">
+        <button id="measure-open">Утримувати: вимір відкрити ↑</button
+        ><button id="measure-close">Утримувати: вимір закрити ↓</button>
+      </div>
+      <div id="verify" hidden>
+        <p>
+          Перевірте хід вгору 25 → 50 → 75 → 100%, потім вниз 75 → 50 → 25 → 0%.
+          Біля кожної точки перевірте реальне положення; похибка має бути не більше 5 відсоткових пунктів.
+        </p>
+        <div class="row">
+          <button data-verify="0">0%</button><button data-verify="25">25%</button
+          ><button data-verify="50">50%</button
+          ><button data-verify="75">75%</button
+          ><button data-verify="100">100%</button>
+        </div>
+        <label
+          ><input id="verified" type="checkbox" />Усі точки перевірено фізично,
+          похибка не перевищує 5%</label
+        ><button id="confirm">Підтвердити перевірку</button
+        ><button id="commit">Зберегти калібрування</button>
+      </div>
+      <button class="stop" id="abort">Зупинити й скасувати калібрування</button>
+    </div>
+  </section>
+  <section>
+    <h2>Налаштування</h2>
+    <form id="config">
+      <label
+        >Максимальний час мотора, мс<input
+          name="motor_max_on_ms"
+          type="number"
+          min="1000"
+          max="120000"
+          required /></label
+      ><label
+        >Пауза перед реверсом, мс<input
+          name="dead_time_ms"
+          type="number"
+          min="300"
+          max="2000"
+          required /></label
+      ><label
+        >Сервісний крок, мс<input
+          name="jog_step_ms"
+          type="number"
+          min="100"
+          max="1000"
+          required /></label
+      ><label
+        >Ручна пауза розкладу, хв<input
+          name="manual_override_minutes"
+          type="number"
+          min="0"
+          max="1440"
+          required /></label
+      ><label
+        >Інтервал публікації, мс<input
+          name="publish_interval_ms"
+          type="number"
+          min="500"
+          max="5000"
+          required /></label
+      ><label
+        ><input name="reverse_motor" type="checkbox" />Реверс мотора (скидає
+        калібрування)</label
+      ><label
+        ><input name="swap_buttons" type="checkbox" />Поміняти місцями
+        кнопки</label
+      ><label
+        ><input name="stop_on_link_loss" type="checkbox" />Зупиняти при втраті
+        зв'язку</label
+      ><label
+        ><input name="group_buttons" type="checkbox" />Передавати фізичні кнопки
+        в групове керування</label
+      ><small
+        >Збільшення граничного часу або реверс потребують підтвердження двома
+        фізичними кнопками. Wi-Fi і паролі не передаються через MQTT.</small
+      >
+      <p>
+        <button type="submit">Зберегти налаштування</button
+        ><button type="button" id="clear">Скинути помилку</button>
+      </p>
+    </form>
+    <details>
+      <summary>Змінити домашній Wi-Fi</summary>
+      <p>
+        Для зміни вже збереженої мережі підтвердьте присутність обома фізичними
+        кнопками. Для відкриття точки налаштування без доступу до мережі
+        утримуйте їх 8 секунд.
+      </p>
+      <form id="wifi-form">
+        <label
+          >Назва мережі (SSID)<input
+            id="wifi-ssid"
+            type="text"
+            maxlength="32"
+            autocomplete="off"
+            required
+        /></label>
+        <label
+          >Пароль Wi-Fi<input
+            id="wifi-password"
+            type="password"
+            maxlength="63"
+            autocomplete="new-password"
+        /></label>
+        <button type="submit">Зберегти й підключитися</button>
+      </form>
+    </details>
+    <details>
+      <summary>Технічний стан</summary>
+      <pre id="technical"></pre>
+    </details>
+  </section>
+  <script>
+    "use strict";
+    let state,
+      seq = 0,
+      renewTimer,
+      holding = false,
+      polling = false,
+      configured = false,
+      sliderTimer,
+      holdType = "measure_stop",
+      renewStarted = 0,
+      renewBusy = false,
+      startPromise = Promise.resolve();
+    const $ = (id) => document.getElementById(id),
+      errors = {
+        busy: "Пристрій зайнятий",
+        updating: "Триває оновлення прошивки",
+        position_unknown: "Позиція невідома: підтвердьте опорну точку",
+        calibration_required: "Потрібне калібрування",
+        physical_presence_required: "Утримуйте обидві фізичні кнопки 3 секунди",
+        service_required: "Сервісний сеанс завершено",
+        service_lease_expired: "Дозвіл руху закінчився. Мотор зупинено",
+        invalid_step: "Дія недоступна на поточному кроці",
+        invalid_duration:
+          "Вимір занадто короткий або довгий. Почніть з опорної точки",
+        inconsistent_times:
+          "Розкид вимірів перевищує 10%. Калібрування скасовано",
+        verification_required:
+          "Спочатку перевірте всі чотири позиції й підтвердьте результат",
+        config_revision_conflict:
+          "Налаштування вже змінилися. Оновіть сторінку",
+        storage_error: "Помилка збереження. Старі налаштування збережені",
+        config_or_storage_error:
+          "Перевірте діапазони налаштувань; запис не підтверджений",
+        fault_active: "Активна помилка: огляньте механіку перед скиданням",
+        motion_timeout: "Перевищено граничний час мотора",
+          control_loop_stall: "Захист вимкнув мотор через затримку керування. Огляньте привід, утримайте обидві кнопки 3 с, відпустіть їх і скиньте помилку. Потім відновіть опорну точку.",
+      };
+    const stages = {
+      none: "Сервіс не розпочато",
+      reference:
+        "Крок 1: кроками встановіть повністю закриту позицію й підтвердьте її",
+      open_ready: "Утримуйте кнопку виміру відкривання до верхньої точки",
+      open_moving: "Вимірюється відкривання: відпустіть на верхній точці",
+      close_ready: "Утримуйте кнопку виміру закривання до нижньої точки",
+      close_moving: "Вимірюється закривання: відпустіть на нижній точці",
+      verify: "Перевірка 25 / 50 / 75 / 100%",
+      saved: "Дані збережені",
+      aborted: "Сервіс скасовано, попереднє калібрування відновлено",
+    };
+    function message(s, bad = false) {
+      $("message").textContent = s;
+      $("message").className = bad ? "bad" : "good";
+    }
+    async function send(type, extra = {}, wait = true) {
+      if (!state) throw Error("Немає зв’язку з контролером");
+      const body = { type, ...extra };
+      if (
+        ![
+          "service_begin",
+          "config",
+          "open",
+          "close",
+          "set_position",
+          "stop",
+          "clear_fault",
+          "wifi_config",
+        ].includes(type)
+      )
+        Object.assign(body, {
+          calibration_id: state.calibration_id,
+          service_lease_id: state.service_lease_id,
+        });
+      const r = await fetch("/taron/action", {
+        method: "POST",
+        headers: {
+          "X-TarON-CSRF": state.csrf,
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: new URLSearchParams({ payload: JSON.stringify(body) }),
+        signal: AbortSignal.timeout(2500),
+      });
+      if (!r.ok) throw Error("HTTP " + r.status);
+      const accepted = await r.json();
+      if (!wait) return;
+      for (let i = 0; i < 20; i++) {
+        await new Promise((r) => setTimeout(r, 150));
+        await refresh();
+        const result = state.operations.find(
+          (x) => x.id === accepted.request_id,
+        );
+        if (result) {
+          if (result.error) throw Error(errors[result.error] || result.error);
+          return;
+        }
+      }
+      throw Error(
+        "Результат не підтверджено. Перевірте стан; команда не повторюється автоматично",
+      );
+    }
+    async function run(type, extra) {
+      try {
+        await send(type, extra);
+        message("Дію підтверджено контролером");
+      } catch (e) {
+        message(e.message, true);
+      }
+    }
+    async function refresh() {
+      if (polling) return;
+      polling = true;
+      try {
+        const r = await fetch("/taron/state", {
+          cache: "no-store",
+          signal: AbortSignal.timeout(2500),
+        });
+        if (!r.ok) throw Error("HTTP " + r.status);
+        const next = await r.json();
+        if (state && state.boot_id !== next.boot_id) {
+          stopRenew();
+          seq = 0;
+          configured = false;
+          message("Контролер перезавантажився. Потрібна опорна точка", true);
+        }
+        state = next;
+        render();
+      } finally {
+        polling = false;
+      }
+    }
+    function render() {
+      $("identity").textContent = state.device_id + " · " + state.home_id;
+      $("position").textContent =
+        state.position_pct === null
+          ? "Позиція невідома"
+          : state.position_pct + "% ≈";
+      $("status").textContent =
+        state.state +
+        (state.fault !== "ok"
+          ? " · " + (errors[state.fault] || state.fault)
+          : "");
+      $("presence").textContent = state.physical_presence
+        ? "Фізичну присутність підтверджено"
+        : "Очікується підтвердження кнопками";
+      $("stage").textContent =
+        stages[state.calibration_stage] || state.calibration_stage;
+      $("samples").textContent =
+        "Виміри: відкрити " +
+        state.open_samples +
+        "/3 · закрити " +
+        state.close_samples +
+        "/3 · Перевірка обох напрямків: "+state.verification_step+"/8";
+      const active =
+        !!state.calibration_id &&
+        !["saved", "aborted"].includes(state.calibration_stage);
+      $("service").hidden = !active;
+      $("verify").hidden = state.calibration_stage !== "verify";
+      $("start").disabled = active || !state.physical_presence;
+      $("reference").disabled = $("start").disabled;
+      document
+        .querySelectorAll("[data-action]:not(.stop)")
+        .forEach(
+          (b) =>
+            (b.disabled =
+              state.moving ||
+              active ||
+              !state.calibration_valid ||
+              state.position_pct === null ||
+              state.state === "updating"),
+        );
+      $("slider").disabled =
+        state.moving || active || state.position_pct === null;
+      $("measure-open").disabled = !["open_ready", "open_moving"].includes(
+        state.calibration_stage,
+      );
+      $("measure-close").disabled = !["close_ready", "close_moving"].includes(
+        state.calibration_stage,
+      );
+      $("commit").disabled = !state.verification_confirmed || state.moving;
+      document.querySelectorAll("[data-verify]").forEach(b=>b.disabled=state.moving||+b.dataset.verify!==state.next_verification_target);
+      $("technical").textContent = JSON.stringify(
+        {
+          boot_id: state.boot_id,
+          config_revision: state.config_revision,
+          clock_valid: state.clock_valid,
+          open_ms: state.config.open_ms,
+          close_ms: state.config.close_ms,
+          firmware: state.firmware_version,
+        },
+        null,
+        2,
+      );
+      if (!configured) {
+        for (const [k, v] of Object.entries(state.config)) {
+          const i = $("config").elements.namedItem(k);
+          if (i) {
+            if (i.type === "checkbox") i.checked = v;
+            else i.value = v;
+          }
+        }
+        configured = true;
+      }
+    }
+    function stopRenew() {
+      clearInterval(renewTimer);
+      renewTimer = null;
+      holding = false;
+    }
+    function startRenew() {
+      stopRenew();
+      holding = true;
+      renewStarted = Date.now();
+      renewTimer = setInterval(async () => {
+        if (renewBusy) return;
+        renewBusy = true;
+        try {
+          await send("lease", { seq: ++seq }, false);
+        } catch {
+          release(true);
+        } finally {
+          renewBusy = false;
+        }
+      }, 200);
+    }
+    async function release(emergency = false) {
+      if (!holding) return;
+      const action = holdType;
+      stopRenew();
+      await startPromise.catch(() => {});
+      await run(emergency ? "stop" : action);
+    }
+    function hold(id, type, stopAction = "measure_stop", extra = {}) {
+      const b = $(id);
+      b.addEventListener("pointerdown", async (e) => {
+        if (b.disabled) return;
+        e.preventDefault();
+        b.setPointerCapture(e.pointerId);
+        startRenew();
+        holdType = stopAction;
+        try {
+          startPromise = send(type, extra);
+          await startPromise;
+        } catch (e) {
+          stopRenew();
+          message(e.message, true);
+        }
+      });
+      b.addEventListener("pointerup", () => release());
+      b.addEventListener("pointercancel", () => release(true));
+      b.addEventListener("lostpointercapture", () => {
+        if (holding) release(true);
+      });
+    }
+    hold("measure-open", "measure_open_start");
+    hold("measure-close", "measure_close_start");
+    document.querySelectorAll("[data-action]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          if (b.dataset.action === "stop") stopRenew();
+          run(b.dataset.action);
+        }),
+    );
+    document.querySelectorAll("[data-verify]").forEach(
+      (b) =>
+        (b.onclick = () => {
+          startRenew();
+          holdType = "jog_stop";
+          run("verify_target", { position_pct: +b.dataset.verify });
+        }),
+    );
+    $("start").onclick = () => run("service_begin", { reference_only: false });
+    $("reference").onclick = () =>
+      run("service_begin", { reference_only: true });
+    hold("jog-up", "jog_start", "jog_stop", { direction: "up" });
+    hold("jog-down", "jog_start", "jog_stop", { direction: "down" });
+    $("mark-closed").onclick = () => run("mark_closed");
+    $("mark-open").onclick = () => run("mark_open");
+    $("confirm").onclick = () =>
+      run("verify_confirm", { confirmed: $("verified").checked });
+    $("commit").onclick = async () => {
+      stopRenew();
+      await run("commit");
+    };
+    $("abort").onclick = () => {
+      stopRenew();
+      run("abort");
+    };
+    $("clear").onclick = () => run("clear_fault");
+    $("slider").oninput = (e) => ($("target").textContent = e.target.value);
+    $("slider").onchange = (e) => {
+      clearTimeout(sliderTimer);
+      const target = +e.target.value;
+      sliderTimer = setTimeout(
+        () => run("set_position", { position_pct: target }),
+        300,
+      );
+    };
+    $("config").onsubmit = async (e) => {
+      e.preventDefault();
+      const config = {};
+      for (const i of e.target.elements)
+        if (i.name)
+          config[i.name] = i.type === "checkbox" ? i.checked : +i.value;
+      await run("config", {
+        expected_config_revision: state.config_revision,
+        config,
+      });
+      configured = false;
+    };
+    $("wifi-form").onsubmit = async (e) => {
+      e.preventDefault();
+      await run("wifi_config", {
+        ssid: $("wifi-ssid").value,
+        password: $("wifi-password").value,
+      });
+      $("wifi-password").value = "";
+    };
+    function leave() {
+      if (holding) {
+        stopRenew();
+        send("stop", {}, false).catch(() => {});
+      }
+    }
+    window.addEventListener("blur", leave);
+    window.addEventListener("pagehide", leave);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) leave();
+    });
+    (async function poll() {
+      try {
+        await refresh();
+        if (
+          holding &&
+          state &&
+          !state.moving &&
+          Date.now() - renewStarted > 1800 &&
+          state.calibration_stage === "verify"
+        )
+          stopRenew();
+      } catch (e) {
+        message(
+          "Зв’язок з контролером втрачено. Сервісний рух зупиниться не пізніше ніж за 750 мс",
+          true,
+        );
+      }
+      setTimeout(poll, state?.moving ? 300 : 1000);
+    })();
+  </script>
+</html>

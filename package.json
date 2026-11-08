@@ -1,0 +1,15 @@
+{
+  "name": "taron-roller-blinds",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:core": "node tools/test-core.mjs",
+    "contracts": "node tools/generate-contracts.mjs && node tools/validate-contracts.mjs"
+  },
+  "devDependencies": {
+    "@apidevtools/swagger-parser": "12.1.0",
+    "@asyncapi/parser": "3.6.6"
+  }
+}

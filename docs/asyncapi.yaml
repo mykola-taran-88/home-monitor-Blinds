@@ -1,0 +1,1217 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "TarON blind transports",
+    "version": "1.0.0",
+    "description": "Основний транспорт — прямий WSS/TLS із перевіркою CA. MQTT є додатковим профілем. Команди не буферизуються для відтворення після reconnect; повторюються лише факти з frame_id та receipt. Lease поновлює дозвіл, але не моторний absolute deadline."
+  },
+  "servers": {
+    "cloud": {
+      "host": "smart-home-api-v2.mykola-taran-88.workers.dev",
+      "protocol": "wss",
+      "security": [
+        {
+          "$ref": "#/components/securitySchemes/device"
+        }
+      ]
+    },
+    "localMqtt": {
+      "host": "broker.lan:1883",
+      "protocol": "mqtt",
+      "description": "Не потрібен для погодженої прямої Cloudflare інсталяції."
+    }
+  },
+  "channels": {
+    "deviceSocket": {
+      "address": "/api/v1/blind-devices/connect",
+      "messages": {
+        "Hello": {
+          "$ref": "#/components/messages/Hello"
+        },
+        "Welcome": {
+          "$ref": "#/components/messages/Welcome"
+        },
+        "Receipt": {
+          "$ref": "#/components/messages/Receipt"
+        },
+        "Resume": {
+          "$ref": "#/components/messages/Resume"
+        },
+        "Command": {
+          "$ref": "#/components/messages/Command"
+        },
+        "Lease": {
+          "$ref": "#/components/messages/Lease"
+        },
+        "Config": {
+          "$ref": "#/components/messages/Config"
+        },
+        "Override": {
+          "$ref": "#/components/messages/Override"
+        },
+        "DeviceMessage": {
+          "$ref": "#/components/messages/DeviceMessage"
+        }
+      }
+    },
+    "mqtt_command": {
+      "address": "taron/v1/{home_id}/blinds/{device_id}/command",
+      "parameters": {
+        "home_id": {
+          "description": "home-main"
+        },
+        "device_id": {
+          "description": "blind-01 / blind-02 / blind-03"
+        }
+      },
+      "messages": {
+        "message": {
+          "$ref": "#/components/messages/mqtt_command"
+        }
+      }
+    },
+    "mqtt_ack": {
+      "address": "taron/v1/{home_id}/blinds/{device_id}/ack",
+      "parameters": {
+        "home_id": {
+          "description": "home-main"
+        },
+        "device_id": {
+          "description": "blind-01 / blind-02 / blind-03"
+        }
+      },
+      "messages": {
+        "message": {
+          "$ref": "#/components/messages/mqtt_ack"
+        }
+      }
+    },
+    "mqtt_state": {
+      "address": "taron/v1/{home_id}/blinds/{device_id}/state",
+      "parameters": {
+        "home_id": {
+          "description": "home-main"
+        },
+        "device_id": {
+          "description": "blind-01 / blind-02 / blind-03"
+        }
+      },
+      "messages": {
+        "message": {
+          "$ref": "#/components/messages/mqtt_state"
+        }
+      }
+    },
+    "mqtt_event": {
+      "address": "taron/v1/{home_id}/blinds/{device_id}/event",
+      "parameters": {
+        "home_id": {
+          "description": "home-main"
+        },
+        "device_id": {
+          "description": "blind-01 / blind-02 / blind-03"
+        }
+      },
+      "messages": {
+        "message": {
+          "$ref": "#/components/messages/mqtt_event"
+        }
+      }
+    },
+    "mqtt_availability": {
+      "address": "taron/v1/{home_id}/blinds/{device_id}/availability",
+      "parameters": {
+        "home_id": {
+          "description": "home-main"
+        },
+        "device_id": {
+          "description": "blind-01 / blind-02 / blind-03"
+        }
+      },
+      "messages": {
+        "message": {
+          "$ref": "#/components/messages/mqtt_availability"
+        }
+      }
+    },
+    "mqtt_telemetry": {
+      "address": "taron/v1/{home_id}/blinds/{device_id}/telemetry",
+      "parameters": {
+        "home_id": {
+          "description": "home-main"
+        },
+        "device_id": {
+          "description": "blind-01 / blind-02 / blind-03"
+        }
+      },
+      "messages": {
+        "message": {
+          "$ref": "#/components/messages/mqtt_telemetry"
+        }
+      }
+    },
+    "mqtt_config_set": {
+      "address": "taron/v1/{home_id}/blinds/{device_id}/config/set",
+      "parameters": {
+        "home_id": {
+          "description": "home-main"
+        },
+        "device_id": {
+          "description": "blind-01 / blind-02 / blind-03"
+        }
+      },
+      "messages": {
+        "message": {
+          "$ref": "#/components/messages/mqtt_config_set"
+        }
+      }
+    },
+    "mqtt_config_reported": {
+      "address": "taron/v1/{home_id}/blinds/{device_id}/config/reported",
+      "parameters": {
+        "home_id": {
+          "description": "home-main"
+        },
+        "device_id": {
+          "description": "blind-01 / blind-02 / blind-03"
+        }
+      },
+      "messages": {
+        "message": {
+          "$ref": "#/components/messages/mqtt_config_reported"
+        }
+      }
+    },
+    "mqtt_service_lease": {
+      "address": "taron/v1/{home_id}/blinds/{device_id}/service/lease",
+      "parameters": {
+        "home_id": {
+          "description": "home-main"
+        },
+        "device_id": {
+          "description": "blind-01 / blind-02 / blind-03"
+        }
+      },
+      "messages": {
+        "message": {
+          "$ref": "#/components/messages/mqtt_service_lease"
+        }
+      }
+    }
+  },
+  "operations": {
+    "receiveCommands": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/deviceSocket"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/deviceSocket/messages/Welcome"
+        },
+        {
+          "$ref": "#/channels/deviceSocket/messages/Command"
+        },
+        {
+          "$ref": "#/channels/deviceSocket/messages/Lease"
+        },
+        {
+          "$ref": "#/channels/deviceSocket/messages/Config"
+        },
+        {
+          "$ref": "#/channels/deviceSocket/messages/Override"
+        },
+        {
+          "$ref": "#/channels/deviceSocket/messages/Receipt"
+        },
+        {
+          "$ref": "#/channels/deviceSocket/messages/Resume"
+        }
+      ]
+    },
+    "sendFacts": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/deviceSocket"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/deviceSocket/messages/Hello"
+        },
+        {
+          "$ref": "#/channels/deviceSocket/messages/DeviceMessage"
+        }
+      ]
+    },
+    "mqtt_command": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/mqtt_command"
+      },
+      "bindings": {
+        "mqtt": {
+          "qos": 1,
+          "retain": false,
+          "bindingVersion": "0.2.0"
+        }
+      }
+    },
+    "mqtt_ack": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/mqtt_ack"
+      },
+      "bindings": {
+        "mqtt": {
+          "qos": 1,
+          "retain": false,
+          "bindingVersion": "0.2.0"
+        }
+      }
+    },
+    "mqtt_state": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/mqtt_state"
+      },
+      "bindings": {
+        "mqtt": {
+          "qos": 1,
+          "retain": true,
+          "bindingVersion": "0.2.0"
+        }
+      }
+    },
+    "mqtt_event": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/mqtt_event"
+      },
+      "bindings": {
+        "mqtt": {
+          "qos": 1,
+          "retain": false,
+          "bindingVersion": "0.2.0"
+        }
+      }
+    },
+    "mqtt_availability": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/mqtt_availability"
+      },
+      "bindings": {
+        "mqtt": {
+          "qos": 1,
+          "retain": true,
+          "bindingVersion": "0.2.0"
+        }
+      }
+    },
+    "mqtt_telemetry": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/mqtt_telemetry"
+      },
+      "bindings": {
+        "mqtt": {
+          "qos": 0,
+          "retain": false,
+          "bindingVersion": "0.2.0"
+        }
+      }
+    },
+    "mqtt_config_set": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/mqtt_config_set"
+      },
+      "bindings": {
+        "mqtt": {
+          "qos": 1,
+          "retain": false,
+          "bindingVersion": "0.2.0"
+        }
+      }
+    },
+    "mqtt_config_reported": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/mqtt_config_reported"
+      },
+      "bindings": {
+        "mqtt": {
+          "qos": 1,
+          "retain": true,
+          "bindingVersion": "0.2.0"
+        }
+      }
+    },
+    "mqtt_service_lease": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/mqtt_service_lease"
+      },
+      "bindings": {
+        "mqtt": {
+          "qos": 0,
+          "retain": false,
+          "bindingVersion": "0.2.0"
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "device": {
+        "type": "httpApiKey",
+        "name": "Authorization",
+        "in": "header",
+        "description": "Bearer <own device token>; SHA-256 on server, no query string."
+      }
+    },
+    "messages": {
+      "Hello": {
+        "name": "Hello",
+        "payload": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "type": {
+              "const": "hello"
+            },
+            "home_id": {
+              "type": "string"
+            },
+            "device_id": {
+              "type": "string"
+            },
+            "boot_id": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "schema_version",
+            "type",
+            "home_id",
+            "device_id",
+            "boot_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "Welcome": {
+        "name": "Welcome",
+        "payload": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "type": {
+              "const": "welcome"
+            },
+            "epoch": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "server_time": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            }
+          },
+          "required": [
+            "schema_version",
+            "type",
+            "epoch"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "Receipt": {
+        "name": "Receipt",
+        "payload": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "type": {
+              "const": "receipt"
+            },
+            "epoch": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "frame_id": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "schema_version",
+            "type",
+            "epoch",
+            "frame_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "Resume": {
+        "name": "Resume",
+        "payload": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "type": {
+              "const": "resume"
+            },
+            "epoch": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "command_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "maxItems": 128
+            }
+          },
+          "required": [
+            "schema_version",
+            "type",
+            "epoch",
+            "command_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "Command": {
+        "name": "Command",
+        "payload": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "type": {
+              "const": "command"
+            },
+            "epoch": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "device_id": {
+              "type": "string"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "schema_version": {
+                  "const": 1
+                },
+                "home_id": {
+                  "type": "string"
+                },
+                "device_id": {
+                  "type": "string"
+                },
+                "command_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "target_boot_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "close",
+                    "set_position",
+                    "stop",
+                    "jog",
+                    "clear_fault",
+                    "calibration_action"
+                  ]
+                },
+                "issued_at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "Z$"
+                },
+                "expires_at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "Z$"
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "dashboard",
+                    "telegram",
+                    "schedule",
+                    "local_group",
+                    "service",
+                    "voice"
+                  ]
+                },
+                "actor_ref": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "group_command_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "origin_event_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "expected_config_revision": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4294967295
+                },
+                "position_pct": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "up",
+                    "down"
+                  ]
+                },
+                "duration_ms": {
+                  "type": "integer",
+                  "minimum": 100,
+                  "maximum": 1000
+                },
+                "calibration_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "service_lease_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "action": {
+                  "type": "string"
+                },
+                "confirmed": {
+                  "type": "boolean"
+                },
+                "reference_only": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "schema_version",
+                "home_id",
+                "device_id",
+                "command_id",
+                "target_boot_id",
+                "type",
+                "issued_at",
+                "expires_at",
+                "source",
+                "actor_ref"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "schema_version",
+            "type",
+            "epoch",
+            "payload"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "Lease": {
+        "name": "Lease",
+        "payload": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "type": {
+              "const": "lease"
+            },
+            "epoch": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "device_id": {
+              "type": "string"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "schema_version": {
+                  "const": 1
+                },
+                "device_id": {
+                  "type": "string"
+                },
+                "target_boot_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "service_lease_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "lease_seq": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                },
+                "valid_for_ms": {
+                  "const": 750
+                }
+              },
+              "required": [
+                "schema_version",
+                "device_id",
+                "target_boot_id",
+                "service_lease_id",
+                "lease_seq",
+                "valid_for_ms"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "schema_version",
+            "type",
+            "epoch",
+            "payload"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "Config": {
+        "name": "Config",
+        "payload": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "type": {
+              "const": "config"
+            },
+            "epoch": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "device_id": {
+              "type": "string"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "schema_version": {
+                  "const": 1
+                },
+                "request_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "target_boot_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "expected_revision": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4294967295
+                },
+                "config": {
+                  "$ref": "./openapi.yaml#/components/schemas/Config"
+                }
+              },
+              "required": [
+                "schema_version",
+                "request_id",
+                "target_boot_id",
+                "expected_revision",
+                "config"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "schema_version",
+            "type",
+            "epoch",
+            "payload"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "Override": {
+        "name": "Override",
+        "payload": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "type": {
+              "const": "override"
+            },
+            "epoch": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "device_id": {
+              "type": "string"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "schema_version": {
+                  "const": 1
+                },
+                "request_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "target_boot_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "observed_manual_event_id": {
+                  "type": "string"
+                },
+                "until_epoch_s": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4294967295
+                },
+                "issued_at_ms": {
+                  "type": "integer"
+                },
+                "expires_at_ms": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "schema_version",
+                "request_id",
+                "target_boot_id",
+                "observed_manual_event_id",
+                "until_epoch_s",
+                "issued_at_ms",
+                "expires_at_ms"
+              ],
+              "additionalProperties": false,
+              "description": "Не керує мотором. Пристрій застосовує лише якщо observed_manual_event_id дорівнює його останній ручній дії. Ручна подія після спостереження скасовує старий cloud clear."
+            }
+          },
+          "required": [
+            "schema_version",
+            "type",
+            "epoch",
+            "payload"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "DeviceMessage": {
+        "name": "DeviceMessage",
+        "payload": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "type": {
+              "const": "device_message"
+            },
+            "epoch": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "frame_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "device_id": {
+              "type": "string"
+            },
+            "suffix": {
+              "type": "string",
+              "enum": [
+                "ack",
+                "state",
+                "event",
+                "telemetry",
+                "availability",
+                "config/reported"
+              ]
+            },
+            "payload": {
+              "anyOf": [
+                {
+                  "$ref": "./openapi.yaml#/components/schemas/Ack"
+                },
+                {
+                  "$ref": "./openapi.yaml#/components/schemas/State"
+                },
+                {
+                  "type": "object",
+                  "properties": {},
+                  "required": [],
+                  "additionalProperties": true
+                }
+              ]
+            }
+          },
+          "required": [
+            "schema_version",
+            "type",
+            "epoch",
+            "frame_id",
+            "device_id",
+            "suffix",
+            "payload"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "mqtt_command": {
+        "name": "mqtt_command",
+        "payload": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "home_id": {
+              "type": "string"
+            },
+            "device_id": {
+              "type": "string"
+            },
+            "command_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "target_boot_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "open",
+                "close",
+                "set_position",
+                "stop",
+                "jog",
+                "clear_fault",
+                "calibration_action"
+              ]
+            },
+            "issued_at": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            "expires_at": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "Z$"
+            },
+            "source": {
+              "type": "string",
+              "enum": [
+                "dashboard",
+                "telegram",
+                "schedule",
+                "local_group",
+                "service",
+                "voice"
+              ]
+            },
+            "actor_ref": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "group_command_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "origin_event_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "expected_config_revision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            "position_pct": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "up",
+                "down"
+              ]
+            },
+            "duration_ms": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 1000
+            },
+            "calibration_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "service_lease_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "action": {
+              "type": "string"
+            },
+            "confirmed": {
+              "type": "boolean"
+            },
+            "reference_only": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "schema_version",
+            "home_id",
+            "device_id",
+            "command_id",
+            "target_boot_id",
+            "type",
+            "issued_at",
+            "expires_at",
+            "source",
+            "actor_ref"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "mqtt_ack": {
+        "name": "mqtt_ack",
+        "payload": {
+          "$ref": "./openapi.yaml#/components/schemas/Ack"
+        }
+      },
+      "mqtt_state": {
+        "name": "mqtt_state",
+        "payload": {
+          "$ref": "./openapi.yaml#/components/schemas/State"
+        }
+      },
+      "mqtt_event": {
+        "name": "mqtt_event",
+        "payload": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": true
+        }
+      },
+      "mqtt_availability": {
+        "name": "mqtt_availability",
+        "payload": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "boot_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "online",
+                "offline"
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "mqtt_telemetry": {
+        "name": "mqtt_telemetry",
+        "payload": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": true
+        }
+      },
+      "mqtt_config_set": {
+        "name": "mqtt_config_set",
+        "payload": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "request_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "target_boot_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "expected_revision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            "config": {
+              "$ref": "./openapi.yaml#/components/schemas/Config"
+            }
+          },
+          "required": [
+            "schema_version",
+            "request_id",
+            "target_boot_id",
+            "expected_revision",
+            "config"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "mqtt_config_reported": {
+        "name": "mqtt_config_reported",
+        "payload": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "request_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4294967295
+            },
+            "config": {
+              "$ref": "./openapi.yaml#/components/schemas/ReportedConfig"
+            },
+            "error": {
+              "type": "string"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "mqtt_service_lease": {
+        "name": "mqtt_service_lease",
+        "payload": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "device_id": {
+              "type": "string"
+            },
+            "target_boot_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "service_lease_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "lease_seq": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "valid_for_ms": {
+              "const": 750
+            }
+          },
+          "required": [
+            "schema_version",
+            "device_id",
+            "target_boot_id",
+            "service_lease_id",
+            "lease_seq",
+            "valid_for_ms"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  }
+}

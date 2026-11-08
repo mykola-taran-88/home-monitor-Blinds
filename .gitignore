@@ -1,0 +1,12 @@
+node_modules/
+.build/
+.esphome/
+**/.esphome/
+**/secrets.yaml
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+private/
+release/private/

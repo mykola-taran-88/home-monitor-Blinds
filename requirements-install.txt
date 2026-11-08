@@ -1,0 +1,3 @@
+# USB installation uses esptool; ESPHome is required only for the OTA command.
+esptool==5.4.0
+esphome==2026.10.2

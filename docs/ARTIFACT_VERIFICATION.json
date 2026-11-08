@@ -1,0 +1,77 @@
+{
+  "scope": "binary inspection only; real board outcomes are recorded separately in HARDWARE_VALIDATION_UA.md",
+  "devices": [
+    {
+      "device": "blind-01",
+      "firmware_version": "1.0.17",
+      "app_bytes": 1186656,
+      "factory_sha256": "d217c11f214803196598d43496b822e553bb6dbc7eaa7fb93d797e28851ca95a",
+      "elf_identity_verified": true,
+      "ota_slots": [
+        {
+          "name": "app0",
+          "type": 0,
+          "subtype": 16,
+          "offset": 65536,
+          "bytes": 1835008
+        },
+        {
+          "name": "app1",
+          "type": 0,
+          "subtype": 17,
+          "offset": 1900544,
+          "bytes": 1835008
+        }
+      ],
+      "source_sha256": "f386d64f9e83d3e19c96e9e7407af22a41dcdf7a3550e02c6ca7d5d54b6c3491"
+    },
+    {
+      "device": "blind-02",
+      "firmware_version": "1.0.17",
+      "app_bytes": 1186672,
+      "factory_sha256": "a41070f06628bb298342f2f2337b75383a106595a0ac86b52a4d0a9e17280549",
+      "elf_identity_verified": true,
+      "ota_slots": [
+        {
+          "name": "app0",
+          "type": 0,
+          "subtype": 16,
+          "offset": 65536,
+          "bytes": 1835008
+        },
+        {
+          "name": "app1",
+          "type": 0,
+          "subtype": 17,
+          "offset": 1900544,
+          "bytes": 1835008
+        }
+      ],
+      "source_sha256": "f386d64f9e83d3e19c96e9e7407af22a41dcdf7a3550e02c6ca7d5d54b6c3491"
+    },
+    {
+      "device": "blind-03",
+      "firmware_version": "1.0.17",
+      "app_bytes": 1186672,
+      "factory_sha256": "6c132c615d6e8de16b1fa9285d0c070ae168076cec8e01aad5d0055f9667fa08",
+      "elf_identity_verified": true,
+      "ota_slots": [
+        {
+          "name": "app0",
+          "type": 0,
+          "subtype": 16,
+          "offset": 65536,
+          "bytes": 1835008
+        },
+        {
+          "name": "app1",
+          "type": 0,
+          "subtype": 17,
+          "offset": 1900544,
+          "bytes": 1835008
+        }
+      ],
+      "source_sha256": "f386d64f9e83d3e19c96e9e7407af22a41dcdf7a3550e02c6ca7d5d54b6c3491"
+    }
+  ]
+}

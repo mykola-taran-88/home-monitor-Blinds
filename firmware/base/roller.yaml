@@ -1,0 +1,142 @@
+# TarON guarded roller blind, ESPHome 2026.10.2 / ESP-IDF.
+# Hardware mapping adapted from nik-po/nik.po-roller-blind, commit
+# 1ec8df0decfcba6305711db5533e1f5c1a94a739 (CC BY-NC-SA 4.0).
+esphome:
+  name: taron-${device_id}
+  friendly_name: ${friendly_name}
+  min_version: 2026.10.2
+  loop_interval: 5ms
+  on_boot:
+    priority: -100
+    then:
+      - lambda: id(boot_recovery).disable_loop();
+esp32:
+  board: esp32-c3-devkitm-1
+  variant: esp32c3
+  framework:
+    type: esp-idf
+    sdkconfig_options:
+      CONFIG_ESP_TIMER_SUPPORTS_ISR_DISPATCH_METHOD: "y"
+    advanced:
+      enable_ota_rollback: true
+safe_mode:
+  id: boot_recovery
+  boot_is_good_on_shutdown: false
+interval:
+  - interval: 5s
+    then:
+      - lambda: |
+          if (id(blind).confirm_boot_health()) id(boot_recovery).mark_successful();
+logger:
+  level: WARN
+  hardware_uart: USB_SERIAL_JTAG
+wifi:
+  # No baked-in home Wi-Fi password. First boot starts the unique setup AP;
+  # The guarded POST API persists credentials for subsequent boots.
+  reboot_timeout: 0s
+  output_power: 8.5dB
+  power_save_mode: none
+  ap:
+    ssid: TarON-${device_id}-Setup
+    ap_timeout: 0s
+  on_disconnect:
+    - lambda: id(blind).link_lost();
+  on_connect:
+    - lambda: esphome::wifi::global_wifi_component->set_ap_timeout(0);
+ota:
+  - platform: esphome
+    password: !secret ota_password
+    on_begin:
+      - lambda: id(blind).begin_update();
+    on_progress:
+      - lambda: id(blind).progress_update();
+    on_error:
+      - lambda: id(blind).update_failed();
+web_server:
+  port: 80
+  auth:
+    type: digest
+    username: admin
+    password: !secret web_password
+  js_url: ""
+  css_url: ""
+  include_internal: false
+  ota: false
+time:
+  - platform: sntp
+    id: utc_clock
+    timezone: UTC
+    on_time_sync:
+      - lambda: id(blind).clock_synced();
+# SDK component dependency. TarON uses its own MQTT client to preserve the
+# retained flag and reject retained motor commands before dispatch.
+mqtt:
+  broker: !secret mqtt_host
+  enable_on_boot: false
+  discovery: false
+  reboot_timeout: 0s
+external_components:
+  - source:
+      type: local
+      path: ../components
+    components: [roller_guard]
+output:
+  - platform: ledc
+    pin: GPIO5
+    id: motor_pwm
+    frequency: 1000Hz
+  - platform: gpio
+    pin: GPIO7
+    id: motor_ain1
+  - platform: gpio
+    pin: GPIO6
+    id: motor_ain2
+  - platform: gpio
+    pin: GPIO10
+    id: motor_standby
+cover:
+  - platform: roller_guard
+    id: blind
+    taron_device_id: ${device_id}
+    home_id: home-main
+    mqtt_host: !secret mqtt_host
+    mqtt_username: !secret mqtt_username
+    mqtt_password: !secret mqtt_password
+    cloud_url: !secret cloud_url
+    device_token: !secret device_token
+    name: Blind
+    device_class: shade
+    pwm_output: motor_pwm
+    ain1_output: motor_ain1
+    ain2_output: motor_ain2
+    standby_output: motor_standby
+    motor_max_on_ms: 45000
+binary_sensor:
+  - platform: gpio
+    id: button_up
+    pin:
+      number: GPIO20
+      mode: INPUT_PULLUP
+      inverted: true
+    filters:
+      - delayed_on: 30ms
+      - delayed_off: 50ms
+    on_press:
+      - lambda: |
+          id(blind).buttons(true, id(button_down).state);
+    on_release:
+      - lambda: id(blind).buttons(false, id(button_down).state);
+  - platform: gpio
+    id: button_down
+    pin:
+      number: GPIO21
+      mode: INPUT_PULLUP
+      inverted: true
+    filters:
+      - delayed_on: 30ms
+      - delayed_off: 50ms
+    on_press:
+      - lambda: |
+          id(blind).buttons(id(button_up).state, true);
+    on_release:
+      - lambda: id(blind).buttons(id(button_up).state, false);
