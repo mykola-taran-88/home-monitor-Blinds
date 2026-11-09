@@ -27,8 +27,16 @@ const dash='https://home-monitor-dashboard.mykola-taran-88.workers.dev';
 for(const path of ['/index.html','/js/dashboard.js','/js/blinds.js','/css/blinds.css','/js/voice.js','/css/dashboard.css']){
   const r=await request(dash+path);assert.equal(r.status,200,path);const data=Buffer.from(await r.arrayBuffer());
   const committed=execFileSync('git',['show','HEAD:assets'+path],{cwd:resolve(workspace,'home-monitor-dashboard')});
-  assert.ok(data.equals(committed),path+' differs from committed source');
-  report.assets.push({path,bytes:data.length,exact_match:true});
+  let expected=committed;
+  if(path==='/index.html'){
+    const version=r.headers.get('X-TarON-UI-Version');assert.ok(version,'UI version metadata missing');
+    assert.ok(report.workers.find(w=>w.name==='home-monitor-dashboard').versions.some(v=>v.version_id===version));
+    expected=Buffer.from(committed.toString().replace(/\b(src|href)="(\/(?:js|css)\/[^"?]+)"/g,
+      (_,attribute,file)=>`${attribute}="${file}?v=${encodeURIComponent(version)}"`));
+    report.checks.html_assets_follow_deployed_ui_version=true;
+  }
+  assert.ok(data.equals(expected),path+' differs from committed source and deployment metadata');
+  report.assets.push({path,bytes:data.length,exact_match:true,reference:path==='/index.html'?'Git HEAD rendered with active deployment version':'Git HEAD'});
 }
 report.checks.all_dashboard_assets_match=true;
 // The dashboard's allow-list must forward schedule routes to API authorization.
