@@ -320,7 +320,7 @@ void RollerGuard::publish_guard_state_() {
     if(controller_.target_known())root["target_position_pct"]=controller_.target();else root["target_position_pct"]=nullptr;
     root["fault"]=result_name(controller_.fault()); root["last_result"]=result_name(controller_.last_result());
     root["config_revision"]=record_.revision; root["calibration_valid"]=controller_.calibration().valid(record_.max_on_ms);
-    root["manual_override_until"]=manual_override_.until(); root["firmware_version"]="1.1.2"; root["uptime_ms"]=now;
+    root["manual_override_until"]=manual_override_.until(); root["firmware_version"]="1.1.3"; root["uptime_ms"]=now;
     root["boot_healthy"]=boot_confirmed_;root["storage_verified"]=storage_verified_;root["provisioning_active"]=provisioning_.active();
     root["firmware_elf_sha256"]=firmware_elf_sha256_;
     root["guard_loop_max_gap_ms"]=guard_loop_max_gap_ms_;

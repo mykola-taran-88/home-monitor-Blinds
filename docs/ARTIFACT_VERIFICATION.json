@@ -3,9 +3,9 @@
   "devices": [
     {
       "device": "blind-01",
-      "firmware_version": "1.1.2",
+      "firmware_version": "1.1.3",
       "app_bytes": 1202544,
-      "factory_sha256": "38e61bb09e531061207f7b4e21441323611bec53341623387da59916d99a4861",
+      "factory_sha256": "f95834cd2695cf0de13a89a1302e442a5e4be1da55f4ed60bc99b340c505511f",
       "elf_identity_verified": true,
       "ota_slots": [
         {
@@ -23,13 +23,13 @@
           "bytes": 1835008
         }
       ],
-      "source_sha256": "aca77d7c32c21a8477b8d9b9833d57f73fef91b2ecefef080b60b99c66cccbd9"
+      "source_sha256": "5377912e9f073a491f57a8aa2f579729ff890c288ef0590900b49ed99aa73ba3"
     },
     {
       "device": "blind-02",
-      "firmware_version": "1.1.2",
-      "app_bytes": 1202544,
-      "factory_sha256": "5ae2fe3ee838cd5bc9b93358246aa5e8842e27c4fc84a9fc8ea9d20b295fa69e",
+      "firmware_version": "1.1.3",
+      "app_bytes": 1202560,
+      "factory_sha256": "94ac83d2c548709c18c1650f67f826821767a1ecd4640c2d717dbd9e66bdd48f",
       "elf_identity_verified": true,
       "ota_slots": [
         {
@@ -47,13 +47,13 @@
           "bytes": 1835008
         }
       ],
-      "source_sha256": "aca77d7c32c21a8477b8d9b9833d57f73fef91b2ecefef080b60b99c66cccbd9"
+      "source_sha256": "5377912e9f073a491f57a8aa2f579729ff890c288ef0590900b49ed99aa73ba3"
     },
     {
       "device": "blind-03",
-      "firmware_version": "1.1.2",
-      "app_bytes": 1202544,
-      "factory_sha256": "df8565faedf2a10a5f2d93a6491be518808e3481c6c89d258c57cf51e01557d2",
+      "firmware_version": "1.1.3",
+      "app_bytes": 1202560,
+      "factory_sha256": "86a0b971b158d8f855c6d77d276c6188cad3c6663e84d91dc58f31b93187209c",
       "elf_identity_verified": true,
       "ota_slots": [
         {
@@ -71,7 +71,7 @@
           "bytes": 1835008
         }
       ],
-      "source_sha256": "aca77d7c32c21a8477b8d9b9833d57f73fef91b2ecefef080b60b99c66cccbd9"
+      "source_sha256": "5377912e9f073a491f57a8aa2f579729ff890c288ef0590900b49ed99aa73ba3"
     }
   ]
 }

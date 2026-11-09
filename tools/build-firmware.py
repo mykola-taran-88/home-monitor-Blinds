@@ -30,7 +30,9 @@ def source_inventory(directory):
     return {'firmware/'+path.relative_to(directory).as_posix():hashlib.sha256(path.read_bytes()).hexdigest()
             for path in sorted(directory.rglob('*')) if path.is_file()
             and not any(part in ('.esphome','__pycache__') for part in path.parts) and path.name not in ('secrets.yaml','.gitignore')}
-sources=source_inventory(dest)
+sources=source_inventory(root / 'firmware')
+if source_inventory(dest) != sources:
+    raise SystemExit('Build staging contains stale or mismatched source files; clean staging source files before compiling. Preserve .esphome build caches.')
 source_hash=hashlib.sha256(json.dumps(sources,sort_keys=True,separators=(',',':')).encode()).hexdigest()
 secret_file = dest / 'devices' / 'secrets.yaml'
 if args.secrets_dir:
@@ -76,7 +78,7 @@ try:
             shutil.copyfile(source,out/filename)
             artifacts[filename]={'bytes':source.stat().st_size,'sha256':hashlib.sha256(source.read_bytes()).hexdigest()}
     if 'firmware.bin' not in artifacts: raise SystemExit('Compile returned no application image')
-    manifest={'device':args.device,'built_at':datetime.now(timezone.utc).isoformat(),'firmware_version':'1.1.2','esphome':version('esphome'),
+    manifest={'device':args.device,'built_at':datetime.now(timezone.utc).isoformat(),'firmware_version':'1.1.3','esphome':version('esphome'),
               'esp_idf':'5.5.6','esp_websocket_client':'1.6.1','target':'esp32c3','flash_size_bytes':4194304,
               'factory_address':'0x0','source_sha256':source_hash,'source_files':sources,
               'production_secrets':bool(args.secrets_dir),'artifacts':artifacts}

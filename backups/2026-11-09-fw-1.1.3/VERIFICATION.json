@@ -1,0 +1,427 @@
+{
+  "checked_at": "2026-11-09T20:47:06.140630+00:00",
+  "scope": "network_socket_maintenance",
+  "firmware_version": "1.1.3",
+  "checks": {
+    "protocol_tests": true,
+    "core_scenarios": true,
+    "all_three_images": true,
+    "artifact_hashes": true,
+    "iram_output_guard": true,
+    "real_lan_guards": true,
+    "real_cloud_stop_ack": true,
+    "socket_capacity": true,
+    "ota_new_healthy_boot": true
+  },
+  "protocol_test_count": 13,
+  "core_scenario_count": 720,
+  "physical_motor_acceptance_complete": false,
+  "remaining_uncertainty": "Other WSS timeouts at non-exhausted socket counts have not been conclusively eliminated. No long loaded motor acceptance was performed.",
+  "board": {
+    "device_id": "blind-01",
+    "boot_id": "845e63c1-8764-4902-88ac-d848058e3b84",
+    "firmware_version": "1.1.3",
+    "firmware_elf_sha256": "2f63545cd9b33b9a26d8cf44635e77865ef3204bc30b509b32abca737ac9b27e",
+    "uptime_ms": 123260,
+    "state": "idle",
+    "moving": false,
+    "position_pct": null,
+    "position_quality": "unknown",
+    "calibration_valid": false,
+    "config_revision": 1,
+    "boot_healthy": true,
+    "storage_verified": true,
+    "clock_valid": true,
+    "provisioning_active": false,
+    "guard_loop_max_gap_ms": 2298,
+    "guard_loop_max_gap_at_ms": 7734,
+    "guard_loop_max_work_ms": 51,
+    "guard_loop_slowest_work": "provisioning",
+    "output_guard_started": true,
+    "output_guard_samples": 24639,
+    "output_guard_max_gap_ms": 5,
+    "output_guard_max_work_us": 3,
+    "output_guard_heartbeat_limit_ms": 30,
+    "output_guard_dispatch": "iram_isr"
+  },
+  "ota": {
+    "method": "native_ota_3232",
+    "tool_exit_code": 0,
+    "previous_boot_id": "482b2cd6-d25e-4645-8c51-a2709854916e",
+    "new_boot_id": "845e63c1-8764-4902-88ac-d848058e3b84",
+    "healthy_boot_gate_confirmed": true,
+    "nvs_preserved": true
+  },
+  "shared_local_password_preserved": true,
+  "images": {
+    "blind-01": {
+      "elf_sha256": "2f63545cd9b33b9a26d8cf44635e77865ef3204bc30b509b32abca737ac9b27e",
+      "source_sha256": "5377912e9f073a491f57a8aa2f579729ff890c288ef0590900b49ed99aa73ba3",
+      "socket_budget": 16,
+      "diagnostic_controls_absent": true
+    },
+    "blind-02": {
+      "elf_sha256": "d12833fa9884113dc67578aa3ba725c85c6f29d638dc9ec1b23259294d96b822",
+      "source_sha256": "5377912e9f073a491f57a8aa2f579729ff890c288ef0590900b49ed99aa73ba3",
+      "socket_budget": 16,
+      "diagnostic_controls_absent": true
+    },
+    "blind-03": {
+      "elf_sha256": "5ba2442ee675557f1b1af5e02972653ac0144b3c07f615d9d4e98168ef60dcd4",
+      "source_sha256": "5377912e9f073a491f57a8aa2f579729ff890c288ef0590900b49ed99aa73ba3",
+      "socket_budget": 16,
+      "diagnostic_controls_absent": true
+    }
+  },
+  "lan": {
+    "checked_at": "2026-11-09T20:43:57.161390+00:00",
+    "host": "192.168.0.99",
+    "read_retries": 0,
+    "conditions": "USB only, no driver/motor/buttons",
+    "checks": {
+      "full_elf_identity": true,
+      "storage_clock_and_boot_health": true,
+      "digest_required": true,
+      "http_ota_stock_cover_and_url_wifi_blocked": true,
+      "method_and_csrf_gates": true,
+      "self_contained_local_ui": true,
+      "autonomous_schedule_cache_settings_present": true,
+      "service_requires_physical_presence": true,
+      "uncalibrated_motion_rejected": true,
+      "stop_accepted_without_motion": true,
+      "local_action_status_202": true
+    },
+    "state": {
+      "device_id": "blind-01",
+      "boot_id": "845e63c1-8764-4902-88ac-d848058e3b84",
+      "firmware_version": "1.1.3",
+      "firmware_elf_sha256": "2f63545cd9b33b9a26d8cf44635e77865ef3204bc30b509b32abca737ac9b27e",
+      "uptime_ms": 123260,
+      "state": "idle",
+      "moving": false,
+      "position_pct": null,
+      "position_quality": "unknown",
+      "calibration_valid": false,
+      "config_revision": 1,
+      "boot_healthy": true,
+      "storage_verified": true,
+      "clock_valid": true,
+      "provisioning_active": false,
+      "guard_loop_max_gap_ms": 2298,
+      "guard_loop_max_gap_at_ms": 7734,
+      "guard_loop_max_work_ms": 51,
+      "guard_loop_slowest_work": "provisioning",
+      "output_guard_started": true,
+      "output_guard_samples": 24639,
+      "output_guard_max_gap_ms": 5,
+      "output_guard_max_work_us": 3,
+      "output_guard_heartbeat_limit_ms": 30,
+      "output_guard_dispatch": "iram_isr"
+    }
+  },
+  "cloud": {
+    "checked_at": "2026-11-09T20:44:55.605Z",
+    "device": "blind-01",
+    "conditions": "USB only, no driver/motor/buttons",
+    "checks": {
+      "real_board_online": true,
+      "exact_elf_and_healthy_boot": true,
+      "private_local_fields_filtered": true,
+      "real_wss_stop_ack": true,
+      "same_idempotency_command": true,
+      "changed_payload_conflict": true,
+      "manual_pause_restored_on_real_board": true
+    },
+    "command": {
+      "id": "cbcddb2b-0d43-4a32-8f9b-16f62223f98b",
+      "status": "completed",
+      "code": "motor_disabled",
+      "observed_roundtrip_ms": 3860
+    },
+    "state": {
+      "device_id": "blind-01",
+      "boot_id": "845e63c1-8764-4902-88ac-d848058e3b84",
+      "firmware_version": "1.1.3",
+      "firmware_elf_sha256": "2f63545cd9b33b9a26d8cf44635e77865ef3204bc30b509b32abca737ac9b27e",
+      "boot_healthy": true,
+      "storage_verified": true,
+      "clock_valid": true,
+      "uptime_ms": 180481,
+      "state": "idle",
+      "moving": false,
+      "position_quality": "unknown",
+      "position_pct": null,
+      "guard_loop_max_gap_ms": 2298,
+      "guard_loop_max_gap_at_ms": 7734,
+      "guard_loop_max_work_ms": 51,
+      "guard_loop_slowest_work": "provisioning",
+      "output_guard_started": true,
+      "output_guard_samples": 36083,
+      "output_guard_max_gap_ms": 5,
+      "output_guard_max_work_us": 3,
+      "output_guard_heartbeat_limit_ms": 30,
+      "output_guard_dispatch": "iram_isr",
+      "schedule_cache": {
+        "supported": true,
+        "revision": 78,
+        "enabled": true,
+        "local_enabled": true,
+        "valid_until_s": 1794343274,
+        "entries": 1,
+        "clock_valid": true,
+        "last_attempt_s": 1794237691,
+        "last_id": "",
+        "last_result": "",
+        "executing": false,
+        "next_run_s": 1794324008
+      }
+    },
+    "devices": [
+      {
+        "id": "blind-01",
+        "connectivity": "online",
+        "boot_id": "845e63c1-8764-4902-88ac-d848058e3b84",
+        "position_quality": "unknown"
+      },
+      {
+        "id": "blind-02",
+        "connectivity": "offline",
+        "boot_id": null,
+        "position_quality": "unknown"
+      },
+      {
+        "id": "blind-03",
+        "connectivity": "offline",
+        "boot_id": null,
+        "position_quality": "unknown"
+      }
+    ],
+    "physical_output_latency_measured": false
+  },
+  "capacity": {
+    "device": "blind-01",
+    "checked_at": "2026-11-09T20:45:27.555213+00:00",
+    "steps": [
+      {
+        "stage": "held",
+        "count": 1,
+        "socket_alive": true
+      },
+      {
+        "stage": "held",
+        "count": 2,
+        "socket_alive": true
+      },
+      {
+        "stage": "held",
+        "count": 3,
+        "socket_alive": true
+      },
+      {
+        "stage": "extra_probe",
+        "held": 3,
+        "status": 200,
+        "seconds": 0.234
+      },
+      {
+        "stage": "held",
+        "count": 4,
+        "socket_alive": true
+      },
+      {
+        "stage": "extra_probe",
+        "held": 4,
+        "status": 200,
+        "seconds": 0.235
+      },
+      {
+        "stage": "held",
+        "count": 5,
+        "socket_alive": true
+      },
+      {
+        "stage": "extra_probe",
+        "held": 5,
+        "status": 200,
+        "seconds": 0.234
+      },
+      {
+        "stage": "released",
+        "count": 5
+      }
+    ]
+  },
+  "artifact_validation": {
+    "scope": "binary inspection only; real board outcomes are recorded separately in HARDWARE_VALIDATION_UA.md",
+    "devices": [
+      {
+        "device": "blind-01",
+        "firmware_version": "1.1.3",
+        "app_bytes": 1202544,
+        "factory_sha256": "f95834cd2695cf0de13a89a1302e442a5e4be1da55f4ed60bc99b340c505511f",
+        "elf_identity_verified": true,
+        "ota_slots": [
+          {
+            "name": "app0",
+            "type": 0,
+            "subtype": 16,
+            "offset": 65536,
+            "bytes": 1835008
+          },
+          {
+            "name": "app1",
+            "type": 0,
+            "subtype": 17,
+            "offset": 1900544,
+            "bytes": 1835008
+          }
+        ],
+        "source_sha256": "5377912e9f073a491f57a8aa2f579729ff890c288ef0590900b49ed99aa73ba3"
+      },
+      {
+        "device": "blind-02",
+        "firmware_version": "1.1.3",
+        "app_bytes": 1202560,
+        "factory_sha256": "94ac83d2c548709c18c1650f67f826821767a1ecd4640c2d717dbd9e66bdd48f",
+        "elf_identity_verified": true,
+        "ota_slots": [
+          {
+            "name": "app0",
+            "type": 0,
+            "subtype": 16,
+            "offset": 65536,
+            "bytes": 1835008
+          },
+          {
+            "name": "app1",
+            "type": 0,
+            "subtype": 17,
+            "offset": 1900544,
+            "bytes": 1835008
+          }
+        ],
+        "source_sha256": "5377912e9f073a491f57a8aa2f579729ff890c288ef0590900b49ed99aa73ba3"
+      },
+      {
+        "device": "blind-03",
+        "firmware_version": "1.1.3",
+        "app_bytes": 1202560,
+        "factory_sha256": "86a0b971b158d8f855c6d77d276c6188cad3c6663e84d91dc58f31b93187209c",
+        "elf_identity_verified": true,
+        "ota_slots": [
+          {
+            "name": "app0",
+            "type": 0,
+            "subtype": 16,
+            "offset": 65536,
+            "bytes": 1835008
+          },
+          {
+            "name": "app1",
+            "type": 0,
+            "subtype": 17,
+            "offset": 1900544,
+            "bytes": 1835008
+          }
+        ],
+        "source_sha256": "5377912e9f073a491f57a8aa2f579729ff890c288ef0590900b49ed99aa73ba3"
+      }
+    ]
+  },
+  "isr_validation": {
+    "checked_at": "2026-11-09T20:46:24.040731+00:00",
+    "scope": "ELF/disassembly inspection; GPIO timing is a separate physical test",
+    "devices": [
+      {
+        "device": "blind-01",
+        "elf_sha256": "2f63545cd9b33b9a26d8cf44635e77865ef3204bc30b509b32abca737ac9b27e",
+        "section": ".iram0.text",
+        "address": "0x40380eda",
+        "bytes": 270,
+        "direct_calls": [
+          {
+            "address": "0x40380318",
+            "symbol": "esp_timer_get_time"
+          },
+          {
+            "address": "0x40380318",
+            "symbol": "esp_timer_get_time"
+          },
+          {
+            "address": "0x403857a0",
+            "symbol": "vPortEnterCritical"
+          },
+          {
+            "address": "0x403857ce",
+            "symbol": "vPortExitCritical"
+          },
+          {
+            "address": "0x40380318",
+            "symbol": "esp_timer_get_time"
+          }
+        ],
+        "iram_rom_calls_only": true
+      },
+      {
+        "device": "blind-02",
+        "elf_sha256": "d12833fa9884113dc67578aa3ba725c85c6f29d638dc9ec1b23259294d96b822",
+        "section": ".iram0.text",
+        "address": "0x40380eda",
+        "bytes": 270,
+        "direct_calls": [
+          {
+            "address": "0x40380318",
+            "symbol": "esp_timer_get_time"
+          },
+          {
+            "address": "0x40380318",
+            "symbol": "esp_timer_get_time"
+          },
+          {
+            "address": "0x403857a0",
+            "symbol": "vPortEnterCritical"
+          },
+          {
+            "address": "0x403857ce",
+            "symbol": "vPortExitCritical"
+          },
+          {
+            "address": "0x40380318",
+            "symbol": "esp_timer_get_time"
+          }
+        ],
+        "iram_rom_calls_only": true
+      },
+      {
+        "device": "blind-03",
+        "elf_sha256": "5ba2442ee675557f1b1af5e02972653ac0144b3c07f615d9d4e98168ef60dcd4",
+        "section": ".iram0.text",
+        "address": "0x40380eda",
+        "bytes": 270,
+        "direct_calls": [
+          {
+            "address": "0x40380318",
+            "symbol": "esp_timer_get_time"
+          },
+          {
+            "address": "0x40380318",
+            "symbol": "esp_timer_get_time"
+          },
+          {
+            "address": "0x403857a0",
+            "symbol": "vPortEnterCritical"
+          },
+          {
+            "address": "0x403857ce",
+            "symbol": "vPortExitCritical"
+          },
+          {
+            "address": "0x40380318",
+            "symbol": "esp_timer_get_time"
+          }
+        ],
+        "iram_rom_calls_only": true
+      }
+    ]
+  }
+}

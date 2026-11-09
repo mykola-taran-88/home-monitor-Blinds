@@ -1,0 +1,516 @@
+[W][component:419]: roller_guard.cover took a long time for an operation (2339 ms), max is 50 ms
+[W][taron-network:045]: assoc=0 framework=1 ip=192.168.0.99 mask=255.255.255.0 gateway=192.168.0.1 dns=192.168.0.1 rssi=-65 channel=4 disconnects=0 reason=0 got_ip=1
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60470>443
+[W][taron-diag:033][taron-diag]: up=10158 heap=112976 min=90720 largest=94208 loop_stack=3052 tx_stack=3136 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=0 gen=1 events=3 last=1/1179 tx=0 err=0 ret=0 ms=0/0 http=0 path=0 age=10158
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60470>443
+[W][taron-diag:033][taron-diag]: up=15164 heap=113452 min=90104 largest=94208 loop_stack=3052 tx_stack=3136 phase=9 age=4294967295 q=2/490 req=0 pause=0 welcome=1 gen=1 events=6 last=3/2813 tx=3 err=0 ret=252 ms=3/8 http=0 path=0 age=15164
+[W][taron-diag:479][httpd]: HTTP send path=1 blocked=234
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60470>443
+[W][taron-diag:033][taron-diag]: up=20170 heap=114060 min=87612 largest=94208 loop_stack=3052 tx_stack=3136 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=1 events=10 last=3/4241 tx=4 err=0 ret=571 ms=4/8 http=2 path=1 age=779
+[W][taron-diag:479][httpd]: HTTP send path=1 blocked=158
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60470>443
+[W][taron-diag:033][taron-diag]: up=25176 heap=114088 min=87612 largest=94208 loop_stack=3052 tx_stack=3136 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=1 events=10 last=3/9247 tx=4 err=0 ret=571 ms=4/8 http=4 path=1 age=1157
+[W][taron-diag:479][httpd]: HTTP send path=1 blocked=301
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60470>443
+[W][taron-diag:033][taron-diag]: up=30182 heap=114088 min=87612 largest=94208 loop_stack=3052 tx_stack=3136 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=1 events=10 last=3/14253 tx=4 err=0 ret=571 ms=4/8 http=6 path=1 age=1577
+[W][taron-diag:071]: Clock callback up=30798 utc=1794254101
+[W][taron-diag:479][httpd]: HTTP send path=1 blocked=352
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60470>443
+[W][taron-diag:033][taron-diag]: up=35188 heap=114064 min=82184 largest=94208 loop_stack=3052 tx_stack=3136 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=1 events=11 last=3/3989 tx=4 err=0 ret=571 ms=4/8 http=8 path=1 age=1831
+[W][taron-diag:479][httpd]: HTTP send path=1 blocked=171
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60470>443
+[W][taron-diag:033][taron-diag]: up=40194 heap=114064 min=82184 largest=94208 loop_stack=3052 tx_stack=3136 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=1 events=11 last=3/8995 tx=4 err=0 ret=571 ms=4/8 http=10 path=1 age=2082
+[W][taron-diag:479][httpd]: HTTP send path=1 blocked=204
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60470>443
+[W][taron-diag:033][taron-diag]: up=45200 heap=114064 min=82184 largest=94208 loop_stack=3052 tx_stack=3136 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=1 events=12 last=3/3276 tx=5 err=0 ret=2280 ms=6/8 http=12 path=1 age=2379
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60470>443
+[W][taron-diag:033][taron-diag]: up=50206 heap=114064 min=82184 largest=94208 loop_stack=3052 tx_stack=3136 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=1 events=13 last=3/2748 tx=5 err=0 ret=2280 ms=6/8 http=12 path=1 age=7385
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60470>443
+[W][taron-diag:033][taron-diag]: up=55212 heap=114064 min=82184 largest=94208 loop_stack=3052 tx_stack=3136 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=1 events=13 last=3/7754 tx=5 err=0 ret=2280 ms=6/8 http=12 path=1 age=12391
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60470>443
+[W][taron-diag:033][taron-diag]: up=60218 heap=110760 min=82184 largest=94208 loop_stack=3052 tx_stack=3136 phase=9 age=4294967295 q=1/122 req=0 pause=0 welcome=1 gen=1 events=13 last=3/12760 tx=6 err=0 ret=284 ms=6/8 http=12 path=1 age=17397
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60470>443
+[W][taron-diag:033][taron-diag]: up=65225 heap=114064 min=82184 largest=94208 loop_stack=3052 tx_stack=3136 phase=9 age=0 q=0/0 req=0 pause=0 welcome=1 gen=1 events=16 last=3/2375 tx=7 err=0 ret=284 ms=3/8 http=12 path=1 age=22404
+[W][taron-network:045]: assoc=0 framework=1 ip=192.168.0.99 mask=255.255.255.0 gateway=192.168.0.1 dns=192.168.0.1 rssi=-65 channel=4 disconnects=0 reason=0 got_ip=1
+[W][taron-diag:032][taron-diag]: sockets=7/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60470>443 59:80>51293 60:80>51295
+[W][taron-diag:033][taron-diag]: up=70259 heap=105168 min=82180 largest=77824 loop_stack=3052 tx_stack=3136 phase=9 age=4294967295 q=2/4246 req=0 pause=0 welcome=1 gen=1 events=17 last=3/601 tx=9 err=0 ret=2281 ms=7/8 http=13 path=2 age=2152
+[W][taron-diag:032][taron-diag]: sockets=9/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60470>443 59:80>51293 60:80>51295 61:80>51296 62:80>51299
+[W][taron-diag:033][taron-diag]: up=75283 heap=99612 min=78912 largest=90112 loop_stack=3052 tx_stack=3136 phase=9 age=0 q=1/2123 req=0 pause=0 welcome=1 gen=1 events=18 last=3/4774 tx=11 err=0 ret=2281 ms=5/8 http=17 path=2 age=401
+[W][esp-idf:000][taron-cloud-tx]: E (75882) transport_ws: Error transport_poll_write(0)
+[W][esp-idf:000][taron-cloud-tx]: E (75884) websocket_client: esp_transport_write() returned 0, transport_error=ESP_OK, tls_error_code=0, tls_flags=0, errno=0
+[W][taron-diag:032][taron-diag]: sockets=10/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60471>443 59:80>51293 60:80>51295 61:80>51296 62:80>51299 63:80>51301
+[W][taron-diag:033][taron-diag]: up=80289 heap=109740 min=73180 largest=90112 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=1/2123 req=0 pause=0 welcome=0 gen=2 events=23 last=5/3471 tx=12 err=1 ret=0 ms=1008/1008 http=19 path=2 age=600
+[W][esp-idf:000][httpd]: E (82153) httpd: httpd_accept_conn: error in accept (23)
+[W][taron-diag:032][taron-diag]: sockets=10/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60471>443 59:80>51293 60:80>51295 61:80>51296 62:80>51299 63:80>51301
+[W][taron-diag:033][taron-diag]: up=85296 heap=110076 min=73180 largest=90112 loop_stack=3052 tx_stack=2352 phase=9 age=0 q=1/403 req=0 pause=0 welcome=1 gen=3 events=30 last=3/790 tx=16 err=1 ret=571 ms=5/1008 http=19 path=2 age=5607
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60471>443
+[W][taron-diag:033][taron-diag]: up=90302 heap=113912 min=73180 largest=90112 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=3 events=31 last=3/4931 tx=16 err=1 ret=571 ms=5/1008 http=19 path=2 age=10613
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60471>443
+[W][taron-diag:033][taron-diag]: up=95309 heap=113912 min=73180 largest=90112 loop_stack=3052 tx_stack=2352 phase=9 age=0 q=0/0 req=0 pause=0 welcome=1 gen=3 events=31 last=3/9938 tx=16 err=1 ret=571 ms=5/1008 http=20 path=2 age=1111
+[W][taron-diag:479][httpd]: HTTP send path=1 blocked=160
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60471>443
+[W][taron-diag:033][taron-diag]: up=100314 heap=113912 min=73180 largest=90112 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=3 events=32 last=3/2639 tx=16 err=1 ret=571 ms=5/1008 http=22 path=2 age=1539
+[W][taron-diag:479][httpd]: HTTP send path=1 blocked=137
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60471>443
+[W][taron-diag:033][taron-diag]: up=105320 heap=113912 min=73180 largest=90112 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=3 events=32 last=3/7645 tx=16 err=1 ret=571 ms=5/1008 http=24 path=2 age=1854
+[W][taron-diag:479][httpd]: HTTP send path=1 blocked=196
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60471>443
+[W][taron-diag:033][taron-diag]: up=110326 heap=113912 min=73180 largest=90112 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=3 events=32 last=3/12651 tx=16 err=1 ret=571 ms=5/1008 http=25 path=1 age=4631
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60471>443
+[W][taron-diag:033][taron-diag]: up=115332 heap=113912 min=73180 largest=90112 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=3 events=34 last=3/2378 tx=17 err=1 ret=2283 ms=8/1008 http=25 path=1 age=9637
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60471>443
+[W][taron-diag:033][taron-diag]: up=120338 heap=110684 min=73180 largest=90112 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=1/123 req=0 pause=0 welcome=1 gen=3 events=34 last=3/7384 tx=18 err=1 ret=285 ms=6/1008 http=25 path=1 age=14643
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60471>443
+[W][taron-diag:033][taron-diag]: up=125344 heap=113940 min=73180 largest=90112 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=3 events=35 last=3/4220 tx=18 err=1 ret=285 ms=6/1008 http=25 path=1 age=19649
+[W][taron-network:045]: assoc=0 framework=1 ip=192.168.0.99 mask=255.255.255.0 gateway=192.168.0.1 dns=192.168.0.1 rssi=-65 channel=4 disconnects=0 reason=0 got_ip=1
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60471>443
+[W][taron-diag:033][taron-diag]: up=130350 heap=104112 min=73180 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=1/2126 req=0 pause=0 welcome=1 gen=3 events=36 last=3/1713 tx=19 err=1 ret=2284 ms=8/1008 http=25 path=1 age=24655
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60471>443
+[W][taron-diag:033][taron-diag]: up=135358 heap=111540 min=73180 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=0 q=0/0 req=0 pause=0 welcome=1 gen=3 events=37 last=3/4276 tx=19 err=1 ret=2284 ms=8/1008 http=25 path=1 age=29663
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60471>443
+[W][taron-diag:033][taron-diag]: up=140380 heap=111512 min=73180 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=3 events=37 last=3/9298 tx=19 err=1 ret=2284 ms=8/1008 http=25 path=1 age=34685
+[W][taron-diag:053][taron-cloud-tx]: Cloud paused; local HTTP only
+[W][taron-diag:032][taron-diag]: sockets=6/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:80>53563 59:80>53561
+[W][taron-diag:033][taron-diag]: up=145386 heap=141844 min=73180 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=1 welcome=0 gen=3 events=38 last=7/3292 tx=19 err=1 ret=2284 ms=8/1008 http=29 path=2 age=1289
+[W][taron-diag:032][taron-diag]: sockets=8/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:80>53563 59:80>53561 60:80>53564 61:80>53567
+[W][taron-diag:033][taron-diag]: up=150401 heap=141120 min=73180 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=1 welcome=0 gen=3 events=38 last=7/8307 tx=19 err=1 ret=2284 ms=8/1008 http=32 path=2 age=1845
+[W][taron-diag:032][taron-diag]: sockets=9/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:80>53563 59:80>53561 60:80>53564 61:80>53567 62:80>53569
+[W][taron-diag:033][taron-diag]: up=155407 heap=140764 min=73180 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=1 welcome=0 gen=3 events=38 last=7/13313 tx=19 err=1 ret=2284 ms=8/1008 http=35 path=2 age=2350
+[W][taron-diag:032][taron-diag]: sockets=9/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:80>53563 59:80>53561 60:80>53564 61:80>53567 62:80>53569
+[W][taron-diag:033][taron-diag]: up=160414 heap=140780 min=73180 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=1 welcome=0 gen=3 events=38 last=7/18320 tx=19 err=1 ret=2284 ms=8/1008 http=35 path=2 age=7357
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60472>443
+[W][taron-diag:033][taron-diag]: up=166317 heap=106992 min=68332 largest=55296 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=0 gen=3 events=40 last=5/4418 tx=19 err=1 ret=2284 ms=8/1008 http=37 path=3 age=4445
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60472>443
+[W][taron-diag:033][taron-diag]: up=171323 heap=109316 min=68332 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=1/403 req=0 pause=0 welcome=1 gen=4 events=46 last=3/735 tx=22 err=1 ret=571 ms=5/1008 http=37 path=3 age=9451
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60472>443
+[W][taron-diag:033][taron-diag]: up=176329 heap=111276 min=68332 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=4 events=47 last=3/4920 tx=22 err=1 ret=571 ms=5/1008 http=37 path=3 age=14457
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60472>443
+[W][taron-diag:033][taron-diag]: up=181335 heap=111276 min=68332 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=4 events=48 last=3/11 tx=23 err=1 ret=284 ms=5/1008 http=37 path=3 age=19463
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60472>443
+[W][taron-diag:033][taron-diag]: up=186341 heap=111276 min=68332 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=4 events=49 last=3/2815 tx=23 err=1 ret=284 ms=5/1008 http=37 path=3 age=24469
+[W][taron-network:045]: assoc=0 framework=1 ip=192.168.0.99 mask=255.255.255.0 gateway=192.168.0.1 dns=192.168.0.1 rssi=-65 channel=4 disconnects=0 reason=0 got_ip=1
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60472>443
+[W][taron-diag:033][taron-diag]: up=191347 heap=104492 min=68332 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=1/2126 req=0 pause=0 welcome=1 gen=4 events=49 last=3/7821 tx=24 err=1 ret=2284 ms=7/1008 http=37 path=3 age=29475
+[W][esp-idf:000][taron-cloud-tx]: E (195851) transport_ws: Error transport_poll_write(0)
+[W][esp-idf:000][taron-cloud-tx]: E (195854) websocket_client: esp_transport_write() returned 0, transport_error=ESP_OK, tls_error_code=0, tls_flags=0, errno=0
+[W][taron-diag:032][taron-diag]: sockets=4/10 54:80>0 55:32768>0 56:0>0 57:3232>0
+[W][taron-diag:033][taron-diag]: up=196353 heap=132740 min=68332 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=1/2126 req=0 pause=0 welcome=0 gen=5 events=52 last=7/821 tx=26 err=2 ret=0 ms=1011/1011 http=37 path=3 age=34481
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60473>443
+[W][taron-diag:033][taron-diag]: up=201359 heap=102624 min=66488 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=4/4742 req=0 pause=0 welcome=1 gen=6 events=58 last=3/78 tx=27 err=2 ret=2284 ms=7/1011 http=37 path=3 age=39487
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60473>443
+[W][taron-diag:033][taron-diag]: up=206365 heap=111276 min=66488 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=6 events=62 last=3/2286 tx=30 err=2 ret=571 ms=5/1011 http=37 path=3 age=44493
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60473>443
+[W][taron-diag:033][taron-diag]: up=211371 heap=111276 min=66488 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=6 events=62 last=3/7292 tx=30 err=2 ret=571 ms=5/1011 http=37 path=3 age=49499
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60473>443
+[W][taron-diag:033][taron-diag]: up=216377 heap=106316 min=66488 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=6 events=62 last=3/12298 tx=30 err=2 ret=571 ms=5/1011 http=37 path=3 age=54505
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60473>443
+[W][taron-diag:033][taron-diag]: up=221383 heap=111276 min=66488 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=6 events=63 last=3/4774 tx=30 err=2 ret=571 ms=5/1011 http=37 path=3 age=59511
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60473>443
+[W][taron-diag:033][taron-diag]: up=226389 heap=111276 min=66488 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=6 events=63 last=3/9780 tx=30 err=2 ret=571 ms=5/1011 http=37 path=3 age=64517
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60473>443
+[W][taron-diag:033][taron-diag]: up=231395 heap=104496 min=66488 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=1/2126 req=0 pause=0 welcome=1 gen=6 events=63 last=3/14786 tx=31 err=2 ret=2284 ms=6/1011 http=37 path=3 age=69523
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60473>443
+[W][taron-diag:033][taron-diag]: up=236401 heap=111276 min=66488 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=6 events=65 last=3/3969 tx=31 err=2 ret=2284 ms=6/1011 http=37 path=3 age=74529
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60473>443
+[W][taron-diag:033][taron-diag]: up=241407 heap=109600 min=66488 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=1/122 req=0 pause=0 welcome=1 gen=6 events=65 last=3/8975 tx=32 err=2 ret=284 ms=5/1011 http=37 path=3 age=79535
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60473>443
+[W][taron-diag:033][taron-diag]: up=246413 heap=111276 min=66488 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=6 events=66 last=3/4787 tx=32 err=2 ret=284 ms=5/1011 http=37 path=3 age=84541
+[W][taron-network:045]: assoc=0 framework=1 ip=192.168.0.99 mask=255.255.255.0 gateway=192.168.0.1 dns=192.168.0.1 rssi=-65 channel=4 disconnects=0 reason=0 got_ip=1
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60473>443
+[W][taron-diag:033][taron-diag]: up=251419 heap=111276 min=66488 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=6 events=68 last=3/346 tx=33 err=2 ret=2284 ms=7/1011 http=37 path=3 age=89547
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60473>443
+[W][taron-diag:033][taron-diag]: up=256425 heap=111448 min=66488 largest=77824 loop_stack=3052 tx_stack=2352 phase=23 age=4294967272 q=0/0 req=0 pause=0 welcome=1 gen=6 events=68 last=3/5352 tx=33 err=2 ret=2284 ms=7/1011 http=37 path=3 age=94553
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60473>443
+[W][taron-diag:033][taron-diag]: up=261475 heap=111448 min=66488 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=6 events=68 last=3/10402 tx=33 err=2 ret=2284 ms=7/1011 http=37 path=3 age=99603
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60473>443
+[W][taron-diag:033][taron-diag]: up=266481 heap=111448 min=66488 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=6 events=69 last=3/2247 tx=33 err=2 ret=2284 ms=7/1011 http=37 path=3 age=104609
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60473>443
+[W][taron-diag:033][taron-diag]: up=271511 heap=111448 min=66488 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=6 events=69 last=3/7277 tx=33 err=2 ret=2284 ms=7/1011 http=37 path=3 age=109639
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60473>443
+[W][taron-diag:033][taron-diag]: up=276540 heap=111448 min=66488 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=6 events=69 last=3/12306 tx=33 err=2 ret=2284 ms=7/1011 http=37 path=3 age=114668
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60473>443
+[W][taron-diag:033][taron-diag]: up=281594 heap=104668 min=66488 largest=77824 loop_stack=3052 tx_stack=2352 phase=9 age=4294967295 q=1/2126 req=0 pause=0 welcome=1 gen=6 events=70 last=3/2059 tx=34 err=2 ret=2284 ms=6/1011 http=37 path=3 age=119722
+[W][esp-idf:000][taron-cloud-tx]: E (285939) transport_ws: Error transport_poll_write(0)
+[W][esp-idf:000][taron-cloud-tx]: E (285942) websocket_client: esp_transport_write() returned 0, transport_error=ESP_OK, tls_error_code=0, tls_flags=0, errno=0
+[W][taron-diag:032][taron-diag]: sockets=4/10 54:80>0 55:32768>0 56:0>0 57:3232>0
+[W][taron-diag:033][taron-diag]: up=286608 heap=132744 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=0 q=1/2126 req=0 pause=0 welcome=0 gen=7 events=73 last=7/987 tx=36 err=3 ret=0 ms=1011/1011 http=37 path=3 age=124736
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=291614 heap=109216 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=1/2126 req=0 pause=0 welcome=0 gen=8 events=76 last=1/845 tx=36 err=3 ret=0 ms=1011/1011 http=37 path=3 age=129742
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=296622 heap=109480 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=1/403 req=0 pause=0 welcome=1 gen=8 events=82 last=3/773 tx=40 err=3 ret=571 ms=5/1011 http=37 path=3 age=134750
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=301628 heap=108276 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=1/122 req=0 pause=0 welcome=1 gen=8 events=83 last=3/3830 tx=41 err=3 ret=284 ms=5/1011 http=37 path=3 age=139756
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=306634 heap=111336 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=84 last=3/3995 tx=41 err=3 ret=284 ms=5/1011 http=37 path=3 age=144762
+[W][taron-network:045]: assoc=0 framework=1 ip=192.168.0.99 mask=255.255.255.0 gateway=192.168.0.1 dns=192.168.0.1 rssi=-65 channel=4 disconnects=0 reason=0 got_ip=1
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=311640 heap=111440 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=86 last=3/288 tx=42 err=3 ret=2284 ms=6/1011 http=37 path=3 age=149768
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=316646 heap=111440 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=86 last=3/5294 tx=42 err=3 ret=2284 ms=6/1011 http=37 path=3 age=154774
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=321652 heap=111440 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=86 last=3/10300 tx=42 err=3 ret=2284 ms=6/1011 http=37 path=3 age=159780
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=326658 heap=111612 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=87 last=3/2783 tx=42 err=3 ret=2284 ms=6/1011 http=37 path=3 age=164786
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=331664 heap=111612 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=87 last=3/7789 tx=42 err=3 ret=2284 ms=6/1011 http=37 path=3 age=169792
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=336670 heap=111612 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=87 last=3/12795 tx=42 err=3 ret=2284 ms=6/1011 http=37 path=3 age=174798
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=341676 heap=111612 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=89 last=3/300 tx=43 err=3 ret=2284 ms=7/1011 http=37 path=3 age=179804
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=346682 heap=111612 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=89 last=3/5306 tx=43 err=3 ret=2284 ms=7/1011 http=37 path=3 age=184810
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=351689 heap=111612 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=0 q=0/0 req=0 pause=0 welcome=1 gen=8 events=89 last=3/10313 tx=43 err=3 ret=2284 ms=7/1011 http=37 path=3 age=189817
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=356694 heap=111612 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967272 q=0/0 req=0 pause=0 welcome=1 gen=8 events=90 last=3/1779 tx=43 err=3 ret=2284 ms=7/1011 http=37 path=3 age=194822
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=361747 heap=106716 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=1/123 req=0 pause=0 welcome=1 gen=8 events=90 last=3/6832 tx=44 err=3 ret=285 ms=5/1011 http=37 path=3 age=199875
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=366769 heap=111612 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=91 last=3/4557 tx=44 err=3 ret=285 ms=5/1011 http=37 path=3 age=204897
+[W][taron-network:045]: assoc=0 framework=1 ip=192.168.0.99 mask=255.255.255.0 gateway=192.168.0.1 dns=192.168.0.1 rssi=-65 channel=4 disconnects=0 reason=0 got_ip=1
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=371797 heap=111612 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=0 q=0/0 req=0 pause=0 welcome=1 gen=8 events=93 last=3/537 tx=45 err=3 ret=2284 ms=6/1011 http=37 path=3 age=209925
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=376826 heap=111612 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=93 last=3/5566 tx=45 err=3 ret=2284 ms=6/1011 http=37 path=3 age=214954
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=381850 heap=111612 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=93 last=3/10590 tx=45 err=3 ret=2284 ms=6/1011 http=37 path=3 age=219978
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=386875 heap=111612 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=0 q=0/0 req=0 pause=0 welcome=1 gen=8 events=94 last=3/1124 tx=45 err=3 ret=2284 ms=6/1011 http=37 path=3 age=225003
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=391880 heap=111592 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967273 q=0/0 req=0 pause=0 welcome=1 gen=8 events=94 last=3/6129 tx=45 err=3 ret=2284 ms=6/1011 http=37 path=3 age=230008
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=396931 heap=111612 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=94 last=3/11180 tx=45 err=3 ret=2284 ms=6/1011 http=37 path=3 age=235059
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=401961 heap=108864 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=1/2126 req=0 pause=0 welcome=1 gen=8 events=95 last=3/731 tx=46 err=3 ret=2284 ms=7/1011 http=37 path=3 age=240089
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=406985 heap=111612 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=97 last=3/3721 tx=47 err=3 ret=2284 ms=8/1011 http=37 path=3 age=245113
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=411991 heap=111612 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967273 q=0/0 req=0 pause=0 welcome=1 gen=8 events=97 last=3/8727 tx=47 err=3 ret=2284 ms=8/1011 http=37 path=3 age=250119
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=417020 heap=111612 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=98 last=3/212 tx=47 err=3 ret=2284 ms=8/1011 http=37 path=3 age=255148
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=422072 heap=106704 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=1/123 req=0 pause=0 welcome=1 gen=8 events=98 last=3/5264 tx=48 err=3 ret=285 ms=5/1011 http=37 path=3 age=260200
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=427101 heap=111612 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=99 last=3/4680 tx=48 err=3 ret=285 ms=5/1011 http=37 path=3 age=265229
+[W][taron-network:045]: assoc=0 framework=1 ip=192.168.0.99 mask=255.255.255.0 gateway=192.168.0.1 dns=192.168.0.1 rssi=-65 channel=4 disconnects=0 reason=0 got_ip=1
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=432124 heap=111612 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=100 last=3/986 tx=49 err=3 ret=2284 ms=7/1011 http=37 path=3 age=270252
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=437153 heap=111612 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=101 last=3/3839 tx=49 err=3 ret=2284 ms=7/1011 http=37 path=3 age=275281
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=442179 heap=111612 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=101 last=3/8865 tx=49 err=3 ret=2284 ms=7/1011 http=37 path=3 age=280307
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=447206 heap=111612 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=101 last=3/13892 tx=49 err=3 ret=2284 ms=7/1011 http=37 path=3 age=285334
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=452229 heap=111612 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=0 q=0/0 req=0 pause=0 welcome=1 gen=8 events=102 last=3/4676 tx=49 err=3 ret=2284 ms=7/1011 http=37 path=3 age=290357
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=457234 heap=111612 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967272 q=0/0 req=0 pause=0 welcome=1 gen=8 events=102 last=3/9681 tx=49 err=3 ret=2284 ms=7/1011 http=37 path=3 age=295362
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=462284 heap=111612 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=103 last=3/913 tx=50 err=3 ret=2284 ms=7/1011 http=37 path=3 age=300412
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=467311 heap=111612 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=104 last=3/4752 tx=50 err=3 ret=2284 ms=7/1011 http=37 path=3 age=305439
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=472339 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=104 last=3/9780 tx=50 err=3 ret=2284 ms=7/1011 http=37 path=3 age=310467
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=477367 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=104 last=3/14808 tx=50 err=3 ret=2284 ms=7/1011 http=37 path=3 age=315495
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=482373 heap=106724 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=1/123 req=0 pause=0 welcome=1 gen=8 events=105 last=3/4306 tx=51 err=3 ret=285 ms=5/1011 http=37 path=3 age=320501
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=487403 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967272 q=0/0 req=0 pause=0 welcome=1 gen=8 events=106 last=3/3694 tx=51 err=3 ret=285 ms=5/1011 http=37 path=3 age=325531
+[W][taron-network:045]: assoc=0 framework=1 ip=192.168.0.99 mask=255.255.255.0 gateway=192.168.0.1 dns=192.168.0.1 rssi=-65 channel=4 disconnects=0 reason=0 got_ip=1
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=492454 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=107 last=3/925 tx=52 err=3 ret=2284 ms=7/1011 http=37 path=3 age=330582
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=497478 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=108 last=3/3722 tx=52 err=3 ret=2284 ms=7/1011 http=37 path=3 age=335606
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=502504 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=108 last=3/8748 tx=52 err=3 ret=2284 ms=7/1011 http=37 path=3 age=340632
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=507532 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=108 last=3/13776 tx=52 err=3 ret=2284 ms=7/1011 http=37 path=3 age=345660
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=512558 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=0 q=0/0 req=0 pause=0 welcome=1 gen=8 events=109 last=3/2411 tx=52 err=3 ret=2284 ms=7/1011 http=37 path=3 age=350686
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=517563 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967273 q=0/0 req=0 pause=0 welcome=1 gen=8 events=109 last=3/7416 tx=52 err=3 ret=2284 ms=7/1011 http=37 path=3 age=355691
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=522615 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=110 last=3/955 tx=53 err=3 ret=2286 ms=7/1011 http=37 path=3 age=360743
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=527621 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967273 q=0/0 req=0 pause=0 welcome=1 gen=8 events=111 last=3/2452 tx=53 err=3 ret=2286 ms=7/1011 http=37 path=3 age=365749
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=532650 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=111 last=3/7481 tx=53 err=3 ret=2286 ms=7/1011 http=37 path=3 age=370778
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=537703 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=111 last=3/12534 tx=53 err=3 ret=2286 ms=7/1011 http=37 path=3 age=375831
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=542728 heap=107940 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=0 q=1/123 req=0 pause=0 welcome=1 gen=8 events=112 last=3/2006 tx=54 err=3 ret=285 ms=6/1011 http=37 path=3 age=380856
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=547750 heap=110136 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=114 last=3/1245 tx=56 err=3 ret=285 ms=6/1011 http=37 path=3 age=385878
+[W][taron-network:045]: assoc=0 framework=1 ip=192.168.0.99 mask=255.255.255.0 gateway=192.168.0.1 dns=192.168.0.1 rssi=-66 channel=4 disconnects=0 reason=0 got_ip=1
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=552776 heap=109400 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=1/2128 req=0 pause=0 welcome=1 gen=8 events=114 last=3/6271 tx=58 err=3 ret=2286 ms=7/1011 http=37 path=3 age=390904
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=557800 heap=109400 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=0 q=1/2128 req=0 pause=0 welcome=1 gen=8 events=114 last=3/11295 tx=60 err=3 ret=2286 ms=8/1011 http=37 path=3 age=395928
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=562826 heap=111620 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=121 last=3/2624 tx=61 err=3 ret=2286 ms=7/1011 http=37 path=3 age=400954
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=567832 heap=111620 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967272 q=0/0 req=0 pause=0 welcome=1 gen=8 events=121 last=3/7630 tx=61 err=3 ret=2286 ms=7/1011 http=37 path=3 age=405960
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=572883 heap=111620 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=122 last=3/1172 tx=61 err=3 ret=2286 ms=7/1011 http=37 path=3 age=411011
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=577911 heap=111620 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=122 last=3/6200 tx=61 err=3 ret=2286 ms=7/1011 http=37 path=3 age=416039
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=582937 heap=111620 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=123 last=3/1471 tx=62 err=3 ret=2286 ms=7/1011 http=37 path=3 age=421065
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=587943 heap=111620 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967271 q=0/0 req=0 pause=0 welcome=1 gen=8 events=124 last=3/71 tx=62 err=3 ret=2286 ms=7/1011 http=37 path=3 age=426071
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=592994 heap=111620 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=0 q=0/0 req=0 pause=0 welcome=1 gen=8 events=124 last=3/5122 tx=62 err=3 ret=2286 ms=7/1011 http=37 path=3 age=431122
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=598024 heap=111620 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=124 last=3/10152 tx=62 err=3 ret=2286 ms=7/1011 http=37 path=3 age=436152
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=603054 heap=108456 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=1/123 req=0 pause=0 welcome=1 gen=8 events=125 last=3/630 tx=63 err=3 ret=285 ms=5/1011 http=37 path=3 age=441182
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=608078 heap=110020 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=127 last=3/182 tx=65 err=3 ret=285 ms=6/1011 http=37 path=3 age=446206
+[W][taron-network:045]: assoc=0 framework=1 ip=192.168.0.99 mask=255.255.255.0 gateway=192.168.0.1 dns=192.168.0.1 rssi=-65 channel=4 disconnects=0 reason=0 got_ip=1
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=613084 heap=111620 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967273 q=0/0 req=0 pause=0 welcome=1 gen=8 events=129 last=3/2180 tx=66 err=3 ret=2286 ms=5/1011 http=37 path=3 age=451212
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=618113 heap=111620 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967273 q=0/0 req=0 pause=0 welcome=1 gen=8 events=130 last=3/664 tx=66 err=3 ret=2286 ms=5/1011 http=37 path=3 age=456241
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=623142 heap=111620 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967272 q=0/0 req=0 pause=0 welcome=1 gen=8 events=130 last=3/5693 tx=66 err=3 ret=2286 ms=5/1011 http=37 path=3 age=461270
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=628171 heap=111620 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967273 q=0/0 req=0 pause=0 welcome=1 gen=8 events=130 last=3/10722 tx=66 err=3 ret=2286 ms=5/1011 http=37 path=3 age=466299
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=633223 heap=111620 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=131 last=3/248 tx=66 err=3 ret=2286 ms=5/1011 http=37 path=3 age=471351
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=638251 heap=111620 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=0 q=0/0 req=0 pause=0 welcome=1 gen=8 events=131 last=3/5276 tx=66 err=3 ret=2286 ms=5/1011 http=37 path=3 age=476379
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=643256 heap=111600 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967272 q=0/0 req=0 pause=0 welcome=1 gen=8 events=132 last=3/1876 tx=67 err=3 ret=2286 ms=7/1011 http=37 path=3 age=481384
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=648286 heap=111620 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967272 q=0/0 req=0 pause=0 welcome=1 gen=8 events=132 last=3/6906 tx=67 err=3 ret=2286 ms=7/1011 http=37 path=3 age=486414
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=653316 heap=111620 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967272 q=0/0 req=0 pause=0 welcome=1 gen=8 events=133 last=3/4445 tx=67 err=3 ret=2286 ms=7/1011 http=37 path=3 age=491444
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=658345 heap=111620 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967273 q=0/0 req=0 pause=0 welcome=1 gen=8 events=133 last=3/9474 tx=67 err=3 ret=2286 ms=7/1011 http=37 path=3 age=496473
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=663397 heap=106724 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=1/123 req=0 pause=0 welcome=1 gen=8 events=133 last=3/14526 tx=68 err=3 ret=285 ms=5/1011 http=37 path=3 age=501525
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=668423 heap=111620 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=135 last=3/4436 tx=68 err=3 ret=285 ms=5/1011 http=37 path=3 age=506551
+[W][taron-network:045]: assoc=0 framework=1 ip=192.168.0.99 mask=255.255.255.0 gateway=192.168.0.1 dns=192.168.0.1 rssi=-66 channel=4 disconnects=0 reason=0 got_ip=1
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=673451 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=0 q=0/0 req=0 pause=0 welcome=1 gen=8 events=136 last=3/2008 tx=69 err=3 ret=2286 ms=8/1011 http=37 path=3 age=511579
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=678476 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=136 last=3/7033 tx=69 err=3 ret=2286 ms=8/1011 http=37 path=3 age=516604
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=683500 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=0 q=0/0 req=0 pause=0 welcome=1 gen=8 events=137 last=3/3511 tx=69 err=3 ret=2286 ms=8/1011 http=37 path=3 age=521628
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=688505 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967272 q=0/0 req=0 pause=0 welcome=1 gen=8 events=137 last=3/8516 tx=69 err=3 ret=2286 ms=8/1011 http=37 path=3 age=526633
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=693558 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=137 last=3/13569 tx=69 err=3 ret=2286 ms=8/1011 http=37 path=3 age=531686
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=698589 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=138 last=3/3017 tx=69 err=3 ret=2286 ms=8/1011 http=37 path=3 age=536717
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=703612 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=139 last=3/2000 tx=70 err=3 ret=2286 ms=7/1011 http=37 path=3 age=541740
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=708639 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=139 last=3/7027 tx=70 err=3 ret=2286 ms=7/1011 http=37 path=3 age=546767
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=713666 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=0 q=0/0 req=0 pause=0 welcome=1 gen=8 events=140 last=3/2486 tx=70 err=3 ret=2286 ms=7/1011 http=37 path=3 age=551794
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=718672 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967272 q=0/0 req=0 pause=0 welcome=1 gen=8 events=140 last=3/7492 tx=70 err=3 ret=2286 ms=7/1011 http=37 path=3 age=556800
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=723724 heap=106736 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=1/123 req=0 pause=0 welcome=1 gen=8 events=140 last=3/12544 tx=71 err=3 ret=285 ms=5/1011 http=37 path=3 age=561852
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=728744 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=143 last=3/2755 tx=72 err=3 ret=285 ms=4/1011 http=37 path=3 age=566872
+[W][taron-network:045]: assoc=0 framework=1 ip=192.168.0.99 mask=255.255.255.0 gateway=192.168.0.1 dns=192.168.0.1 rssi=-67 channel=4 disconnects=0 reason=0 got_ip=1
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=733765 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=0 q=0/0 req=0 pause=0 welcome=1 gen=8 events=144 last=3/2435 tx=73 err=3 ret=2286 ms=7/1011 http=37 path=3 age=571893
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=738791 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=144 last=3/7461 tx=73 err=3 ret=2286 ms=7/1011 http=37 path=3 age=576919
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=743820 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=145 last=3/1989 tx=73 err=3 ret=2286 ms=7/1011 http=37 path=3 age=581948
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=748849 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967294 q=0/0 req=0 pause=0 welcome=1 gen=8 events=145 last=3/7018 tx=73 err=3 ret=2286 ms=7/1011 http=37 path=3 age=586977
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=753878 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=145 last=3/12047 tx=73 err=3 ret=2286 ms=7/1011 http=37 path=3 age=592006
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=758905 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=146 last=3/1504 tx=73 err=3 ret=2286 ms=7/1011 http=37 path=3 age=597033
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=763929 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=0 q=0/0 req=0 pause=0 welcome=1 gen=8 events=147 last=3/2496 tx=74 err=3 ret=2286 ms=8/1011 http=37 path=3 age=602057
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=768934 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=147 last=3/7501 tx=74 err=3 ret=2286 ms=8/1011 http=37 path=3 age=607062
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=773987 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=148 last=3/1056 tx=74 err=3 ret=2286 ms=8/1011 http=37 path=3 age=612115
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=778993 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967273 q=0/0 req=0 pause=0 welcome=1 gen=8 events=148 last=3/6062 tx=74 err=3 ret=2286 ms=8/1011 http=37 path=3 age=617121
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=784041 heap=106736 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=1/123 req=0 pause=0 welcome=1 gen=8 events=148 last=3/11110 tx=75 err=3 ret=285 ms=5/1011 http=37 path=3 age=622169
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=789065 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=150 last=3/97 tx=75 err=3 ret=285 ms=5/1011 http=37 path=3 age=627193
+[W][taron-network:045]: assoc=0 framework=1 ip=192.168.0.99 mask=255.255.255.0 gateway=192.168.0.1 dns=192.168.0.1 rssi=-66 channel=4 disconnects=0 reason=0 got_ip=1
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=794086 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=151 last=3/3251 tx=76 err=3 ret=2286 ms=7/1011 http=37 path=3 age=632214
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=799092 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967273 q=0/0 req=0 pause=0 welcome=1 gen=8 events=151 last=3/8257 tx=76 err=3 ret=2286 ms=7/1011 http=37 path=3 age=637220
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=804121 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=152 last=3/961 tx=76 err=3 ret=2286 ms=7/1011 http=37 path=3 age=642249
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=809150 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=152 last=3/5990 tx=76 err=3 ret=2286 ms=7/1011 http=37 path=3 age=647278
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=814180 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967272 q=0/0 req=0 pause=0 welcome=1 gen=8 events=152 last=3/11020 tx=76 err=3 ret=2286 ms=7/1011 http=37 path=3 age=652308
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=819210 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967272 q=0/0 req=0 pause=0 welcome=1 gen=8 events=153 last=3/468 tx=76 err=3 ret=2286 ms=7/1011 http=37 path=3 age=657338
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=824256 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=-1/0 req=-1 pause=0 welcome=1 gen=8 events=155 last=3/936 tx=78 err=3 ret=2286 ms=6/1011 http=37 path=3 age=662384
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=829285 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=155 last=3/5965 tx=78 err=3 ret=2286 ms=6/1011 http=37 path=3 age=667413
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=834291 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967273 q=0/0 req=0 pause=0 welcome=1 gen=8 events=156 last=3/462 tx=78 err=3 ret=2286 ms=6/1011 http=37 path=3 age=672419
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=839343 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=156 last=3/5514 tx=78 err=3 ret=2286 ms=6/1011 http=37 path=3 age=677471
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=844372 heap=106736 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=1/123 req=0 pause=0 welcome=1 gen=8 events=156 last=3/10543 tx=79 err=3 ret=285 ms=5/1011 http=37 path=3 age=682500
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=849397 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=160 last=3/851 tx=81 err=3 ret=285 ms=5/1011 http=37 path=3 age=687525
+[W][taron-network:045]: assoc=0 framework=1 ip=192.168.0.99 mask=255.255.255.0 gateway=192.168.0.1 dns=192.168.0.1 rssi=-67 channel=4 disconnects=0 reason=0 got_ip=1
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=854422 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=161 last=3/3228 tx=82 err=3 ret=2286 ms=7/1011 http=37 path=3 age=692550
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=859428 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=161 last=3/8234 tx=82 err=3 ret=2286 ms=7/1011 http=37 path=3 age=697556
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=864457 heap=106672 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967270 q=0/0 req=0 pause=0 welcome=1 gen=8 events=161 last=3/13263 tx=82 err=3 ret=2286 ms=7/1011 http=37 path=3 age=702585
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=869510 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=162 last=3/4792 tx=82 err=3 ret=2286 ms=7/1011 http=37 path=3 age=707638
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=874537 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=0 q=0/0 req=0 pause=0 welcome=1 gen=8 events=162 last=3/9819 tx=82 err=3 ret=2286 ms=7/1011 http=37 path=3 age=712665
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=879563 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=162 last=3/14845 tx=82 err=3 ret=2286 ms=7/1011 http=37 path=3 age=717691
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=884588 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=165 last=3/766 tx=84 err=3 ret=2286 ms=5/1011 http=37 path=3 age=722716
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=889594 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967273 q=0/0 req=0 pause=0 welcome=1 gen=8 events=165 last=3/5772 tx=84 err=3 ret=2286 ms=5/1011 http=37 path=3 age=727722
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=894623 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=165 last=3/10801 tx=84 err=3 ret=2286 ms=5/1011 http=37 path=3 age=732751
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=899652 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967273 q=0/0 req=0 pause=0 welcome=1 gen=8 events=166 last=3/4373 tx=84 err=3 ret=2286 ms=5/1011 http=37 path=3 age=737780
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=904700 heap=111460 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=1/123 req=0 pause=0 welcome=1 gen=8 events=166 last=3/9421 tx=85 err=3 ret=285 ms=4/1011 http=37 path=3 age=742828
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=909727 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=167 last=3/4884 tx=85 err=3 ret=285 ms=4/1011 http=37 path=3 age=747855
+[W][taron-network:045]: assoc=0 framework=1 ip=192.168.0.99 mask=255.255.255.0 gateway=192.168.0.1 dns=192.168.0.1 rssi=-66 channel=4 disconnects=0 reason=0 got_ip=1
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=914750 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=169 last=3/3647 tx=86 err=3 ret=2286 ms=7/1011 http=37 path=3 age=752878
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=919781 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=169 last=3/8678 tx=86 err=3 ret=2286 ms=7/1011 http=37 path=3 age=757909
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=924804 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=169 last=3/13701 tx=86 err=3 ret=2286 ms=7/1011 http=37 path=3 age=762932
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=929832 heap=111632 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=170 last=3/4178 tx=86 err=3 ret=2286 ms=7/1011 http=37 path=3 age=767960
+[W][taron-diag:071]: Clock callback up=931201 utc=1794255001
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=934858 heap=111620 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=0 q=0/0 req=0 pause=0 welcome=1 gen=8 events=170 last=3/9204 tx=86 err=3 ret=2286 ms=7/1011 http=37 path=3 age=772986
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=939864 heap=111620 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967273 q=0/0 req=0 pause=0 welcome=1 gen=8 events=170 last=3/14210 tx=86 err=3 ret=2286 ms=7/1011 http=37 path=3 age=777992
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=944916 heap=111640 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=173 last=3/1230 tx=88 err=3 ret=2286 ms=5/1011 http=37 path=3 age=783044
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=949922 heap=111640 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967272 q=0/0 req=0 pause=0 welcome=1 gen=8 events=173 last=3/6236 tx=88 err=3 ret=2286 ms=5/1011 http=37 path=3 age=788050
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=954974 heap=111640 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=173 last=3/11288 tx=88 err=3 ret=2286 ms=5/1011 http=37 path=3 age=793102
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=959980 heap=111640 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=174 last=3/3789 tx=88 err=3 ret=2286 ms=5/1011 http=37 path=3 age=798108
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=965033 heap=106228 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=1/123 req=0 pause=0 welcome=1 gen=8 events=174 last=3/8842 tx=89 err=3 ret=285 ms=5/1011 http=37 path=3 age=803161
+[W][taron-network:045]: assoc=0 framework=1 ip=192.168.0.99 mask=255.255.255.0 gateway=192.168.0.1 dns=192.168.0.1 rssi=-64 channel=4 disconnects=0 reason=0 got_ip=1
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=970040 heap=106052 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967271 q=0/0 req=0 pause=0 welcome=1 gen=8 events=175 last=3/4563 tx=89 err=3 ret=285 ms=5/1011 http=37 path=3 age=808168
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=975090 heap=111640 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=177 last=3/4017 tx=90 err=3 ret=2286 ms=10/1011 http=37 path=3 age=813218
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=980117 heap=111640 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=177 last=3/9044 tx=90 err=3 ret=2286 ms=10/1011 http=37 path=3 age=818245
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=985146 heap=111640 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=0 q=0/0 req=0 pause=0 welcome=1 gen=8 events=177 last=3/14073 tx=90 err=3 ret=2286 ms=10/1011 http=37 path=3 age=823274
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=990170 heap=111640 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=178 last=3/3507 tx=90 err=3 ret=2286 ms=10/1011 http=37 path=3 age=828298
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=995176 heap=111640 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=23 age=4294967273 q=0/0 req=0 pause=0 welcome=1 gen=8 events=178 last=3/8513 tx=90 err=3 ret=2286 ms=10/1011 http=37 path=3 age=833304
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1000205 heap=111640 min=66488 largest=77824 loop_stack=3052 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=178 last=3/13542 tx=90 err=3 ret=2286 ms=10/1011 http=37 path=3 age=838333
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1005235 heap=108604 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=2/2450 req=0 pause=0 welcome=1 gen=8 events=181 last=3/775 tx=92 err=3 ret=467 ms=5/1011 http=37 path=3 age=843363
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1010241 heap=111324 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=183 last=3/3820 tx=93 err=3 ret=2299 ms=8/1011 http=37 path=3 age=848369
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1015248 heap=111324 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=183 last=3/8827 tx=93 err=3 ret=2299 ms=8/1011 http=37 path=3 age=853376
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1020254 heap=111324 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=184 last=3/3309 tx=93 err=3 ret=2299 ms=8/1011 http=37 path=3 age=858382
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1025260 heap=109656 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=1/123 req=0 pause=0 welcome=1 gen=8 events=184 last=3/8315 tx=94 err=3 ret=285 ms=5/1011 http=37 path=3 age=863388
+[W][taron-network:045]: assoc=0 framework=1 ip=192.168.0.99 mask=255.255.255.0 gateway=192.168.0.1 dns=192.168.0.1 rssi=-66 channel=4 disconnects=0 reason=0 got_ip=1
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1030266 heap=104408 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=1/2142 req=0 pause=0 welcome=1 gen=8 events=185 last=3/4678 tx=95 err=3 ret=2300 ms=7/1011 http=37 path=3 age=868394
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1035272 heap=111324 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=188 last=3/1965 tx=96 err=3 ret=2300 ms=5/1011 http=37 path=3 age=873400
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1040278 heap=111324 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=188 last=3/6971 tx=96 err=3 ret=2300 ms=5/1011 http=37 path=3 age=878406
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1045284 heap=111324 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=188 last=3/11977 tx=96 err=3 ret=2300 ms=5/1011 http=37 path=3 age=883412
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1050290 heap=111324 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=189 last=3/1669 tx=96 err=3 ret=2300 ms=5/1011 http=37 path=3 age=888418
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1055317 heap=111324 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=189 last=3/6696 tx=96 err=3 ret=2300 ms=5/1011 http=37 path=3 age=893445
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1060323 heap=111324 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=189 last=3/11702 tx=96 err=3 ret=2300 ms=5/1011 http=37 path=3 age=898451
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1065353 heap=111324 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=23 age=4294967272 q=0/0 req=0 pause=0 welcome=1 gen=8 events=191 last=3/2484 tx=97 err=3 ret=2300 ms=8/1011 http=37 path=3 age=903481
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1070405 heap=111324 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=191 last=3/7536 tx=97 err=3 ret=2300 ms=8/1011 http=37 path=3 age=908533
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1075412 heap=111324 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=23 age=4294967272 q=0/0 req=0 pause=0 welcome=1 gen=8 events=191 last=3/12543 tx=97 err=3 ret=2300 ms=8/1011 http=37 path=3 age=913540
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1080442 heap=111324 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=23 age=4294967272 q=0/0 req=0 pause=0 welcome=1 gen=8 events=192 last=3/1983 tx=97 err=3 ret=2300 ms=8/1011 http=37 path=3 age=918570
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1085495 heap=108160 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=1/123 req=0 pause=0 welcome=1 gen=8 events=192 last=3/7036 tx=98 err=3 ret=285 ms=5/1011 http=37 path=3 age=923623
+[W][taron-network:045]: assoc=0 framework=1 ip=192.168.0.99 mask=255.255.255.0 gateway=192.168.0.1 dns=192.168.0.1 rssi=-66 channel=4 disconnects=0 reason=0 got_ip=1
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1090523 heap=104432 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=1/2142 req=0 pause=0 welcome=1 gen=8 events=194 last=3/2004 tx=99 err=3 ret=285 ms=3/1011 http=37 path=3 age=928651
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1095546 heap=111312 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=0 q=0/0 req=0 pause=0 welcome=1 gen=8 events=197 last=3/1164 tx=101 err=3 ret=2300 ms=4/1011 http=37 path=3 age=933674
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1100551 heap=107848 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=197 last=3/6169 tx=101 err=3 ret=2300 ms=4/1011 http=37 path=3 age=938679
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1105580 heap=111312 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=23 age=4294967272 q=0/0 req=0 pause=0 welcome=1 gen=8 events=197 last=3/11198 tx=101 err=3 ret=2300 ms=4/1011 http=37 path=3 age=943708
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1110631 heap=111312 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=198 last=3/732 tx=101 err=3 ret=2300 ms=4/1011 http=37 path=3 age=948759
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1115660 heap=111312 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=0 q=0/0 req=0 pause=0 welcome=1 gen=8 events=198 last=3/5761 tx=101 err=3 ret=2300 ms=4/1011 http=37 path=3 age=953788
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1120665 heap=105604 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=23 age=4294967271 q=0/0 req=0 pause=0 welcome=1 gen=8 events=198 last=3/10766 tx=101 err=3 ret=2300 ms=4/1011 http=37 path=3 age=958793
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1125715 heap=111312 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=200 last=3/453 tx=102 err=3 ret=2300 ms=7/1011 http=37 path=3 age=963843
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1130745 heap=111312 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=200 last=3/5483 tx=102 err=3 ret=2300 ms=7/1011 http=37 path=3 age=968873
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1135751 heap=111312 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=23 age=4294967272 q=0/0 req=0 pause=0 welcome=1 gen=8 events=200 last=3/10489 tx=102 err=3 ret=2300 ms=7/1011 http=37 path=3 age=973879
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1140781 heap=108084 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=8 events=200 last=3/15519 tx=102 err=3 ret=2300 ms=7/1011 http=37 path=3 age=978909
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1145836 heap=106416 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=1/123 req=0 pause=0 welcome=1 gen=8 events=201 last=3/5023 tx=103 err=3 ret=285 ms=5/1011 http=37 path=3 age=983964
+[W][taron-network:045]: assoc=0 framework=1 ip=192.168.0.99 mask=255.255.255.0 gateway=192.168.0.1 dns=192.168.0.1 rssi=-66 channel=4 disconnects=0 reason=0 got_ip=1
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60474>443
+[W][taron-diag:033][taron-diag]: up=1150862 heap=104396 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=1/2142 req=0 pause=0 welcome=1 gen=8 events=202 last=3/4557 tx=104 err=3 ret=2300 ms=7/1011 http=37 path=3 age=988990
+[W][esp-idf:000][taron-cloud-tx]: E (1155726) transport_ws: Error transport_poll_write(0)
+[W][esp-idf:000][taron-cloud-tx]: E (1155728) websocket_client: esp_transport_write() returned 0, transport_error=ESP_OK, tls_error_code=0, tls_flags=0, errno=0
+[W][taron-diag:032][taron-diag]: sockets=4/10 54:80>0 55:32768>0 56:0>0 57:3232>0
+[W][taron-diag:033][taron-diag]: up=1155875 heap=132464 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=0 q=1/2142 req=0 pause=0 welcome=0 gen=9 events=205 last=7/468 tx=106 err=4 ret=0 ms=1008/1011 http=37 path=3 age=994003
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60475>443
+[W][taron-diag:033][taron-diag]: up=1160880 heap=105948 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=1/2142 req=0 pause=0 welcome=0 gen=10 events=208 last=1/477 tx=106 err=4 ret=0 ms=1008/1011 http=37 path=3 age=999008
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60475>443
+[W][taron-diag:033][taron-diag]: up=1165886 heap=110176 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=2/490 req=0 pause=0 welcome=1 gen=10 events=213 last=3/1004 tx=109 err=4 ret=252 ms=5/1011 http=37 path=3 age=1004014
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60475>443
+[W][taron-diag:033][taron-diag]: up=1170892 heap=111312 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=10 events=215 last=3/2992 tx=110 err=4 ret=571 ms=6/1011 http=37 path=3 age=1009020
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60475>443
+[W][taron-diag:033][taron-diag]: up=1175914 heap=111312 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=10 events=215 last=3/8014 tx=110 err=4 ret=571 ms=6/1011 http=37 path=3 age=1014042
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60475>443
+[W][taron-diag:033][taron-diag]: up=1180943 heap=111312 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=0 q=0/0 req=0 pause=0 welcome=1 gen=10 events=216 last=3/2656 tx=110 err=4 ret=571 ms=6/1011 http=37 path=3 age=1019071
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60475>443
+[W][taron-diag:033][taron-diag]: up=1185968 heap=111312 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=0 q=0/0 req=0 pause=0 welcome=1 gen=10 events=216 last=3/7681 tx=110 err=4 ret=571 ms=6/1011 http=37 path=3 age=1024096
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60475>443
+[W][taron-diag:033][taron-diag]: up=1190996 heap=111312 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=10 events=216 last=3/12709 tx=110 err=4 ret=571 ms=6/1011 http=37 path=3 age=1029124
+[W][taron-diag:032][taron-diag]: sockets=5/10 54:80>0 55:32768>0 56:0>0 57:3232>0 58:60475>443
+[W][taron-diag:033][taron-diag]: up=1196021 heap=111312 min=66488 largest=77824 loop_stack=2844 tx_stack=2304 phase=9 age=4294967295 q=0/0 req=0 pause=0 welcome=1 gen=10 events=218 last=3/2274 tx=111 err=4 ret=2300 ms=7/1011 http=37 path=3 age=1034149

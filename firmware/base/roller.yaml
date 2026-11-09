@@ -17,6 +17,10 @@ esp32:
     type: esp-idf
     sdkconfig_options:
       CONFIG_ESP_TIMER_SUPPORTS_ISR_DISPATCH_METHOD: "y"
+      # Reserve slots for WSS, DNS/SNTP and OTA alongside the HTTP server.
+      # With the former limit of 10, five persistent HTTP clients exhausted
+      # the global pool before HTTP's own seven-client LRU limit was reached.
+      CONFIG_LWIP_MAX_SOCKETS: "16"
     advanced:
       enable_ota_rollback: true
 safe_mode:
