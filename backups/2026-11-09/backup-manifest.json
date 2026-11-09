@@ -93,5 +93,13 @@
       "bytes": 7660413,
       "sha256": "7594241e77cf204a8c27cba764c8d95c61b0fcf1ea528e473a010e086c714267"
     }
+  ],
+  "attachments": [
+    {
+      "name": "rollerblind.3mf",
+      "path": "reference-models/rollerblind.3mf",
+      "bytes": 4384039,
+      "sha256": "e95c817d13701711625fafe1ab7241cee0aa2fcba69ae6a267434ba79fb784d9"
+    }
   ]
 }

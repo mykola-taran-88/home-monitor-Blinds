@@ -15,6 +15,19 @@ def main():
     parser.add_argument('--verify-only', action='store_true')
     args = parser.parse_args()
     manifest = json.loads((args.backup / 'backup-manifest.json').read_text(encoding='utf-8'))
+    attachments = manifest.get('attachments', [])
+    for item in attachments:
+        path = PurePosixPath(item['path'])
+        if (Path(item['name']).name != item['name'] or path.is_absolute()
+                or '..' in path.parts or '\\' in item['path'] or ':' in item['path']):
+            raise SystemExit('Unsafe attachment path')
+        source = args.backup / item['name']
+        digest = hashlib.sha256()
+        with source.open('rb') as stream:
+            while block := stream.read(1024 * 1024):
+                digest.update(block)
+        if source.stat().st_size != item['bytes'] or digest.hexdigest() != item['sha256']:
+            raise SystemExit('Attachment verification failed: ' + item['name'])
     if not args.verify_only and args.output.exists() and any(args.output.iterdir()):
         raise SystemExit('Output must be a new or empty directory; existing files will not be overwritten.')
     with tempfile.TemporaryDirectory(prefix='taron-restore-') as temporary:
@@ -43,6 +56,10 @@ def main():
             expected = {entry['path']: entry for entry in inventory['files']}
             if len(expected) != len(inventory['files']):
                 raise SystemExit('Duplicate inventory paths')
+            extra_paths = {item['path'] for item in attachments}
+            if (len(extra_paths) != len(attachments)
+                    or extra_paths & (set(expected) | {'RECOVERY-INVENTORY.json'})):
+                raise SystemExit('Duplicate or colliding attachment paths')
             names = bundle.namelist()
             if len(set(names)) != len(names) or set(names) != set(expected) | {'RECOVERY-INVENTORY.json'}:
                 raise SystemExit('Unexpected archive entries')
@@ -67,7 +84,12 @@ def main():
                     target.parent.mkdir(parents=True, exist_ok=True)
                     with bundle.open(name) as source, target.open('wb') as destination:
                         shutil.copyfileobj(source, destination)
-        print(json.dumps({'verified': True, 'files': len(expected), 'parts': len(manifest['parts']),
+                for item in attachments:
+                    target = args.output.joinpath(*PurePosixPath(item['path']).parts)
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(args.backup / item['name'], target)
+        print(json.dumps({'verified': True, 'files': len(expected) + len(attachments), 'parts': len(manifest['parts']),
+                          'attachments': len(attachments),
                           'extracted': not args.verify_only,
                           'output': str(args.output.resolve()) if not args.verify_only else None}))
 
