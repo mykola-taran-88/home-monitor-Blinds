@@ -1,0 +1,6 @@
+{
+  "sql_import_test": "passed",
+  "tables": 81,
+  "integrity_check": "ok",
+  "blinds_required_tables_present": true
+}

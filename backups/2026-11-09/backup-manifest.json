@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "created_at": "2026-11-09T11:42:28.438470+00:00",
+  "private": true,
+  "encrypted": false,
+  "archive_bytes": 762635133,
+  "archive_sha256": "b27d91db66a0f72f76657d5837bf6a3866a156d4d558ed42a1242b0ae1a31ffa",
+  "file_count": 2661,
+  "uncompressed_bytes": 1385058574,
+  "parts": [
+    {
+      "name": "TarON-workspace-2026-11-09.zip.part001",
+      "bytes": 47185920,
+      "sha256": "65aebff261d57dce35489f6e21b6dbb1e1f5da62ec5394d58030487eae81c487"
+    },
+    {
+      "name": "TarON-workspace-2026-11-09.zip.part002",
+      "bytes": 47185920,
+      "sha256": "653e55634497304661d057aa5481376ffb1b70f0c18c5f26fede810c173edcd2"
+    },
+    {
+      "name": "TarON-workspace-2026-11-09.zip.part003",
+      "bytes": 47185920,
+      "sha256": "ed6ff56c3b68f7a1bfdff4f84cbfb236a387655c0e59b7ae0b789fa6083ac221"
+    },
+    {
+      "name": "TarON-workspace-2026-11-09.zip.part004",
+      "bytes": 47185920,
+      "sha256": "041124b9ce9bce34ebe3cb93a1a38cd9ed2df6e5d1b25997a40b0c23502ffc14"
+    },
+    {
+      "name": "TarON-workspace-2026-11-09.zip.part005",
+      "bytes": 47185920,
+      "sha256": "bebedecf11e7fd88ed77c460d56f731d5d2adb95eee92ed470e38ec8bb645ae2"
+    },
+    {
+      "name": "TarON-workspace-2026-11-09.zip.part006",
+      "bytes": 47185920,
+      "sha256": "fe33d82259440cef1097401a4f7c564288ba1fa965120004e63c790922f27ff9"
+    },
+    {
+      "name": "TarON-workspace-2026-11-09.zip.part007",
+      "bytes": 47185920,
+      "sha256": "000b1ecc5671f402823a3be27313cc9005a85082a9b48150be0eac51d7312e85"
+    },
+    {
+      "name": "TarON-workspace-2026-11-09.zip.part008",
+      "bytes": 47185920,
+      "sha256": "824e35c24dc90ba58b998d3e5eb8a9c6782095690050dbeb6f7a282fe63df85a"
+    },
+    {
+      "name": "TarON-workspace-2026-11-09.zip.part009",
+      "bytes": 47185920,
+      "sha256": "a380bc4445ebca20659f44c912618b8ce782bfd57d13aad4193ad78711c8f9e3"
+    },
+    {
+      "name": "TarON-workspace-2026-11-09.zip.part010",
+      "bytes": 47185920,
+      "sha256": "d206a59b134a8cc433eddd8886ac232887562b46d70ffa2f44ab6ee07287a8a2"
+    },
+    {
+      "name": "TarON-workspace-2026-11-09.zip.part011",
+      "bytes": 47185920,
+      "sha256": "542be445a03494e0118109192cf8aaeca8b365061940eddbc5f7267fae3f6697"
+    },
+    {
+      "name": "TarON-workspace-2026-11-09.zip.part012",
+      "bytes": 47185920,
+      "sha256": "50c163cb4821ea1fd7aedd3d47bcee1257f7f2218500b3f127af86af8860d795"
+    },
+    {
+      "name": "TarON-workspace-2026-11-09.zip.part013",
+      "bytes": 47185920,
+      "sha256": "4890c4e2caf2cc61c158d87bbc11e6bb70ddad9c04e88100df38817d8c10165d"
+    },
+    {
+      "name": "TarON-workspace-2026-11-09.zip.part014",
+      "bytes": 47185920,
+      "sha256": "6cc06153ebfaf5aa7349c4e62bc2b42188d85826593e46f6eaf8009a45a35d22"
+    },
+    {
+      "name": "TarON-workspace-2026-11-09.zip.part015",
+      "bytes": 47185920,
+      "sha256": "d8da087f0c5b6908d4bfa339748f2c117f8e9971a88d1cc05306914a667d9249"
+    },
+    {
+      "name": "TarON-workspace-2026-11-09.zip.part016",
+      "bytes": 47185920,
+      "sha256": "e54f676125783148aa738a4aa5365fcb9b2a13494b7b6e94bd7d055407396940"
+    },
+    {
+      "name": "TarON-workspace-2026-11-09.zip.part017",
+      "bytes": 7660413,
+      "sha256": "7594241e77cf204a8c27cba764c8d95c61b0fcf1ea528e473a010e086c714267"
+    }
+  ]
+}
