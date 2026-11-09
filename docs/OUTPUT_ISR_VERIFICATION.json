@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-11-08T18:49:42.733685+00:00",
+  "checked_at": "2026-11-09T05:27:01.606687+00:00",
   "scope": "ELF/disassembly inspection; GPIO timing is a separate physical test",
   "devices": [
     {
       "device": "blind-01",
-      "elf_sha256": "1327ff68b33ee002aa8633928bba4def0b1ed7c727677af38ca0859b60971add",
+      "elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
       "section": ".iram0.text",
       "address": "0x40380eda",
-      "bytes": 238,
+      "bytes": 270,
       "direct_calls": [
         {
           "address": "0x40380318",
@@ -18,11 +18,11 @@
           "symbol": "esp_timer_get_time"
         },
         {
-          "address": "0x40385780",
+          "address": "0x403857a0",
           "symbol": "vPortEnterCritical"
         },
         {
-          "address": "0x403857ae",
+          "address": "0x403857ce",
           "symbol": "vPortExitCritical"
         },
         {
@@ -34,10 +34,10 @@
     },
     {
       "device": "blind-02",
-      "elf_sha256": "cd0d4e22bdd2f6df451497f4485e349554852679a87f3561421154c24783afc9",
+      "elf_sha256": "1987184d62fb2fef7a91f68025b3763628bb1d97ba8a4fce8229bf21f71cf4fc",
       "section": ".iram0.text",
       "address": "0x40380eda",
-      "bytes": 238,
+      "bytes": 270,
       "direct_calls": [
         {
           "address": "0x40380318",
@@ -48,11 +48,11 @@
           "symbol": "esp_timer_get_time"
         },
         {
-          "address": "0x40385780",
+          "address": "0x403857a0",
           "symbol": "vPortEnterCritical"
         },
         {
-          "address": "0x403857ae",
+          "address": "0x403857ce",
           "symbol": "vPortExitCritical"
         },
         {
@@ -64,10 +64,10 @@
     },
     {
       "device": "blind-03",
-      "elf_sha256": "a13c30ed754c5b582934f0093f1151a07ecc55479dec6f8d79d3971b943147ec",
+      "elf_sha256": "9c7910517e9f5b3eb79ea8402d2a59a98028a250c0b6d380caefa11c226aec05",
       "section": ".iram0.text",
       "address": "0x40380eda",
-      "bytes": 238,
+      "bytes": 270,
       "direct_calls": [
         {
           "address": "0x40380318",
@@ -78,11 +78,11 @@
           "symbol": "esp_timer_get_time"
         },
         {
-          "address": "0x40385780",
+          "address": "0x403857a0",
           "symbol": "vPortEnterCritical"
         },
         {
-          "address": "0x403857ae",
+          "address": "0x403857ce",
           "symbol": "vPortExitCritical"
         },
         {

@@ -51,6 +51,18 @@ if(args.includes('--confirm-usb-only-no-motor')){
       await new Promise(r=>setTimeout(r,250));
     }
     assert.ok(checks.manual_pause_cleared_on_real_board);
+  } else {
+    const restored=await request('/blinds/'+device+'/override','PUT',
+      {until:before.override_until,reason:before.override_reason||'restore_after_diagnostic'},crypto.randomUUID());
+    assert.equal(restored.status,200);
+    for(let i=0;i<30;i++){
+      const current=await get('/blinds/'+device);
+      if(current.state.manual_override_until===Math.floor(Date.parse(before.override_until)/1000)){
+        checks.manual_pause_restored_on_real_board=true;break;
+      }
+      await new Promise(r=>setTimeout(r,250));
+    }
+    assert.ok(checks.manual_pause_restored_on_real_board);
   }
 }
 const after=await get('/blinds/'+device);
@@ -60,5 +72,6 @@ const all=await get('/blinds');
 const fields=['device_id','boot_id','firmware_version','firmware_elf_sha256','boot_healthy','storage_verified','clock_valid','uptime_ms','state','moving','position_quality','position_pct','guard_loop_max_gap_ms','guard_loop_max_gap_at_ms','guard_loop_max_work_ms','guard_loop_slowest_work'];
 const report={checked_at:new Date().toISOString(),device,conditions:args.includes('--confirm-usb-only-no-motor')?'USB only, no driver/motor/buttons':'read-only',checks,command:commandReport,state:Object.fromEntries(fields.map(k=>[k,after.state[k]])),devices:all.items.map(d=>({id:d.id,connectivity:d.connectivity,boot_id:d.boot_id,position_quality:d.position_quality})),physical_output_latency_measured:false};
 for(const key of ['output_guard_started','output_guard_samples','output_guard_max_gap_ms','output_guard_max_work_us','output_guard_heartbeat_limit_ms','output_guard_dispatch'])report.state[key]=after.state[key];
+report.state.schedule_cache=after.state.schedule_cache;
 mkdirSync(dirname(resolve(output)),{recursive:true});writeFileSync(output,JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report));

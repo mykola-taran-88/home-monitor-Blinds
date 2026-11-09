@@ -37,6 +37,8 @@
 | GET | `/blinds/sun-times` | Сонце для координат будинку | Власник |
 | GET | `/blinds/system/settings` | Налаштування будинку | Власник |
 | PATCH | `/blinds/system/settings` | Координати, IANA timezone і перевірка живлення | Власник |
+| GET | `/blinds/system/schedule-cache` | Стан автономного кешу й підтвердження плат | Власник |
+| PATCH | `/blinds/system/schedule-cache` | Увімкнення, горизонт і допуск автономного кешу | Власник |
 | GET | `/blinds/system/events` | Загальний журнал, включно з розкладами | Власник або scoped bot |
 | GET | `/bridge/connect` | Додатковий WebSocket MQTT-мосту | Bridge token |
 | GET | `/blind-devices/connect` | Прямий захищений WebSocket контролера | Власний device token |

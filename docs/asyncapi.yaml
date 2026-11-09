@@ -2,7 +2,7 @@
   "asyncapi": "3.0.0",
   "info": {
     "title": "TarON blind transports",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Основний транспорт — прямий WSS/TLS із перевіркою CA. MQTT є додатковим профілем. Команди не буферизуються для відтворення після reconnect; повторюються лише факти з frame_id та receipt. Lease поновлює дозвіл, але не моторний absolute deadline."
   },
   "servers": {
@@ -48,6 +48,9 @@
         },
         "Override": {
           "$ref": "#/components/messages/Override"
+        },
+        "ScheduleCache": {
+          "$ref": "#/components/messages/ScheduleCache"
         },
         "DeviceMessage": {
           "$ref": "#/components/messages/DeviceMessage"
@@ -220,6 +223,9 @@
         },
         {
           "$ref": "#/channels/deviceSocket/messages/Override"
+        },
+        {
+          "$ref": "#/channels/deviceSocket/messages/ScheduleCache"
         },
         {
           "$ref": "#/channels/deviceSocket/messages/Receipt"
@@ -845,6 +851,104 @@
               ],
               "additionalProperties": false,
               "description": "Не керує мотором. Пристрій застосовує лише якщо observed_manual_event_id дорівнює його останній ручній дії. Ручна подія після спостереження скасовує старий cloud clear."
+            }
+          },
+          "required": [
+            "schema_version",
+            "type",
+            "epoch",
+            "payload"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "ScheduleCache": {
+        "name": "ScheduleCache",
+        "payload": {
+          "type": "object",
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "type": {
+              "const": "schedule_cache"
+            },
+            "epoch": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "device_id": {
+              "type": "string"
+            },
+            "payload": {
+              "type": "object",
+              "properties": {
+                "schema_version": {
+                  "const": 1
+                },
+                "target_boot_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "revision": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                },
+                "issued_at_s": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4294967295
+                },
+                "valid_until_s": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4294967295
+                },
+                "enabled": {
+                  "type": "boolean"
+                },
+                "grace_seconds": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 120
+                },
+                "entries": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "minItems": 6,
+                    "maxItems": 6,
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 4294967295
+                        }
+                      ]
+                    },
+                    "description": "[occurrence UUID, UTC run seconds, position 0..100, config revision, reserved end seconds, grace seconds 0..120]. Maximum 32; sorted unique starts; persisted attempt before outputs."
+                  },
+                  "maxItems": 32
+                }
+              },
+              "required": [
+                "schema_version",
+                "target_boot_id",
+                "revision",
+                "issued_at_s",
+                "valid_until_s",
+                "enabled",
+                "entries"
+              ],
+              "additionalProperties": false,
+              "description": "Authoritative full snapshot, TTL <=24h. Device is sole executor of delegated occurrences online and offline. Unacknowledged plans never cause server fallback. Local opt-out persists independently."
             }
           },
           "required": [

@@ -4,6 +4,7 @@
 #include "override.h"
 #include "lifecycle.h"
 #include "output_watchdog.h"
+#include "schedule_cache.h"
 #include "esphome/core/component.h"
 #include "esphome/core/preferences.h"
 #include "esphome/components/cover/cover.h"
@@ -67,6 +68,18 @@ class RollerGuard : public Component, public cover::Cover, public AsyncWebHandle
   void manual_action_();
   void update_override_();
   void cloud_override_(JsonObject root);
+  void cache_setup_();
+  bool cache_persist_(const ::taron::roller::ScheduleCache &value);
+  void cache_receive_(JsonObject root);
+  void cache_tick_();
+  void cache_state_(JsonObject root);
+  void network_tick_();
+  void network_state_(JsonObject root);
+  static void network_event_(void *arg,esp_event_base_t base,int32_t id,void *data);
+  bool wifi_observer_{false},ip_observer_{false};
+  uint32_t network_diagnostics_at_{0};
+  std::atomic<uint32_t> wifi_disconnects_{0},wifi_last_reason_{0},wifi_last_disconnect_at_{0},wifi_got_ip_{0};
+  std::string network_diagnostics_;
   static void IRAM_ATTR output_guard_isr_(void *arg);
   static void ota_recovery_task_(void *arg);
   static __attribute__((always_inline)) inline uint32_t output_now_ms_() {
@@ -91,6 +104,12 @@ class RollerGuard : public Component, public cover::Cover, public AsyncWebHandle
   ::taron::roller::Controller controller_;
   ::taron::roller::Commissioning wizard_;
   ::taron::roller::Record record_{};
+  ::taron::roller::ScheduleCache schedule_cache_{};
+  std::array<ESPPreferenceObject,2> cache_preferences_{};
+  unsigned cache_bank_{0};
+  bool cache_motion_{false};
+  uint32_t cache_deferred_consume_s_{0};
+  std::string cache_last_id_,cache_last_result_;
   ::taron::roller::BootHealthGate boot_health_;
   ::taron::roller::ProvisioningWindow provisioning_;
   ::taron::roller::UpdateFence update_fence_;

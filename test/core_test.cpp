@@ -7,8 +7,10 @@
 #include "../firmware/components/roller_guard/override.h"
 #include "../firmware/components/roller_guard/lifecycle.h"
 #include "../firmware/components/roller_guard/output_watchdog.h"
+#include "../firmware/components/roller_guard/schedule_cache.h"
 #include <cassert>
 #include <cstdio>
+#include <string>
 #include <limits>
 #include <vector>
 
@@ -28,6 +30,40 @@ void ready(Controller &c, uint32_t now = 0) {
 }
 int main() {
   unsigned checks = 0;
+  {
+    OutputWatchdog guard;guard.heartbeat(0);
+    // An idle flash commit is allowed to take time before a new scheduled start.
+    guard.heartbeat(150);assert(guard.drive(true,150,45000));checks++;
+    // The same observation must never forgive a stall of an already active motor.
+    guard.heartbeat(181);assert(guard.fault()==OutputWatchdog::Fault::LOOP_STALL);checks++;
+    assert(!guard.drive(true,181,45000));checks++;
+  }
+  {
+    ScheduleCache c;c.storage_revision=1;c.revision=1;c.issued_s=1800000000;
+    c.valid_until_s=c.issued_s+86400;c.enabled=1;c.count=2;
+    for(unsigned i=0;i<2;i++){
+      auto &e=c.entries[i];std::strcpy(e.id,i?"22222222-2222-4222-a222-222222222222":"11111111-1111-4111-a111-111111111111");
+      e.run_s=c.issued_s+600+i*600;e.end_s=e.run_s+75;e.position=i?0:100;e.config_revision=1;e.grace_s=30;
+    }
+    c.checksum=cache_crc(c);assert(cache_record_valid(c));checks++;
+    assert(cache_due(c,c.issued_s)==-1);checks++;
+    assert(cache_due(c,c.entries[0].run_s)==0);checks++;
+    assert(!*cache_skip_reason(c,c.entries[0],c.entries[0].run_s,true,true,false,false,1));checks++;
+    assert(std::string(cache_skip_reason(c,c.entries[0],c.entries[0].run_s,false,true,false,false,1))=="clock_unsynced");checks++;
+    assert(std::string(cache_skip_reason(c,c.entries[0],c.entries[0].run_s,true,true,false,true,1))=="manual_override");checks++;
+    assert(std::string(cache_skip_reason(c,c.entries[0],c.entries[0].run_s,true,true,true,false,1))=="busy");checks++;
+    assert(std::string(cache_skip_reason(c,c.entries[0],c.entries[0].run_s,true,true,false,false,2))=="config_revision_mismatch");checks++;
+    assert(std::string(cache_skip_reason(c,c.entries[0],c.entries[0].run_s+31,true,true,false,false,1))=="cache_misfire");checks++;
+    assert(std::string(cache_skip_reason(c,c.entries[0],c.valid_until_s,true,true,false,false,1))=="cache_expired");checks++;
+    c.last_attempt_s=c.entries[0].run_s;c.checksum=cache_crc(c);
+    const ScheduleCache after_reboot=c;assert(cache_due(after_reboot,c.entries[0].run_s+20)==-1);checks++;
+    assert(cache_due(after_reboot,c.entries[1].run_s)==1);checks++;
+    c.local_enabled=0;assert(std::string(cache_skip_reason(c,c.entries[1],c.entries[1].run_s,true,true,false,false,1))=="cache_disabled");checks++;
+    c.local_enabled=1;c.entries[0].position=101;assert(!cache_plan_valid(c));checks++;
+    c.entries[0].position=100;c.entries[1].run_s=c.entries[0].run_s;assert(!cache_plan_valid(c));checks++;
+    c.entries[1].run_s+=600;c.checksum=cache_crc(c);c.entries[0].end_s++;assert(!cache_record_valid(c));checks++;
+    c.entries[0].end_s--;c.entries[0].id[36]='x';assert(!cache_record_valid(c));checks++;
+  }
   {
     Sink s; Controller c(s); c.boot(0);
     assert(s.safe()); assert(!c.position_known());

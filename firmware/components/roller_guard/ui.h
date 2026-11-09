@@ -214,6 +214,13 @@ static constexpr char LOCAL_UI[] = R"TARON(<!doctype html>
         ><button type="button" id="clear">Скинути помилку</button>
       </p>
     </form>
+    <section aria-labelledby="cache-title">
+      <h2 id="cache-title">Автономний розклад</h2>
+      <p id="cache-status">Очікуємо стан плати…</p>
+      <label><input id="cache-local" type="checkbox" />Дозволити виконання збереженого розкладу на цій платі</label>
+      <button type="button" id="cache-save">Зберегти дозвіл</button>
+      <p>Сам розклад і запас до 24 годин налаштовуються в TarON → Ролети → Автономний розклад. Плата є єдиним виконавцем переданих їй запусків, навіть коли Інтернет є. Без правильного часу або опорної точки рух пропускається. Зміни з дашборда діють після синхронізації; стара копія на офлайн-платі діє до свого строку.</p>
+    </section>
     <details>
       <summary>Змінити домашній Wi-Fi</summary>
       <p>
@@ -312,6 +319,7 @@ static constexpr char LOCAL_UI[] = R"TARON(<!doctype html>
           "stop",
           "clear_fault",
           "wifi_config",
+          "schedule_cache_local",
         ].includes(type)
       )
         Object.assign(body, {
@@ -376,6 +384,14 @@ static constexpr char LOCAL_UI[] = R"TARON(<!doctype html>
       }
     }
     function render() {
+      const cache = state.schedule_cache;
+      if (cache) {
+        const until = cache.valid_until_s ? new Date(cache.valid_until_s * 1000).toLocaleString("uk-UA") : "немає";
+        const next = cache.next_run_s ? new Date(cache.next_run_s * 1000).toLocaleString("uk-UA") : "немає";
+        $("cache-status").textContent = `Копія №${cache.revision}; запусків: ${cache.entries}; чинна до: ${until}; наступний: ${next}. ${cache.enabled ? "Увімкнено у TarON" : "Вимкнено у TarON"}. ${cache.clock_valid ? "Час синхронізований" : "Очікуємо правильний час"}. Останній результат: ${cache.last_result || "—"}`;
+        if (document.activeElement !== $("cache-local")) $("cache-local").checked = cache.local_enabled;
+      }
+
       $("identity").textContent = state.device_id + " · " + state.home_id;
       $("position").textContent =
         state.position_pct === null
@@ -433,6 +449,7 @@ static constexpr char LOCAL_UI[] = R"TARON(<!doctype html>
           open_ms: state.config.open_ms,
           close_ms: state.config.close_ms,
           firmware: state.firmware_version,
+          network: state.network,
         },
         null,
         2,
@@ -541,6 +558,9 @@ static constexpr char LOCAL_UI[] = R"TARON(<!doctype html>
         () => run("set_position", { position_pct: target }),
         300,
       );
+    };
+    $("cache-save").onclick = async () => {
+      await run("schedule_cache_local", {enabled: $("cache-local").checked});
     };
     $("config").onsubmit = async (e) => {
       e.preventDefault();

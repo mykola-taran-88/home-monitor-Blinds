@@ -127,7 +127,7 @@ void RollerGuard::mqtt_ack_(int index,const char *status,const char *result) {
   if(std::string(status)!="accepted"&&std::string(status)!="started") entry.active=false;
 }
 void RollerGuard::mqtt_tick_(uint32_t now) {
-  if(mqtt_lost_.exchange(false)) controller_.link_lost(now);
+  if(mqtt_lost_.exchange(false)&&!cache_motion_) controller_.link_lost(now);
   if(mqtt_connected_&&!mqtt_was_connected_) {
     auto body=json::build_json([&](JsonObject r){r["schema_version"]=1;r["boot_id"]=boot_id_;r["status"]="online";});
     mqtt_publish_("availability",std::string(body.c_str(),body.size()),1,true); mqtt_state_();

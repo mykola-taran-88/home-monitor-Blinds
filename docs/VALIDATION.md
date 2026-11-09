@@ -1,14 +1,14 @@
 # Докази перевірки програмної частини
 
-Дата: 2026-11-08. blind-01 перевірена як справжня USB-плата без драйвера, мотора та кнопок. Власник ще очікує частину деталей; моторне приймання не виконано. Докладні факти та SHA-256 — у HARDWARE_VALIDATION_UA.md і hardware-commissioning.json.
+Дата: 2026-11-09. blind-01 перевірена як справжня USB-плата без драйвера, мотора та кнопок. Власник ще очікує частину деталей; моторне приймання не виконано. Докладні факти та SHA-256 — у HARDWARE_VALIDATION_UA.md і hardware-commissioning.json.
 
 | Перевірка | Результат та межа |
 | --- | --- |
 | Production builds | 3/3 повні ESP32-C3 compile/link, ESPHome 2026.10.2 / ESP-IDF 5.5.6 / esp_websocket_client 1.6.1; персональні factory/OTA/ELF/partition images |
-| Розмір | App 1 186 656 байт; 64.7% OTA-слота 1 835 008 байт, запас 35.3%. Це статичний розмір, не вимір пікового runtime heap |
-| Реальне C++ ядро | 700 host scenarios з assert: 601 фаза STOP, deadline/reverse/OTA, повний майстер, CRC/rollover/override; незалежний output watchdog, незнімний повторним write fault, unknown після аварії |
+| Розмір | App 1 202 544 байт; 65.5% OTA-слота 1 835 008 байт, запас 34.5%. Це статичний розмір, не вимір пікового runtime heap |
+| Реальне C++ ядро | 720 host scenarios з assert: 601 фаза STOP, deadline/reverse/OTA, повний майстер, CRC/rollover/override; незалежний output watchdog, незнімний повторним write fault, unknown після аварії |
 | Протокол JS | 10/10 тестів; retained, boot/TTL/types/revision, duplicate/conflict/cache, 150 renewals і renewal після STOP |
-| API | 47/47 тестів, у тому числі 35 blinds і 12 наявних; auth/CORS, CAS, idempotency, ACK retry, epochs, groups, scheduler/DST/conflicts, telemetry/retention, event pagination, peer close |
+| API | 59/59 тестів, у тому числі 47 blinds і 12 наявних; auth/CORS, CAS, idempotency, ACK retry, epochs, groups, scheduler/DST/conflicts, telemetry/retention, event pagination, peer close |
 | Telegram ролет | 27/27 тестів бота, включно з 7 ролет: user/chat/expiry/one-use, scoped identity, actual terminal status, private AI schema, menu і 101 equal-time events без втрат |
 | Дашборд | Syntax check всіх скриптів, 11/11 UI/proxy/release тестів; новий модуль перевірено також у браузері |
 | Контракти | OpenAPI 3.1 та AsyncAPI 3.0 валідні через swagger-parser 12.1.0 та @asyncapi/parser 3.6.6 |
@@ -35,8 +35,15 @@ workerd persistence й власний host executable у Documents зіткну�
 
 USB flash, реальні мережа/ACK/OTA, відновлення після пошкодженого завантаження і контрольований bootloader rollback першої плати перевірені. Ще немає осцилограми GPIO і виміряного STOP ≤100 мс, brownout/NVS power-cut, точності полотна ±5 п.п., 20 циклів, 24 год чи підтвердження 12 В / 1 А. blind-02/03 мають лише перевірені образи. Статус кожного пункту — у SPEC_AUDIT.md.
 
-Boot-health/provisioning/OTA fence/release і OutputWatchdog виконуються спільним C++ кодом у host та firmware. Увімкнено SDK rollback і два слоти, вимкнені ранні стандартні підтвердження. Реальна OTA blind-01 підтвердила новий boot, точний 64-символьний ELF, NVS та 60 с здорового циклу. Окремий справжній тестовий образ залишився pending_verify і перезапустився: bootloader повернув робочу 1.0.17. Після тесту неактивний слот відновлений правильною 1.0.17; пробний образ не входить до установчих образів. Докази — у hardware-commissioning.json.
+Boot-health/provisioning/OTA fence/release і OutputWatchdog виконуються спільним C++ кодом у host та firmware. Увімкнено SDK rollback і два слоти, вимкнені ранні стандартні підтвердження. Реальна OTA blind-01 підтвердила новий boot, точний 64-символьний ELF, NVS та 60 с здорового циклу. Окремий справжній тестовий образ залишився pending_verify і перезапустився: bootloader повернув робочу 1.1.2. Після тесту неактивний слот відновлений правильною 1.1.2; пробний образ не входить до установчих образів. Докази — у hardware-commissioning.json.
 
-SDK debug headers відсічені CONFIG_LOG_DEFAULT_LEVEL=1/CONFIG_LOG_MAXIMUM_LEVEL=1; production logger WARN. Exact-value audit охоплює джерела, контракти, UI, build і sanitized UART logs, включно з вибраним домашнім Wi-Fi паролем; витоків не знайдено. Published JS/CSS ролет побайтово збігаються з перевіреними файлами; версії — у deployment-report.json.
+SDK debug headers відсічені CONFIG_LOG_DEFAULT_LEVEL=1/CONFIG_LOG_MAXIMUM_LEVEL=1; production logger WARN. Exact-value audit охоплює джерела, контракти, UI, build і sanitized UART logs; витоків ключів не знайдено. Перевірка домашнього Wi-Fi пароля виконана до видалення тимчасового експорту профілю Windows; цей експорт у пакеті відсутній. Published JS/CSS ролет побайтово збігаються з перевіреними файлами; версії — у deployment-report.json.
 
 Під час підключення SDK реально затримував основний цикл приблизно на 2.3 с. Незалежний короткий IRAM ISR таймера перевіряє вихід кожні 5 мс; після 30 мс без heartbeat вимикає STBY і фіксує fault. Він не запускає мотор і не виконує мережу/JSON/flash. Runtime counters показують її роботу під час цієї затримки; це не осцилограма вимкнення фізичного драйвера.
+
+
+## Автономний кеш і фактична мережа
+
+Додано 20 host-перевірок кешу й heartbeat після спокійного flash-запису; загалом 720 сценаріїв. API має 59 тестів; контракти — 38 HTTP операцій. Реальні cache/local-permission тести прив’язані до точного ELF у hardware-commissioning.json. Візуально перевірено вікно налаштувань кешу через локальний стенд із тією самою production JS/CSS та справжнім API лише для читання. Production-вхід власника не обходився. Локальний HTML звіряється після нормалізації CRLF, яку виконує компілятор C++ для raw string.
+
+2026-11-09 зафіксовано втрату Wi-Fi при підключеному USB; журнал показав повторні connection timeout. Після USB reset без зміни прошивки чи облікових даних зв’язок відновився. Це не є успішним довготривалим мережевим прийманням. Деталі й поточні спостереження включено до апаратного звіту.

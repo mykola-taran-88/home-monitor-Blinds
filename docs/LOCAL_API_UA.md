@@ -20,6 +20,7 @@ GET/POST /update повертає 403 use_guarded_native_ota, включно з 
 | open / close | Лише відома позиція й чинна калібровка |
 | set_position | position_pct: ціле 0…100 |
 | clear_fault | Тільки у спокої, не під час OTA |
+| schedule_cache_local | enabled: true/false; збережений локальний дозвіл автономного розкладу, лише у спокої |
 | config | expected_config_revision і config; CAS; reverse/підвищення дедлайну потребує фізичної присутності |
 | wifi_config | ssid, password; у спокої, для вже налаштованого STA потрібна фізична присутність |
 | service_begin | reference_only: false/true; перед цим обидві кнопки 3 с |
@@ -35,6 +36,10 @@ GET/POST /update повертає 403 use_guarded_native_ota, включно з 
 Config дозволяє motor_max_on_ms 1000…120000, dead_time_ms 300…2000, jog_step_ms 100…1000, reverse_motor, swap_buttons, stop_on_link_loss, manual_override_minutes 0…1440, group_buttons, publish_interval_ms 500…5000. open_ms/close_ms змінює тільки повний майстер. Реверс анулює часи. Під час руху, сервісу чи OTA запис параметрів відхиляється.
 
 Хмарний snapshot вилучає csrf, service_lease_id, physical_presence і локальний список operations. Сервісний capability повертається тільки власнику конкретного сервісного сеансу. Він не є паролем до решти пристроїв. Після boot усі локальні nonce/boot/session ID нові.
+
+`state.schedule_cache` показує фактично збережений план, строк чинності, локальний дозвіл і журнал останньої спроби. Докладна поведінка та хмарні налаштування описані в [SCHEDULE_CACHE_UA.md](SCHEDULE_CACHE_UA.md).
+
+Починаючи з 1.1.2, необов’язковий `state.network` містить знімок IP, маски, шлюзу, DNS, стану інтерфейсу й асоціації, RSSI/каналу та лічильники Wi-Fi disconnect/got-IP. Він оновлюється приблизно раз на хвилину тільки у спокої, поза сервісом та OTA; `sampled_at_ms` дозволяє побачити вік знімка. Наявність IP чи DNS у цьому об’єкті не доводить доступність шлюзу або успішне DNS-вирішення. Паролів у ньому немає.
 
 ## Сумісність і життєвий цикл
 

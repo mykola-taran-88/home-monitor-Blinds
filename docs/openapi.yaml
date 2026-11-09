@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "TarON Roller Blinds API",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "ТЗ TARON RB FW 001 + погоджена 2026-11-07 заміна локального MQTT-хоста на прямий WSS. Усі операції ролет приватні. HTTP 202 не є доказом виконання."
   },
   "servers": [
@@ -6034,6 +6034,338 @@
         }
       }
     },
+    "/blinds/system/schedule-cache": {
+      "get": {
+        "operationId": "get__blinds_system_schedule_cache",
+        "summary": "Стан автономного кешу й підтвердження плат",
+        "description": "",
+        "security": [
+          {
+            "OwnerSession": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Успіх",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "const": true
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ScheduleCacheView"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "request_id",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              },
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Хибний JSON або відсутній ключ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Потрібна авторизація",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Заборонений origin або роль",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Busy, конфлікт ID, сесії чи живлення",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "ETag не збігається",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Помилка схеми/діапазону",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Перевищено ліміт",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Контролер/транспорт недоступний",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "patch__blinds_system_schedule_cache",
+        "summary": "Увімкнення, горизонт і допуск автономного кешу",
+        "description": "",
+        "security": [
+          {
+            "OwnerSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успіх",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "const": true
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/ScheduleCacheView"
+                    }
+                  },
+                  "required": [
+                    "success",
+                    "request_id",
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Хибний JSON або відсутній ключ",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Потрібна авторизація",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Заборонений origin або роль",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Ресурс відсутній",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Busy, конфлікт ID, сесії чи живлення",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "ETag не збігається",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Помилка схеми/діапазону",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Перевищено ліміт",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Контролер/транспорт недоступний",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "horizon_hours": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 24
+                  },
+                  "grace_seconds": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 120
+                  },
+                  "expected_revision": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  }
+                },
+                "required": [
+                  "enabled",
+                  "horizon_hours",
+                  "grace_seconds",
+                  "expected_revision"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
     "/blinds/system/events": {
       "get": {
         "operationId": "get__blinds_system_events",
@@ -7070,6 +7402,7 @@
               "guard_and_buttons",
               "input_dispatch",
               "transport_poll",
+              "cached_schedule",
               "state_publish"
             ]
           },
@@ -7096,6 +7429,12 @@
           },
           "output_guard_dispatch": {
             "const": "iram_isr"
+          },
+          "schedule_cache": {
+            "$ref": "#/components/schemas/ScheduleCacheStatus"
+          },
+          "network": {
+            "$ref": "#/components/schemas/NetworkDiagnostics"
           }
         },
         "required": [
@@ -8712,6 +9051,214 @@
           "error"
         ],
         "additionalProperties": false
+      },
+      "ScheduleCachePolicy": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "horizon_hours": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 24
+          },
+          "grace_seconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 120
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4294967295
+          }
+        },
+        "required": [
+          "enabled",
+          "horizon_hours",
+          "grace_seconds",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "ScheduleCacheStatus": {
+        "type": "object",
+        "properties": {
+          "supported": {
+            "const": true
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "local_enabled": {
+            "type": "boolean"
+          },
+          "valid_until_s": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "entries": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 32
+          },
+          "clock_valid": {
+            "type": "boolean"
+          },
+          "last_attempt_s": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "last_id": {
+            "type": "string"
+          },
+          "last_result": {
+            "type": "string"
+          },
+          "executing": {
+            "type": "boolean"
+          },
+          "next_run_s": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          }
+        },
+        "required": [
+          "supported",
+          "revision",
+          "enabled",
+          "local_enabled",
+          "valid_until_s",
+          "entries"
+        ],
+        "additionalProperties": false
+      },
+      "ScheduleCacheView": {
+        "type": "object",
+        "properties": {
+          "policy": {
+            "$ref": "#/components/schemas/ScheduleCachePolicy"
+          },
+          "devices": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": true
+            }
+          },
+          "executor": {
+            "const": "device_for_delegated_occurrences"
+          },
+          "offline_edits": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "policy",
+          "devices",
+          "executor",
+          "offline_edits"
+        ],
+        "additionalProperties": false
+      },
+      "NetworkDiagnostics": {
+        "type": "object",
+        "properties": {
+          "sampled_at_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "framework_connected": {
+            "type": "boolean"
+          },
+          "driver_associated": {
+            "type": "boolean"
+          },
+          "association_result": {
+            "type": "integer"
+          },
+          "interface_up": {
+            "type": "boolean"
+          },
+          "ip_result": {
+            "type": "integer"
+          },
+          "ip": {
+            "type": "string",
+            "format": "ipv4"
+          },
+          "netmask": {
+            "type": "string",
+            "format": "ipv4"
+          },
+          "gateway": {
+            "type": "string",
+            "format": "ipv4"
+          },
+          "dns": {
+            "type": "string"
+          },
+          "rssi": {
+            "type": "integer",
+            "minimum": -127,
+            "maximum": 0
+          },
+          "channel": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 14
+          },
+          "disconnect_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "last_disconnect_reason": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "last_disconnect_at_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "got_ip_count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          }
+        },
+        "required": [
+          "sampled_at_ms",
+          "framework_connected",
+          "driver_associated",
+          "association_result",
+          "interface_up",
+          "ip_result",
+          "ip",
+          "netmask",
+          "gateway",
+          "dns",
+          "disconnect_count",
+          "last_disconnect_reason",
+          "last_disconnect_at_ms",
+          "got_ip_count"
+        ],
+        "additionalProperties": false,
+        "description": "Optional idle-only network snapshot, sampled every 60 seconds. RSSI and channel exist only while associated. Addresses describe the device interface, not a reachability or DNS-resolution test. Contains no Wi-Fi credentials."
       }
     }
   }

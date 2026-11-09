@@ -3,9 +3,9 @@
   "devices": [
     {
       "device": "blind-01",
-      "firmware_version": "1.0.17",
-      "app_bytes": 1186656,
-      "factory_sha256": "d217c11f214803196598d43496b822e553bb6dbc7eaa7fb93d797e28851ca95a",
+      "firmware_version": "1.1.2",
+      "app_bytes": 1202544,
+      "factory_sha256": "38e61bb09e531061207f7b4e21441323611bec53341623387da59916d99a4861",
       "elf_identity_verified": true,
       "ota_slots": [
         {
@@ -23,13 +23,13 @@
           "bytes": 1835008
         }
       ],
-      "source_sha256": "f386d64f9e83d3e19c96e9e7407af22a41dcdf7a3550e02c6ca7d5d54b6c3491"
+      "source_sha256": "aca77d7c32c21a8477b8d9b9833d57f73fef91b2ecefef080b60b99c66cccbd9"
     },
     {
       "device": "blind-02",
-      "firmware_version": "1.0.17",
-      "app_bytes": 1186672,
-      "factory_sha256": "a41070f06628bb298342f2f2337b75383a106595a0ac86b52a4d0a9e17280549",
+      "firmware_version": "1.1.2",
+      "app_bytes": 1202544,
+      "factory_sha256": "5ae2fe3ee838cd5bc9b93358246aa5e8842e27c4fc84a9fc8ea9d20b295fa69e",
       "elf_identity_verified": true,
       "ota_slots": [
         {
@@ -47,13 +47,13 @@
           "bytes": 1835008
         }
       ],
-      "source_sha256": "f386d64f9e83d3e19c96e9e7407af22a41dcdf7a3550e02c6ca7d5d54b6c3491"
+      "source_sha256": "aca77d7c32c21a8477b8d9b9833d57f73fef91b2ecefef080b60b99c66cccbd9"
     },
     {
       "device": "blind-03",
-      "firmware_version": "1.0.17",
-      "app_bytes": 1186672,
-      "factory_sha256": "6c132c615d6e8de16b1fa9285d0c070ae168076cec8e01aad5d0055f9667fa08",
+      "firmware_version": "1.1.2",
+      "app_bytes": 1202544,
+      "factory_sha256": "df8565faedf2a10a5f2d93a6491be518808e3481c6c89d258c57cf51e01557d2",
       "elf_identity_verified": true,
       "ota_slots": [
         {
@@ -71,7 +71,7 @@
           "bytes": 1835008
         }
       ],
-      "source_sha256": "f386d64f9e83d3e19c96e9e7407af22a41dcdf7a3550e02c6ca7d5d54b6c3491"
+      "source_sha256": "aca77d7c32c21a8477b8d9b9833d57f73fef91b2ecefef080b60b99c66cccbd9"
     }
   ]
 }

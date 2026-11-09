@@ -89,7 +89,7 @@ void RollerGuard::setup() {
   if (av || bv) { bank_=bv && (!av || b.revision>a.revision) ? 1 : 0; record_=bank_ ? b : a; }
   storage_verified_=av||bv;
   if(!storage_verified_ && !persist_(record_)) {controller_.begin_update(millis());mark_failed();return;}
-  apply_record_(); this->position=NAN;
+  apply_record_(); cache_setup_(); this->position=NAN;
   esp_timer_create_args_t output_timer_args{};output_timer_args.callback=&RollerGuard::output_guard_isr_;
   output_timer_args.arg=this;output_timer_args.dispatch_method=ESP_TIMER_ISR;output_timer_args.name="taron-output";
   output_timer_args.skip_unhandled_events=true;output_guard_previous_ms_=output_now_ms_();
@@ -180,6 +180,9 @@ void RollerGuard::loop() {
   mqtt_tick_(now);
   cloud_tick_();
   timed("transport_poll");
+  network_tick_();
+  cache_tick_();
+  timed("cached_schedule");
   if (controller_.mode()!=last_mode_ || controller_.generation()!=last_generation_ || now-last_publish_>=record_.publish_interval_ms)
     publish_guard_state_();
   timed("state_publish");
@@ -218,7 +221,7 @@ void RollerGuard::control(const cover::CoverCall &call) {
   });
 }
 void RollerGuard::stop_now() { emergency_stop_=true; }
-void RollerGuard::link_lost() { defer([this]() { controller_.link_lost(millis()); }); }
+void RollerGuard::link_lost() { defer([this]() { if(!cache_motion_)controller_.link_lost(millis()); }); }
 void RollerGuard::begin_update() {
   update_fence_.begin();
   ota_recovery_.begin(output_now_ms_());
@@ -255,6 +258,7 @@ void RollerGuard::update_failed() {
 }
 void RollerGuard::buttons(bool up,bool down) { up_=up; down_=down; if(up&&down) emergency_stop_=true; }
 void RollerGuard::manual_action_() {
+  cache_motion_=false;
   manual_override_.manual(uuid_(),record_.manual_override_minutes,millis(),clock_valid_()?std::time(nullptr):0);
 }
 void RollerGuard::update_override_() {
@@ -308,6 +312,7 @@ void RollerGuard::publish_guard_state_() {
   current_operation=!controller_.moving()?cover::COVER_OPERATION_IDLE:controller_.upward()?cover::COVER_OPERATION_OPENING:cover::COVER_OPERATION_CLOSING;
   publish_state(false);
   auto body=json::build_json([&](JsonObject root) {
+    cache_state_(root);network_state_(root);
     root["schema_version"]=1; root["home_id"]=home_id_; root["device_id"]=device_id_; root["boot_id"]=boot_id_; root["state_seq"]=state_seq_;
     root["state"]=mode_name(controller_.mode()); root["moving"]=controller_.moving(); root["clock_valid"]=clock_valid_();
     if(controller_.position_known()) root["position_pct"]=static_cast<int>(std::round(controller_.position())); else root["position_pct"]=nullptr;
@@ -315,7 +320,7 @@ void RollerGuard::publish_guard_state_() {
     if(controller_.target_known())root["target_position_pct"]=controller_.target();else root["target_position_pct"]=nullptr;
     root["fault"]=result_name(controller_.fault()); root["last_result"]=result_name(controller_.last_result());
     root["config_revision"]=record_.revision; root["calibration_valid"]=controller_.calibration().valid(record_.max_on_ms);
-    root["manual_override_until"]=manual_override_.until(); root["firmware_version"]="1.0.17"; root["uptime_ms"]=now;
+    root["manual_override_until"]=manual_override_.until(); root["firmware_version"]="1.1.2"; root["uptime_ms"]=now;
     root["boot_healthy"]=boot_confirmed_;root["storage_verified"]=storage_verified_;root["provisioning_active"]=provisioning_.active();
     root["firmware_elf_sha256"]=firmware_elf_sha256_;
     root["guard_loop_max_gap_ms"]=guard_loop_max_gap_ms_;
@@ -361,6 +366,13 @@ std::string RollerGuard::action_(JsonObject root) {
     if(r!=Result::OK&&r!=Result::NO_OP) return result_name(r);
     if((root["source"]|"")!=std::string("schedule"))manual_action_();
     return "";
+  }
+  if(type=="schedule_cache_local") {
+    if(!root["enabled"].is<bool>())return "invalid_value";
+    if(controller_.moving()||wizard_.active())return "busy";
+    ScheduleCache next=schedule_cache_;next.local_enabled=root["enabled"].as<bool>();
+    if(!cache_persist_(next))return "cache_storage_error";
+    cache_last_result_=next.local_enabled?"locally_enabled":"locally_disabled";publish_guard_state_();return "";
   }
   if(type=="clear_fault") {
     portENTER_CRITICAL(&output_mux_);const bool latched=output_guard_.fault()!=OutputWatchdog::Fault::NONE;portEXIT_CRITICAL(&output_mux_);

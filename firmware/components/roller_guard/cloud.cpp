@@ -93,6 +93,7 @@ void RollerGuard::cloud_message_(const std::string &body,bool updating) {
       return true;
     }
     if(!cloud_welcome_||r["epoch"].as<uint32_t>()!=cloud_epoch_)return false;
+    if(type=="schedule_cache") {cache_receive_(r["payload"].as<JsonObject>());return true;}
     if(type=="override") {cloud_override_(r["payload"].as<JsonObject>());return true;}
     if(type=="receipt") {
       const std::string id=r["frame_id"]|"";std::lock_guard<std::mutex> lock(mutex_);

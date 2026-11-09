@@ -31,12 +31,12 @@ with (out/'samples.jsonl').open('w',encoding='utf-8',buffering=1) as log:
    assert state['device_id']==a.device and state['firmware_elf_sha256']==expected
    assert state['boot_healthy'] and state['storage_verified'] and state['clock_valid'] and not state['moving']
    if first is None:first=state['boot_id'];report['initial_boot_id']=first
-   if state['boot_id']!=first:report['unexpected_boots']+=1
+   if previous and state['boot_id']!=previous['boot_id']:report['unexpected_boots']+=1
    if previous:
     if state['boot_id']==previous['boot_id'] and state['uptime_ms']<=previous['uptime_ms']:report['stale_snapshots']+=1
    previous={'at':cycle,'boot_id':state['boot_id'],'uptime_ms':state['uptime_ms']}
    report['successful_samples']+=1
-   sample.update({k:state.get(k) for k in ['boot_id','uptime_ms','state','output_guard_samples','output_guard_max_gap_ms','output_guard_max_work_us','guard_loop_max_gap_ms']})
+   sample.update({k:state.get(k) for k in ['boot_id','uptime_ms','state','output_guard_samples','output_guard_max_gap_ms','output_guard_max_work_us','guard_loop_max_gap_ms','network']})
   except Exception as error:report['read_errors']+=1;sample['error']=type(error).__name__
   sample['read_duration_ms']=round((time.time()-cycle)*1000)
   log.write(json.dumps(sample)+'\n');save();time.sleep(max(0,a.interval-(time.time()-cycle)))

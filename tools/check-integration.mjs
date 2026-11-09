@@ -48,11 +48,21 @@ for(const [question,pattern]of [
 }
 report.checks.live_direct_sensor_and_daily_extrema_answers=true;
 const secret=JSON.parse(readFileSync(resolve(root,'private/bot-secret.json'),'utf8'));
+const apiSource=await(await cloud('smart-home-api-v2','')).text();
+assert.ok(apiSource.includes('/blinds/system/schedule-cache')&&apiSource.includes('cache:owned'));
+const cacheEndpoint='https://smart-home-api-v2.mykola-taran-88.workers.dev/api/v1/blinds/system/schedule-cache';
+assert.equal((await request(cacheEndpoint)).status,401);
+assert.equal((await request(cacheEndpoint,{headers:{Authorization:'Bearer '+secret.BLINDS_API_TOKEN,'X-TarON-Telegram-User':'1029473173'}})).status,403);
+report.checks.cache_routes_and_owner_scope=true;
 const state=await request('https://smart-home-api-v2.mykola-taran-88.workers.dev/api/v1/blinds/blind-01',{
   headers:{Authorization:'Bearer '+secret.BLINDS_API_TOKEN,'X-TarON-Telegram-User':'1029473173'}});
 assert.equal(state.status,200);const blind=(await state.json()).data;
 assert.equal(blind.connectivity,'online');assert.ok(blind.state.boot_healthy);
-report.blind={id:blind.id,connectivity:blind.connectivity,boot_id:blind.boot_id,firmware:blind.state.firmware_version};
+const manifest=JSON.parse(readFileSync(resolve(root,'.build/artifacts/blind-01/manifest.json'),'utf8'));
+assert.equal(blind.state.firmware_elf_sha256,manifest.artifacts['firmware.elf'].sha256);
+assert.equal(blind.state.firmware_version,manifest.firmware_version);
+report.blind={id:blind.id,connectivity:blind.connectivity,boot_id:blind.boot_id,firmware:blind.state.firmware_version,firmware_elf_sha256:blind.state.firmware_elf_sha256};
 report.checks.real_blind_still_online=true;
+report.checks.real_blind_matches_release=true;
 writeFileSync(resolve(root,'private/integration-release.json'),JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report));

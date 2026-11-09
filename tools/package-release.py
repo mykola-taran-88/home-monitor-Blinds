@@ -26,6 +26,21 @@ for required in ['HARDWARE_VALIDATION_UA.md','hardware-commissioning.json','OUTP
     if not (root/'docs'/required).is_file():raise SystemExit('Missing current validation document: '+required)
 hardware_report=json.loads((root/'docs/hardware-commissioning.json').read_text(encoding='utf-8'))
 if hardware_report.get('firmware_version')!=release_version:raise SystemExit('Hardware report is for a different firmware version')
+integration=hardware_report.get('integration',{})
+if integration.get('checks',{}).get('cache_routes_and_owner_scope') is not True or integration.get('checks',{}).get('real_blind_matches_release') is not True:
+    raise SystemExit('Current integration and cache authorization checks are required')
+if integration.get('blind',{}).get('firmware_elf_sha256')!=json.loads((root/'.build/artifacts/blind-01/manifest.json').read_text(encoding='utf-8'))['artifacts']['firmware.elf']['sha256']:
+    raise SystemExit('Integration evidence does not match the current board image')
+for acceptance in ['schedule_cache','cache_local_permission']:
+    evidence=hardware_report.get(acceptance,{})
+    if not evidence.get('checks') or not all(value is True for value in evidence['checks'].values()):
+        raise SystemExit('Missing real cache acceptance: '+acceptance)
+    if evidence.get('firmware_elf_sha256')!=hardware_report.get('cloud',{}).get('state',{}).get('firmware_elf_sha256'):
+        raise SystemExit('Cache acceptance does not match current board image: '+acceptance)
+cache=hardware_report['schedule_cache']
+required_cache={'real_wss_plan_persisted','plan_survives_reboot','safety_guard_skipped_run_without_motion','attempt_ledger_survives_reboot','no_repeat_after_reboot_and_resync','no_duplicate_cloud_command','user_policy_restored_and_device_confirmed'}
+if cache.get('status')!='passed' or cache.get('phase')!='complete' or cache.get('maintenance_session_revoked') is not True or not required_cache<=cache['checks'].keys():
+    raise SystemExit('Refusing an interrupted or incomplete cache test suite')
 if not hardware_report.get('cloud',{}).get('checks',{}).get('real_wss_stop_ack'):raise SystemExit('Real board WSS STOP acceptance is required')
 if hardware_report.get('cloud',{}).get('state',{}).get('output_guard_dispatch')!='iram_isr':raise SystemExit('IRAM output guard has not been confirmed on the real board')
 ota_report=hardware_report.get('ota_recovery',{})
@@ -44,6 +59,8 @@ if ota_report.get('state',{}).get('firmware_elf_sha256')!=json.loads((root/'.bui
 isr_report=json.loads((root/'docs/OUTPUT_ISR_VERIFICATION.json').read_text(encoding='utf-8'))
 for device in devices:
     manifest=json.loads((root/'.build/artifacts'/device/'manifest.json').read_text(encoding='utf-8'))
+    if hardware_report.get('artifacts',{}).get(device,{}).get('elf_sha256')!=manifest['artifacts']['firmware.elf']['sha256']:
+        raise SystemExit('Hardware report artifact identity is stale for '+device)
     checked=next((item for item in isr_report.get('devices',[]) if item['device']==device),{})
     if checked.get('elf_sha256')!=manifest['artifacts']['firmware.elf']['sha256'] or not checked.get('iram_rom_calls_only'):
         raise SystemExit('Current ISR ELF validation is missing for '+device)

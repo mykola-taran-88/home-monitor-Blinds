@@ -73,9 +73,13 @@ assert request('/taron/action')[0]==405
 assert request('/taron/action',payload={'type':'stop'})[0]==403
 checks['method_and_csrf_gates']=True
 status,html=request('/')
-expected_ui=hashlib.sha256((root/'firmware/local-ui/index.html').read_bytes()).hexdigest()
+# C++ translation phase normalizes CRLF even inside a raw string literal.
+# Compare the actual compiled UTF-8 document, independent of Windows checkout EOL.
+expected_ui=hashlib.sha256((root/'firmware/local-ui/index.html').read_bytes().replace(b'\r\n',b'\n')).hexdigest()
 assert status==200 and hashlib.sha256(html).hexdigest()==expected_ui,f'Local UI mismatch: HTTP {status}, {len(html)} bytes'
 checks['self_contained_local_ui']=True
+assert b'cache-local' in html and b'schedule_cache_local' in html
+checks['autonomous_schedule_cache_settings_present']=True
 
 if a.confirm_usb_only_no_motor:
     assert not initial['calibration_valid'] and initial['position_pct'] is None
