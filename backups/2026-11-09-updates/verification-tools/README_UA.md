@@ -7,3 +7,5 @@ observe-blind-writes.mjs виконує лише читання API, GraphQL-а�
 native-write-optimization.mjs перевіряє великі WebSocket attachments виключно на localhost:8791. Йому потрібен уже запущений локальний workerd і тестові credentials із tools/integration-local.mjs --seed. Дані імітованої плати ніколи не надсилаються до виробничого сервера. Значення тестових ключів не публікуються.
 
 Основні автоматичні перевірки оптимізації є в home-monitor-api/test/blinds.test.mjs і запускаються node --test. Самі скрипти не оновлюють прошивку й не надсилають команди мотору.
+
+Копії скриптів нормалізовані до LF для переносності. sha256 у script-sha256.json стосується збереженої LF-копії; original_sha256 фіксує байти початкового файла Windows. Логіка скриптів не змінена.
