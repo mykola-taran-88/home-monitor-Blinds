@@ -1,0 +1,23 @@
+{
+  "created_at": "2026-11-09T16:21:43.375823+00:00",
+  "repositories": [
+    {
+      "name": "home-monitor-api.bundle",
+      "head": "bd665f0a936df2b74997c322c1f7bae7dfa31fb0",
+      "bytes": 109404,
+      "sha256": "d179f257e900e09d1782701609e4cbd824c07fef8e62d1fd48af5d4e0faf459c"
+    },
+    {
+      "name": "home-monitor-bot.bundle",
+      "head": "062f8428e7c4adad5c4c8a30653ac6524eaa4f99",
+      "bytes": 171765,
+      "sha256": "ec1469d0e50dedfee7d5780fcb9e5538b19eda848cde726b148aed537eba79c4"
+    },
+    {
+      "name": "home-monitor-dashboard.bundle",
+      "head": "a863b9fd14f62b2d89f61cd019be57fb68f91de2",
+      "bytes": 1964288,
+      "sha256": "283d8121e8494944fc307f5018f31a4cf19d646a98e5461331f86b016ff94014"
+    }
+  ]
+}
