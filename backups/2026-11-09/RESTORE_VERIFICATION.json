@@ -1,0 +1,44 @@
+{
+  "verified_at": "2026-11-09T11:57:39.499060+00:00",
+  "source": "fresh authenticated SSH clone from GitHub, not original local archive",
+  "verified_snapshot_commit": "c42c0725839ee487344147e9de0e5a2dcba18b2c",
+  "archive_sha256": "b27d91db66a0f72f76657d5837bf6a3866a156d4d558ed42a1242b0ae1a31ffa",
+  "parts": 17,
+  "archive_files": 2661,
+  "attachments": 1,
+  "restored_files": 2662,
+  "checks": {
+    "fresh_remote_clone_matches_uploaded_commit": true,
+    "all_part_archive_and_file_hashes_match": true,
+    "actual_extraction_completed": true,
+    "three_current_firmware_artifacts_match_manifests": true,
+    "three_personal_secret_files_present": true,
+    "six_git_history_bundles_verified": true,
+    "original_3d_model_hash_matches": true,
+    "restored_sql_import_and_integrity_pass": true,
+    "required_blinds_tables_present": true
+  },
+  "artifacts": {
+    "blind-01": {
+      "firmware": "1.1.2",
+      "files": 5,
+      "all_hashes_match": true
+    },
+    "blind-02": {
+      "firmware": "1.1.2",
+      "files": 5,
+      "all_hashes_match": true
+    },
+    "blind-03": {
+      "firmware": "1.1.2",
+      "files": 5,
+      "all_hashes_match": true
+    }
+  },
+  "restored_sql_tables": 81,
+  "limitations": [
+    "11 Cloudflare secret binding names exported without secret values; locally available device/service credentials included. Existing Cloudflare account retains its Worker secrets.",
+    "Cloudflare Durable Object transient state is not exported. See RESTORE_UA.md before recreating schedules.",
+    "Account authentication and rebuildable dependency caches are excluded. Backup is private but not additionally encrypted."
+  ]
+}
