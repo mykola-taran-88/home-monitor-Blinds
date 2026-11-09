@@ -24,7 +24,7 @@ report.bot_crons=schedules.result.schedules.map(s=>s.cron);
 assert.ok(report.bot_crons.includes('* * * * *')&&report.bot_crons.includes('*/5 * * * *'));
 report.checks.bot_blinds_voice_and_temperature_fix=true;
 const dash='https://home-monitor-dashboard.mykola-taran-88.workers.dev';
-for(const path of ['/index.html','/js/dashboard.js','/js/blinds.js','/css/blinds.css','/js/voice.js','/css/dashboard.css']){
+for(const path of ['/index.html','/js/dashboard.js','/js/blinds.js','/js/blinds-help.js','/css/blinds.css','/js/voice.js','/css/dashboard.css']){
   const r=await request(dash+path);assert.equal(r.status,200,path);const data=Buffer.from(await r.arrayBuffer());
   const committed=execFileSync('git',['show','HEAD:assets'+path],{cwd:resolve(workspace,'home-monitor-dashboard')});
   let expected=committed;
