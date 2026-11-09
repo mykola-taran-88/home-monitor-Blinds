@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-11-09T18:00:40.993Z",
+  "http": 200,
+  "connectivity": "offline",
+  "last_online_at": "2026-11-09T17:57:37.369Z",
+  "last_online_source": "server",
+  "last_received_at": "2026-11-09T18:00:04.975Z",
+  "observed_at_ms": 1794247146454,
+  "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+  "firmware": "1.1.2"
+}

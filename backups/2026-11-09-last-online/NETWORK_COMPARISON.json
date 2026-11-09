@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-11-09T18:05:51.661010+00:00",
+  "router_ping": {
+    "host": "192.168.0.1",
+    "sent": 12,
+    "received": 12,
+    "lost": 0,
+    "min_ms": 1,
+    "max_ms": 10,
+    "average_ms": 3
+  },
+  "esp_ping": {
+    "host": "192.168.0.99",
+    "sent": 12,
+    "received": 6,
+    "lost": 6,
+    "min_ms": 34,
+    "max_ms": 655,
+    "average_ms": 156
+  },
+  "lan_http_final": "TimeoutError after previous successful authenticated state read",
+  "interpretation": "Local communication with ESP is unstable; distinguishes this from a dashboard-only or D1-only failure. Does not uniquely identify RF interference, hardware, supply or ESP network-stack root cause."
+}
