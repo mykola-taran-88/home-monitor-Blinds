@@ -8,6 +8,7 @@
 - [OpenAPI](docs/openapi.yaml), [AsyncAPI](docs/asyncapi.yaml), [локальний API](docs/LOCAL_API_UA.md).
 - [Cloudflare: експлуатація та відновлення](docs/OPERATIONS_UA.md).
 - [Автономний кеш розкладів](docs/SCHEDULE_CACHE_UA.md) і [мережева діагностика](docs/NETWORK_DIAGNOSTICS_UA.md).
+- [Паралельні групи з окремими блоками живлення](docs/PARALLEL_GROUPS_UA.md).
 
 [Дашборд](https://home-monitor-dashboard.mykola-taran-88.workers.dev): вкладка «Ролети», наявний вхід власника. У приватному чаті наявного бота — `/blinds`. Виконання підтверджує контролер; HTTP 202 лише приймає запит. Після boot положення невідоме до фізичної опорної точки.
 

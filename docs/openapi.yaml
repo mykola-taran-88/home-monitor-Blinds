@@ -7853,7 +7853,7 @@
           "mode"
         ],
         "additionalProperties": false,
-        "description": "Типово sequential/max_active_motors=1. Parallel тільки після підтвердженої перевірки живлення будинку."
+        "description": "Типово sequential/max_active_motors=1. Parallel після підтвердження окремого блока живлення для кожної ролети або перевіреного спільного живлення. Політика діє для хмарних і кешованих запусків."
       },
       "GroupInput": {
         "type": "object",
