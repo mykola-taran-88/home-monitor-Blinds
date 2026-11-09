@@ -1,0 +1,6 @@
+[W][taron-network:045]: assoc=0 framework=1 ip=192.168.0.99 mask=255.255.255.0 gateway=192.168.0.1 dns=192.168.0.1 rssi=-67 channel=4 disconnects=1 reason=2 got_ip=1
+[W][esp-idf:000][websocket_task]: E (42124360) esp-tls: couldn't get hostname for :smart-home-api-v2.mykola-taran-88.workers.dev: getaddrinfo() returns 202, addrinfo=0x0
+[W][esp-idf:000][websocket_task]: E (42124360) esp-tls: Failed to open new connection
+[W][esp-idf:000][websocket_task]: E (42124360) transport_base: Failed to open a new connection
+[W][esp-idf:000][websocket_task]: E (42124361) transport_ws: Error connecting to host smart-home-api-v2.mykola-taran-88.workers.dev:443
+[W][esp-idf:000][websocket_task]: E (42124361) websocket_client: esp_transport_connect() failed with -1, transport_error=ESP_ERR_ESP_TLS_CANNOT_RESOLVE_HOSTNAME, tls_error_code=0, tls_flags=0, esp_ws_handshake_status_code=0, errno=0

@@ -7692,6 +7692,47 @@
               }
             ]
           },
+          "last_received_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "Z$",
+                "description": "UTC серверного приймання нового state; не час годинника пристрою."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "last_online_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "Z$",
+                "description": "Останній підтверджений онлайн за серверним часом. Оновлюється наживо; зберігається з контрольним знімком/при закритті сокета."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "last_online_source": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "server",
+                  "legacy_snapshot"
+                ],
+                "description": "legacy_snapshot — історична дата зі стану, підтверджена близьким часом запису сервером; server — час нового пакета на сервері."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "connectivity": {
             "type": "string",
             "enum": [
@@ -8658,6 +8699,29 @@
           "transport": {
             "type": "string"
           },
+          "persistence": {
+            "type": "object",
+            "properties": {
+              "strategy": {
+                "const": "live_wss_checkpoint_v1"
+              },
+              "online_history": {
+                "const": "server_fresh_state_v1"
+              },
+              "state_checkpoint_seconds": {
+                "const": 600
+              },
+              "diagnostics_batch_seconds": {
+                "const": 600
+              }
+            },
+            "required": [
+              "strategy",
+              "state_checkpoint_seconds",
+              "diagnostics_batch_seconds"
+            ],
+            "additionalProperties": false
+          },
           "metrics": {
             "type": "object",
             "properties": {
@@ -8705,6 +8769,47 @@
                       "type": "string",
                       "format": "date-time",
                       "pattern": "Z$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "last_received_at": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "Z$",
+                      "description": "UTC серверного приймання нового state; не час годинника пристрою."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "last_online_at": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "Z$",
+                      "description": "Останній підтверджений онлайн за серверним часом. Оновлюється наживо; зберігається з контрольним знімком/при закритті сокета."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "last_online_source": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "server",
+                        "legacy_snapshot"
+                      ],
+                      "description": "legacy_snapshot — історична дата зі стану, підтверджена близьким часом запису сервером; server — час нового пакета на сервері."
                     },
                     {
                       "type": "null"

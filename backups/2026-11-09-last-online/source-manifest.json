@@ -1,0 +1,12 @@
+[
+  {
+    "name": "home-monitor-api.bundle",
+    "sha256": "af8475f2ad889b7d744ab0e352aabef591af9d3a7f6f780c0f48872d17c4efd8",
+    "head": "598d19d5161a4107b30d7c322426de24d3ec0b11"
+  },
+  {
+    "name": "home-monitor-dashboard.bundle",
+    "sha256": "c2a24585cff43e0d3acb761ab773abf3cde854c144cb529cfa4b28d58928ca0e",
+    "head": "a15aebb5879c6b14adcb05e2792cbea77da4a7fa"
+  }
+]

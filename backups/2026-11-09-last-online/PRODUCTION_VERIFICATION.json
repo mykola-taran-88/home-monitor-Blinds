@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-11-09T17:50:16.051Z",
+  "checks": {
+    "published_assets_match_git": true,
+    "six_assets_versioned": true,
+    "active_api_history_marker": true,
+    "history_fields_returned": true,
+    "formatter_checked_against_real_api": true,
+    "never_connected_not_fabricated": true
+  },
+  "ui_version": "aa414616-956c-4530-bb4a-580f512ac029",
+  "api_policy": {
+    "strategy": "live_wss_checkpoint_v1",
+    "online_history": "server_fresh_state_v1",
+    "state_checkpoint_seconds": 600,
+    "diagnostics_batch_seconds": 600
+  },
+  "lines": [
+    {
+      "id": "blind-01",
+      "connectivity": "offline",
+      "history_at": "2026-11-09T17:40:17.265Z",
+      "source": "legacy_snapshot",
+      "label": "Останній онлайн",
+      "absolute": "09.11.2026, 19:40",
+      "relative": "9 хвилин тому",
+      "html": "<div class=\"rb-last-online\" data-last-online title=\"Час за Києвом. Історична дата зі збереженого стану; нові позначки часу фіксує сервер.\"><span>Останній онлайн:</span> <time datetime=\"2026-11-09T17:40:17.265Z\">09.11.2026, 19:40</time> <span class=\"rb-contact-age\">· 9 хвилин тому</span></div>"
+    },
+    {
+      "id": "blind-02",
+      "connectivity": "offline",
+      "history_at": null,
+      "source": null,
+      "label": "Ще не була онлайн",
+      "html": "<div class=\"rb-last-online\" data-last-online>Ще не була онлайн</div>"
+    },
+    {
+      "id": "blind-03",
+      "connectivity": "offline",
+      "history_at": null,
+      "source": null,
+      "label": "Ще не була онлайн",
+      "html": "<div class=\"rb-last-online\" data-last-online>Ще не була онлайн</div>"
+    }
+  ],
+  "tests": {
+    "api": 80,
+    "dashboard": 27
+  },
+  "visual_review": "Unavailable: both browser and native UI kernels failed to write kernel assets; no screenshots or visual pass claimed.",
+  "firmware_changed": false,
+  "motor_commands_sent": 0
+}

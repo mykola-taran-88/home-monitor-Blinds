@@ -1,0 +1,4 @@
+[W][esp-idf:000][taron-cloud-tx]: E (43866521) transport_ws: Error transport_poll_write(0)
+[W][esp-idf:000][taron-cloud-tx]: E (43866523) websocket_client: esp_transport_write() returned 0, transport_error=ESP_OK, tls_error_code=0, tls_flags=0, errno=0
+[W][esp-idf:000][taron-cloud-tx]: E (43881672) transport_ws: Error transport_poll_write(0)
+[W][esp-idf:000][taron-cloud-tx]: E (43881674) websocket_client: esp_transport_write() returned 0, transport_error=ESP_OK, tls_error_code=0, tls_flags=0, errno=0
