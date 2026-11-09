@@ -31,6 +31,14 @@ for(const path of ['/index.html','/js/dashboard.js','/js/blinds.js','/css/blinds
   report.assets.push({path,bytes:data.length,exact_match:true});
 }
 report.checks.all_dashboard_assets_match=true;
+// The dashboard's allow-list must forward schedule routes to API authorization.
+// An invalid owner token should produce JSON 401, never the proxy's text 404.
+const previewRoute=await request(dash+'/blind-api/blind-schedules/preview',{
+  method:'POST',headers:{Authorization:'Bearer integration-invalid-owner','Content-Type':'application/json'},body:'{}',
+});
+assert.equal(previewRoute.status,401);
+assert.ok(previewRoute.headers.get('Content-Type')?.includes('application/json'));
+report.checks.schedule_preview_proxy_reaches_authorization=true;
 const conversation=crypto.randomUUID();
 async function post(path,body,type='application/json'){
   return request(dash+path,{method:'POST',headers:{'Content-Type':type},body:typeof body==='string'?body:JSON.stringify(body)});
