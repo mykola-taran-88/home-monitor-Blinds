@@ -10,3 +10,14 @@ __pycache__/
 *.pyc
 private/
 release/private/
+
+# Personalized firmware and local credentials must never be committed.
+*.bin
+*.elf
+*.zip
+*.log
+*.sqlite
+*.sqlite3
+*.db
+*.pem
+*.key

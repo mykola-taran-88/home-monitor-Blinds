@@ -16,7 +16,7 @@ for(const id of ['blind-01','blind-02','blind-03']){
   writeFileSync(resolve(out,id+'.yaml'),Object.entries(values).map(([k,v])=>k+': '+JSON.stringify(v)).join('\n')+'\n',{mode:0o600});
   sql.push(`INSERT OR IGNORE INTO blind_principals(token_hash,home_id,kind,device_id,principal_id) VALUES('${sha(token)}','home-main','device','${id}','${id}');`);
   records.push({device_id:id,token_hash:sha(token),secret_file:id+'.yaml'});
-  cards.push(`${id}\nWi-Fi налаштування: TarON-${id}-Setup\nПароль AP: ${values.setup_password}\nАдреса першого налаштування: http://192.168.4.1\nЛокальний адміністратор: admin\nПароль локальної сторінки: ${values.web_password}\n`);
+  cards.push(`${id}\nWi-Fi налаштування: TarON-${id}-Setup\nSetup AP: відкрита мережа без пароля; локальна вебсторінка захищена\nАдреса першого налаштування: http://192.168.4.1\nЛокальний адміністратор: admin\nПароль локальної сторінки: ${values.web_password}\n`);
 }
 const botToken=secret();
 writeFileSync(resolve(out,'bot-secret.json'),JSON.stringify({BLINDS_API_TOKEN:botToken,BLINDS_BOT_TOKEN_HASH:sha(botToken)},null,2),{mode:0o600});
