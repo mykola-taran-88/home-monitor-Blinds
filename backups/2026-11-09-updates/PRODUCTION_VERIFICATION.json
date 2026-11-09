@@ -1,0 +1,889 @@
+{
+  "started_at": "2026-11-09T16:18:37.075Z",
+  "status": "passed",
+  "duration_target_s": 660,
+  "api_commit": "eb87ac8",
+  "api_version": "7bbda28f-fc5e-4f9c-8921-b6aff8c739ff",
+  "samples": [
+    {
+      "at": "2026-11-09T16:18:43.351Z",
+      "live": {
+        "connectivity": "offline",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 74615,
+        "last_seen_at": "2026-11-09T11:29:53.268Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 17330257
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 74498,
+        "last_seen_at": "2026-11-09T11:28:53.304Z",
+        "updated_at": "2026-11-09T16:18:03.722Z",
+        "new_frame_receipts": 0,
+        "diagnostic_samples": 18
+      }
+    },
+    {
+      "at": "2026-11-09T16:19:03.800Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 74691,
+        "last_seen_at": "2026-11-09T16:18:57.839Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 6296
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 74691,
+        "last_seen_at": "2026-11-09T16:18:57.839Z",
+        "updated_at": "2026-11-09T16:19:00.732Z",
+        "new_frame_receipts": 1,
+        "diagnostic_samples": 18
+      }
+    },
+    {
+      "at": "2026-11-09T16:19:24.348Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 74691,
+        "last_seen_at": "2026-11-09T16:18:57.839Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 26816
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 74691,
+        "last_seen_at": "2026-11-09T16:18:57.839Z",
+        "updated_at": "2026-11-09T16:19:00.732Z",
+        "new_frame_receipts": 1,
+        "diagnostic_samples": 18
+      }
+    },
+    {
+      "at": "2026-11-09T16:19:44.814Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 74770,
+        "last_seen_at": "2026-11-09T16:19:38.985Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 6392
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 74736,
+        "last_seen_at": "2026-11-09T16:19:19.930Z",
+        "updated_at": "2026-11-09T16:19:34.546Z",
+        "new_frame_receipts": 3,
+        "diagnostic_samples": 20
+      }
+    },
+    {
+      "at": "2026-11-09T16:20:05.388Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 74770,
+        "last_seen_at": "2026-11-09T16:19:38.985Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 26720
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 74736,
+        "last_seen_at": "2026-11-09T16:19:19.930Z",
+        "updated_at": "2026-11-09T16:19:34.546Z",
+        "new_frame_receipts": 3,
+        "diagnostic_samples": 20
+      }
+    },
+    {
+      "at": "2026-11-09T16:20:25.825Z",
+      "live": {
+        "connectivity": "offline",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 74831,
+        "last_seen_at": "2026-11-09T16:20:09.119Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 17014
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 74831,
+        "last_seen_at": "2026-11-09T16:20:09.119Z",
+        "updated_at": "2026-11-09T16:20:16.649Z",
+        "new_frame_receipts": 3,
+        "diagnostic_samples": 21
+      }
+    },
+    {
+      "at": "2026-11-09T16:20:46.182Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 74868,
+        "last_seen_at": "2026-11-09T16:20:31.475Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 14969
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 74831,
+        "last_seen_at": "2026-11-09T16:20:09.119Z",
+        "updated_at": "2026-11-09T16:20:16.649Z",
+        "new_frame_receipts": 5,
+        "diagnostic_samples": 21
+      }
+    },
+    {
+      "at": "2026-11-09T16:21:06.674Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 74868,
+        "last_seen_at": "2026-11-09T16:20:31.475Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 35474
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 74831,
+        "last_seen_at": "2026-11-09T16:20:09.119Z",
+        "updated_at": "2026-11-09T16:20:16.649Z",
+        "new_frame_receipts": 5,
+        "diagnostic_samples": 21
+      }
+    },
+    {
+      "at": "2026-11-09T16:21:26.965Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 74963,
+        "last_seen_at": "2026-11-09T16:21:19.695Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 7579
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 74929,
+        "last_seen_at": "2026-11-09T16:21:01.601Z",
+        "updated_at": "2026-11-09T16:21:09.909Z",
+        "new_frame_receipts": 7,
+        "diagnostic_samples": 22
+      }
+    },
+    {
+      "at": "2026-11-09T16:21:47.342Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 74984,
+        "last_seen_at": "2026-11-09T16:21:32.175Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 15402
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 74963,
+        "last_seen_at": "2026-11-09T16:21:19.695Z",
+        "updated_at": "2026-11-09T16:21:29.342Z",
+        "new_frame_receipts": 9,
+        "diagnostic_samples": 22
+      }
+    },
+    {
+      "at": "2026-11-09T16:22:07.974Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 74984,
+        "last_seen_at": "2026-11-09T16:21:32.175Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 36070
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 74963,
+        "last_seen_at": "2026-11-09T16:21:19.695Z",
+        "updated_at": "2026-11-09T16:21:29.342Z",
+        "new_frame_receipts": 9,
+        "diagnostic_samples": 22
+      }
+    },
+    {
+      "at": "2026-11-09T16:22:28.254Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 75078,
+        "last_seen_at": "2026-11-09T16:22:19.939Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 8609
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 75045,
+        "last_seen_at": "2026-11-09T16:22:02.296Z",
+        "updated_at": "2026-11-09T16:22:13.855Z",
+        "new_frame_receipts": 11,
+        "diagnostic_samples": 23
+      }
+    },
+    {
+      "at": "2026-11-09T16:22:48.614Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 75078,
+        "last_seen_at": "2026-11-09T16:22:19.939Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 28948
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 75045,
+        "last_seen_at": "2026-11-09T16:22:02.296Z",
+        "updated_at": "2026-11-09T16:22:13.855Z",
+        "new_frame_receipts": 11,
+        "diagnostic_samples": 23
+      }
+    },
+    {
+      "at": "2026-11-09T16:23:09.092Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 75138,
+        "last_seen_at": "2026-11-09T16:22:50.024Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 19350
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 75045,
+        "last_seen_at": "2026-11-09T16:22:02.296Z",
+        "updated_at": "2026-11-09T16:22:13.855Z",
+        "new_frame_receipts": 11,
+        "diagnostic_samples": 23
+      }
+    },
+    {
+      "at": "2026-11-09T16:23:29.467Z",
+      "live": {
+        "connectivity": "offline",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 75197,
+        "last_seen_at": "2026-11-09T16:23:19.595Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 10772
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 75045,
+        "last_seen_at": "2026-11-09T16:22:02.296Z",
+        "updated_at": "2026-11-09T16:22:13.855Z",
+        "new_frame_receipts": 11,
+        "diagnostic_samples": 23
+      }
+    },
+    {
+      "at": "2026-11-09T16:23:50.374Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 75218,
+        "last_seen_at": "2026-11-09T16:23:31.700Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 18998
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 75197,
+        "last_seen_at": "2026-11-09T16:23:19.595Z",
+        "updated_at": "2026-11-09T16:23:29.597Z",
+        "new_frame_receipts": 13,
+        "diagnostic_samples": 24
+      }
+    },
+    {
+      "at": "2026-11-09T16:24:10.706Z",
+      "live": {
+        "connectivity": "offline",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 75278,
+        "last_seen_at": "2026-11-09T16:24:01.776Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 9229
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 75278,
+        "last_seen_at": "2026-11-09T16:24:01.776Z",
+        "updated_at": "2026-11-09T16:24:10.099Z",
+        "new_frame_receipts": 13,
+        "diagnostic_samples": 25
+      }
+    },
+    {
+      "at": "2026-11-09T16:24:31.333Z",
+      "live": {
+        "connectivity": "offline",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 75311,
+        "last_seen_at": "2026-11-09T16:24:19.768Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 11832
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 75311,
+        "last_seen_at": "2026-11-09T16:24:19.768Z",
+        "updated_at": "2026-11-09T16:24:27.116Z",
+        "new_frame_receipts": 15,
+        "diagnostic_samples": 25
+      }
+    },
+    {
+      "at": "2026-11-09T16:24:52.010Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 75328,
+        "last_seen_at": "2026-11-09T16:24:29.811Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 22476
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 75311,
+        "last_seen_at": "2026-11-09T16:24:19.768Z",
+        "updated_at": "2026-11-09T16:24:27.116Z",
+        "new_frame_receipts": 17,
+        "diagnostic_samples": 25
+      }
+    },
+    {
+      "at": "2026-11-09T16:25:12.490Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 75389,
+        "last_seen_at": "2026-11-09T16:24:59.947Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 12824
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 75311,
+        "last_seen_at": "2026-11-09T16:24:19.768Z",
+        "updated_at": "2026-11-09T16:24:27.116Z",
+        "new_frame_receipts": 17,
+        "diagnostic_samples": 25
+      }
+    },
+    {
+      "at": "2026-11-09T16:25:32.918Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 75450,
+        "last_seen_at": "2026-11-09T16:25:31.992Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 1669
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 75429,
+        "last_seen_at": "2026-11-09T16:25:20.003Z",
+        "updated_at": "2026-11-09T16:25:29.973Z",
+        "new_frame_receipts": 17,
+        "diagnostic_samples": 26
+      }
+    },
+    {
+      "at": "2026-11-09T16:25:53.664Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 75450,
+        "last_seen_at": "2026-11-09T16:25:31.992Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 21932
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 75429,
+        "last_seen_at": "2026-11-09T16:25:20.003Z",
+        "updated_at": "2026-11-09T16:25:29.973Z",
+        "new_frame_receipts": 19,
+        "diagnostic_samples": 26
+      }
+    },
+    {
+      "at": "2026-11-09T16:26:13.992Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 75511,
+        "last_seen_at": "2026-11-09T16:26:02.132Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 13471
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 75429,
+        "last_seen_at": "2026-11-09T16:25:20.003Z",
+        "updated_at": "2026-11-09T16:25:29.973Z",
+        "new_frame_receipts": 19,
+        "diagnostic_samples": 26
+      }
+    },
+    {
+      "at": "2026-11-09T16:26:35.608Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 75546,
+        "last_seen_at": "2026-11-09T16:26:19.680Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 16216
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 75429,
+        "last_seen_at": "2026-11-09T16:25:20.003Z",
+        "updated_at": "2026-11-09T16:25:29.973Z",
+        "new_frame_receipts": 19,
+        "diagnostic_samples": 26
+      }
+    },
+    {
+      "at": "2026-11-09T16:26:56.290Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 75546,
+        "last_seen_at": "2026-11-09T16:26:19.680Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 36935
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 75429,
+        "last_seen_at": "2026-11-09T16:25:20.003Z",
+        "updated_at": "2026-11-09T16:25:29.973Z",
+        "new_frame_receipts": 19,
+        "diagnostic_samples": 26
+      }
+    },
+    {
+      "at": "2026-11-09T16:27:16.729Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 75606,
+        "last_seen_at": "2026-11-09T16:26:49.761Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 27245
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 75429,
+        "last_seen_at": "2026-11-09T16:25:20.003Z",
+        "updated_at": "2026-11-09T16:25:29.973Z",
+        "new_frame_receipts": 19,
+        "diagnostic_samples": 26
+      }
+    },
+    {
+      "at": "2026-11-09T16:27:37.022Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 75687,
+        "last_seen_at": "2026-11-09T16:27:32.288Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 6437
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 75666,
+        "last_seen_at": "2026-11-09T16:27:19.836Z",
+        "updated_at": "2026-11-09T16:27:30.304Z",
+        "new_frame_receipts": 21,
+        "diagnostic_samples": 28
+      }
+    },
+    {
+      "at": "2026-11-09T16:27:58.732Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 75687,
+        "last_seen_at": "2026-11-09T16:27:32.288Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 26759
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 75666,
+        "last_seen_at": "2026-11-09T16:27:19.836Z",
+        "updated_at": "2026-11-09T16:27:30.304Z",
+        "new_frame_receipts": 21,
+        "diagnostic_samples": 28
+      }
+    },
+    {
+      "at": "2026-11-09T16:28:19.053Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 75748,
+        "last_seen_at": "2026-11-09T16:28:02.432Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 16914
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 75666,
+        "last_seen_at": "2026-11-09T16:27:19.836Z",
+        "updated_at": "2026-11-09T16:27:30.304Z",
+        "new_frame_receipts": 21,
+        "diagnostic_samples": 28
+      }
+    },
+    {
+      "at": "2026-11-09T16:28:39.361Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 75748,
+        "last_seen_at": "2026-11-09T16:28:02.432Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 37194
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 75666,
+        "last_seen_at": "2026-11-09T16:27:19.836Z",
+        "updated_at": "2026-11-09T16:27:30.304Z",
+        "new_frame_receipts": 21,
+        "diagnostic_samples": 28
+      }
+    },
+    {
+      "at": "2026-11-09T16:28:59.982Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 75828,
+        "last_seen_at": "2026-11-09T16:28:44.206Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 16089
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 75783,
+        "last_seen_at": "2026-11-09T16:28:19.982Z",
+        "updated_at": "2026-11-09T16:28:41.534Z",
+        "new_frame_receipts": 23,
+        "diagnostic_samples": 29
+      }
+    },
+    {
+      "at": "2026-11-09T16:29:20.475Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 75828,
+        "last_seen_at": "2026-11-09T16:28:44.206Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 36565
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 75783,
+        "last_seen_at": "2026-11-09T16:28:19.982Z",
+        "updated_at": "2026-11-09T16:28:41.534Z",
+        "new_frame_receipts": 23,
+        "diagnostic_samples": 29
+      }
+    },
+    {
+      "at": "2026-11-09T16:29:40.930Z",
+      "live": {
+        "connectivity": "online",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "seq": 75909,
+        "last_seen_at": "2026-11-09T16:29:26.005Z",
+        "boot_healthy": true,
+        "firmware": "1.1.2",
+        "firmware_elf_sha256": "a9e3be74adbbe3975ebd26525278429a75edd34c023231295defdd839cf576e0",
+        "clock_skew_ms": 15210
+      },
+      "d1": {
+        "id": "blind-01",
+        "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508",
+        "state_seq": 75889,
+        "last_seen_at": "2026-11-09T16:29:14.338Z",
+        "updated_at": "2026-11-09T16:29:23.150Z",
+        "new_frame_receipts": 25,
+        "diagnostic_samples": 30
+      }
+    }
+  ],
+  "motor_commands_sent": 0,
+  "device_frames_sent": 0,
+  "firmware_updates": 0,
+  "checks": {
+    "deployed_worker_has_new_policy": true,
+    "active_coordinator_has_new_policy": true,
+    "stale_device_clock_remains_fail_closed": true,
+    "real_state_advances_without_d1_writes": true,
+    "real_board_not_rebooted": true,
+    "exact_firmware_unchanged": true,
+    "real_diagnostic_flush_observed": true,
+    "bot_dashboard_deployments_unchanged": true,
+    "final_active_coordinator_policy": true
+  },
+  "usage_before": {
+    "data": {
+      "viewer": {
+        "accounts": [
+          {
+            "d1AnalyticsAdaptiveGroups": [
+              {
+                "dimensions": {
+                  "databaseId": "a572cb01-5eaa-49cf-8646-ef4fba5b59f0",
+                  "date": "2026-11-09"
+                },
+                "sum": {
+                  "rowsRead": 3020996,
+                  "rowsWritten": 73258,
+                  "writeQueries": 24136
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "errors": null
+  },
+  "policy": {
+    "strategy": "live_wss_checkpoint_v1",
+    "state_checkpoint_seconds": 600,
+    "diagnostics_batch_seconds": 600
+  },
+  "home-monitor-bot": [
+    {
+      "version_id": "e6e1666f-61f2-4c84-aff9-a4529060d071",
+      "percentage": 100
+    }
+  ],
+  "home-monitor-dashboard": [
+    {
+      "version_id": "81ff8b2a-f789-4c63-85cd-de7ae17082b1",
+      "percentage": 100
+    }
+  ],
+  "elapsed_s": 664,
+  "usage_after": {
+    "data": {
+      "viewer": {
+        "accounts": [
+          {
+            "d1AnalyticsAdaptiveGroups": [
+              {
+                "dimensions": {
+                  "databaseId": "a572cb01-5eaa-49cf-8646-ef4fba5b59f0",
+                  "date": "2026-11-09"
+                },
+                "sum": {
+                  "rowsRead": 3038807,
+                  "rowsWritten": 74040,
+                  "writeQueries": 24401
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "errors": null
+  },
+  "online_samples": 28,
+  "clock_skew_samples": 1,
+  "real_diagnostic_batch_observed": true,
+  "observed_checkpoint_changes": 13,
+  "successful_samples": 33,
+  "completed_at": "2026-11-09T16:29:42.002Z",
+  "final_deployments": {
+    "smart-home-api-v2": [
+      {
+        "version_id": "5bfcea7e-a93c-4e89-bb1a-c3555a72e134",
+        "percentage": 100
+      }
+    ],
+    "home-monitor-bot": [
+      {
+        "version_id": "e6e1666f-61f2-4c84-aff9-a4529060d071",
+        "percentage": 100
+      }
+    ],
+    "home-monitor-dashboard": [
+      {
+        "version_id": "81ff8b2a-f789-4c63-85cd-de7ae17082b1",
+        "percentage": 100
+      }
+    ]
+  },
+  "final_policy": {
+    "strategy": "live_wss_checkpoint_v1",
+    "state_checkpoint_seconds": 600,
+    "diagnostics_batch_seconds": 600
+  },
+  "final_devices": [
+    {
+      "id": "blind-01",
+      "connectivity": "online",
+      "boot_id": "fe274673-9362-41c7-b6b8-f0e368d7e508"
+    },
+    {
+      "id": "blind-02",
+      "connectivity": "offline",
+      "boot_id": null
+    },
+    {
+      "id": "blind-03",
+      "connectivity": "offline",
+      "boot_id": null
+    }
+  ],
+  "unit_tests": {
+    "passed": 76,
+    "simulated_idle_day": {
+      "devices": 3,
+      "frames": 12960,
+      "state_checkpoint_writes": 432,
+      "diagnostic_batch_writes": 435,
+      "baseline_minimum_logical_writes": 25920,
+      "reduction_pct": 96.66
+    }
+  },
+  "native_attachment": {
+    "local_only": true,
+    "engine": "workerd + D1 + native WebSocket attachment",
+    "state_json_bytes": 2223,
+    "latest_seq": 2,
+    "latest_state_returned": true,
+    "motor_commands_sent": 0
+  },
+  "feature_commit": "eb87ac855f200ea1f503959dac199ebf6ccaf762",
+  "source_commit": "bd665f0a936df2b74997c322c1f7bae7dfa31fb0",
+  "limitations": [
+    "The day forecast is a simulation of idle state/telemetry writes, not measured full-day D1 billing for the house.",
+    "Real connection interruptions still occurred; this is not a stability or motor acceptance pass.",
+    "An initial old device timestamp was observed; later fresh timestamps and online samples returned without flashing or rebooting the board."
+  ]
+}

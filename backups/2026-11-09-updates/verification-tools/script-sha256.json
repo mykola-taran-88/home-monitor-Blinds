@@ -1,0 +1,10 @@
+[
+  {
+    "name": "observe-blind-writes.mjs",
+    "sha256": "5925e24f2e80399de74fdfb41ec401cd9ca9f1a618375b7e0ef2fd226c399a62"
+  },
+  {
+    "name": "native-write-optimization.mjs",
+    "sha256": "8bc31bd3b4260b330ca3bed0e92d57d4fef5a57b38f287c5730e72d5839962a6"
+  }
+]
