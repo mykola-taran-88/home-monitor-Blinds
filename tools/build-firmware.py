@@ -78,7 +78,7 @@ try:
             shutil.copyfile(source,out/filename)
             artifacts[filename]={'bytes':source.stat().st_size,'sha256':hashlib.sha256(source.read_bytes()).hexdigest()}
     if 'firmware.bin' not in artifacts: raise SystemExit('Compile returned no application image')
-    manifest={'device':args.device,'built_at':datetime.now(timezone.utc).isoformat(),'firmware_version':'1.1.4','esphome':version('esphome'),
+    manifest={'device':args.device,'built_at':datetime.now(timezone.utc).isoformat(),'firmware_version':'1.1.5','esphome':version('esphome'),
               'esp_idf':'5.5.6','esp_websocket_client':'1.6.1','target':'esp32c3','flash_size_bytes':4194304,
               'factory_address':'0x0','source_sha256':source_hash,'source_files':sources,
               'production_secrets':bool(args.secrets_dir),'artifacts':artifacts}

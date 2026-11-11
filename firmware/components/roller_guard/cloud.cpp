@@ -14,8 +14,12 @@ void RollerGuard::cloud_setup_() {
   esp_websocket_client_config_t c{};c.uri=cloud_url_.c_str();c.headers=cloud_headers_.c_str();
   c.subprotocol="taron.device.v1";c.crt_bundle_attach=esp_crt_bundle_attach;
   c.skip_cert_common_name_check=false;c.buffer_size=4608;c.task_stack=5120;c.task_prio=1;
-  c.network_timeout_ms=5000;c.reconnect_timeout_ms=1000+esp_random()%2000;
-  c.ping_interval_sec=15;c.pingpong_timeout_sec=15;c.disable_auto_reconnect=true;
+  c.network_timeout_ms=5000;c.reconnect_timeout_ms=1000+esp_random()%1000;
+  c.ping_interval_sec=15;c.pingpong_timeout_sec=15;
+  // Keep the SDK transport task alive across DNS, TLS, Wi-Fi and poll failures.
+  // The previous manual FINISH/start lifecycle could leave cloud_can_start_
+  // false indefinitely if a failure did not complete that lifecycle cleanly.
+  c.disable_auto_reconnect=false;c.enable_close_reconnect=true;
   cloud_client_=esp_websocket_client_init(&c);
   if(!cloud_client_)return;
   esp_websocket_register_events(cloud_client_,WEBSOCKET_EVENT_ANY,&RollerGuard::cloud_event_,this);
@@ -23,7 +27,13 @@ void RollerGuard::cloud_setup_() {
 }
 void RollerGuard::cloud_event_(void *arg,esp_event_base_t,int32_t id,void *data) {
   auto *self=static_cast<RollerGuard*>(arg); auto *event=static_cast<esp_websocket_event_data_t*>(data);
-  if(id==WEBSOCKET_EVENT_CONNECTED) {++self->cloud_generation_;self->cloud_welcome_=false;self->cloud_hello_=true;self->cloud_connected_at_=millis();}
+  if(id==WEBSOCKET_EVENT_CONNECTED) {++self->cloud_generation_;self->cloud_welcome_=false;self->cloud_hello_=true;self->cloud_close_requested_=false;self->cloud_connected_at_=millis();}
+  if(id==WEBSOCKET_EVENT_DISCONNECTED||id==WEBSOCKET_EVENT_CLOSED) {
+    const uint32_t backoff=self->cloud_backoff_.load();
+    const uint32_t retry=backoff+esp_random()%(backoff/4+1);
+    esp_websocket_client_set_reconnect_timeout(self->cloud_client_,static_cast<int>(retry));
+    self->cloud_backoff_=std::min<uint32_t>(backoff*2,24000u);
+  }
   if(id==WEBSOCKET_EVENT_FINISH) {
     const uint32_t backoff=self->cloud_backoff_;self->cloud_retry_at_=millis()+backoff+esp_random()%(backoff/4+1);
     self->cloud_backoff_=std::min<uint32_t>(backoff*2,24000u);self->cloud_can_start_=true;
@@ -66,9 +76,9 @@ void RollerGuard::cloud_sender_(void *arg) {
         }
         if(!fact.id.empty()&&millis()-first>=15000) {
           self->cloud_welcome_=false;self->mqtt_connected_=false;self->mqtt_lost_=true;
-          esp_websocket_client_close(self->cloud_client_,pdMS_TO_TICKS(1000));
+          if(!self->cloud_close_requested_.exchange(true))esp_websocket_client_close(self->cloud_client_,pdMS_TO_TICKS(1000));
         }
-      } else if(millis()-self->cloud_connected_at_>=10000) {
+      } else if(millis()-self->cloud_connected_at_>=10000&&!self->cloud_close_requested_.exchange(true)) {
         esp_websocket_client_close(self->cloud_client_,pdMS_TO_TICKS(1000));
       }
     }

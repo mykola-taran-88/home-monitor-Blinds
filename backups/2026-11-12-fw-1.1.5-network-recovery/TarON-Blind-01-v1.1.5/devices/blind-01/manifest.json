@@ -1,0 +1,60 @@
+{
+  "device": "blind-01",
+  "built_at": "2026-11-11T22:08:18.713743+00:00",
+  "firmware_version": "1.1.5",
+  "esphome": "2026.10.2",
+  "esp_idf": "5.5.6",
+  "esp_websocket_client": "1.6.1",
+  "target": "esp32c3",
+  "flash_size_bytes": 4194304,
+  "factory_address": "0x0",
+  "source_sha256": "6a5b0b74b51a40b3d4e60a23f7b0af30ed01036a93a25e663383a4dc5d7d9161",
+  "source_files": {
+    "firmware/base/roller.yaml": "cf538df720e94940eb86ef55c236b409b15f0f6924d60ff9718dd79c4dc122aa",
+    "firmware/components/roller_guard/__init__.py": "b8340a48b2dd77846121d348a0741d0f20198def23d9a6fa24ca3dbc523ff2a5",
+    "firmware/components/roller_guard/cloud.cpp": "c447e069bf757ea3a1ac45860e3bea5f12ef8cd3b96e138204ee987e0420617c",
+    "firmware/components/roller_guard/commissioning.h": "8c458983bfb92774188f5f3bd8073b4d597de1eaacf0e1940abf73f6d4cc5539",
+    "firmware/components/roller_guard/core.h": "1c43f28034827a6ddbf93c18776e8c25abeac4027c5a57af41b919288009fab3",
+    "firmware/components/roller_guard/cover.py": "1de813c3dcd017bd9a98938b02a2834bb141c1778b326da17459eb8116835795",
+    "firmware/components/roller_guard/lifecycle.h": "bb35c5b7651dff6e831caa7a779960a6099e69b84fb6d770738b9397b287f23e",
+    "firmware/components/roller_guard/network_diagnostics.cpp": "70cd90dd59297de367baef20c6ec15e543a544dd91dff389afa1d79842551552",
+    "firmware/components/roller_guard/output_safety.cpp": "2ef8199273e89750b2695482105a75febab396c517762b54b33700a84f9fe593",
+    "firmware/components/roller_guard/output_watchdog.h": "695cd0a18a0a2a2f276e11e2d19fa565b38728fb2870818420227425dbc83ff2",
+    "firmware/components/roller_guard/override.h": "a2e48d133d21e460469c56c0169fdb7103597e627bef3393c95bfaf81dee6adc",
+    "firmware/components/roller_guard/roller_guard.cpp": "ad82f30cc41c7ed1dac03bb1332432511c9b99f00c567e27edf766abee3556f9",
+    "firmware/components/roller_guard/roller_guard.h": "1bdacb74016174c1467209842497d7782afe5d4233a5d5df71cd977177e81966",
+    "firmware/components/roller_guard/schedule_cache.cpp": "a9252c748def0dd4ceb6e5c8c26e49120a2090e0ba26841a0189da69ab54e993",
+    "firmware/components/roller_guard/schedule_cache.h": "a6eb015f3ccb6efdfb62b60a0e15b402c026275597ada6ef97a13769fd8df91e",
+    "firmware/components/roller_guard/storage.h": "9adfc0f46659fc779c5322a17c2788a94a0f9c70abbc1b05a8c0ef047298c133",
+    "firmware/components/roller_guard/transport.cpp": "be2b4fa793e1a4b10ffbc88135c924ef2a5c8339addbfb56333765b6bc2e1029",
+    "firmware/components/roller_guard/ui.h": "83d14b87562e1f2756013e911e1072987a10a511d9320a39cf040adb6ab59498",
+    "firmware/devices/blind-01.yaml": "0607f5805931983a682fd8e854b08f3a82c5e2b93185691259f9028b9edd2928",
+    "firmware/devices/blind-02.yaml": "8194c42c273902a8e3525db7a5fd47da942cdcba301125e9bdea3035eb2c98b5",
+    "firmware/devices/blind-03.yaml": "760544d58a3051ae6ea010327fe200fdba26eb86b2819d8452b1665c11ba08e3",
+    "firmware/devices/secrets.example.yaml": "5024356b17e7e29352bfe53d54f0edbbf4f21cdaa022fb06e1e564e7baf7f274",
+    "firmware/local-ui/index.html": "57eef53736cf5a15728673dc2b0ad4325ad3806c66a156690641bd03bfa2bbc3"
+  },
+  "production_secrets": true,
+  "artifacts": {
+    "firmware.bin": {
+      "bytes": 1186576,
+      "sha256": "d9360eb62759fdc6c6b194f3410fe36473dfdfd6749e7f77cac83aa6906e5a9e"
+    },
+    "firmware.factory.bin": {
+      "bytes": 1252112,
+      "sha256": "d61708cd5ec1b125fb3677637bfcf48a89426a7bd977606ea7ca683e38d3a74e"
+    },
+    "firmware.ota.bin": {
+      "bytes": 1186576,
+      "sha256": "d9360eb62759fdc6c6b194f3410fe36473dfdfd6749e7f77cac83aa6906e5a9e"
+    },
+    "firmware.elf": {
+      "bytes": 19763472,
+      "sha256": "9c7d7aa297ddbcbaec4d594311b063a18e4ef6f446ceaa36a5acec8152a6d538"
+    },
+    "partitions.bin": {
+      "bytes": 3072,
+      "sha256": "45e2c4086233cc7a1167262b7ad6d44288e6b131e7b7f0061ddd2438997b807d"
+    }
+  }
+}

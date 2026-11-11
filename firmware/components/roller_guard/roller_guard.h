@@ -164,7 +164,7 @@ class RollerGuard : public Component, public cover::Cover, public AsyncWebHandle
   bool mqtt_retained_{false};
   esp_websocket_client_handle_t cloud_client_{nullptr};
   std::string cloud_url_,device_token_,cloud_headers_,cloud_buffer_;
-  std::atomic<bool> cloud_welcome_{false},cloud_hello_{false},cloud_receipt_{false};
+  std::atomic<bool> cloud_welcome_{false},cloud_hello_{false},cloud_receipt_{false},cloud_close_requested_{false};
   std::atomic<uint32_t> cloud_epoch_{0};
   std::atomic<uint32_t> cloud_generation_{0};
   std::atomic<bool> cloud_can_start_{true},cloud_start_requested_{false};

@@ -23,7 +23,7 @@ static void send_json(AsyncWebServerRequest *request,const char *status,const st
   // Set the native HTTP status after constructing the managed response.
   auto *response=request->beginResponse(200,"application/json",body);
   httpd_resp_set_status(*request,status);
-  response->addHeader("Cache-Control","no-store");request->send(response);
+  response->addHeader("Cache-Control","no-store");response->addHeader("Connection","close");request->send(response);
 }
 const char *mode_name(Mode v) {
   switch(v) {
@@ -320,7 +320,7 @@ void RollerGuard::publish_guard_state_() {
     if(controller_.target_known())root["target_position_pct"]=controller_.target();else root["target_position_pct"]=nullptr;
     root["fault"]=result_name(controller_.fault()); root["last_result"]=result_name(controller_.last_result());
     root["config_revision"]=record_.revision; root["calibration_valid"]=controller_.calibration().valid(record_.max_on_ms);
-    root["manual_override_until"]=manual_override_.until(); root["firmware_version"]="1.1.4"; root["uptime_ms"]=now;
+    root["manual_override_until"]=manual_override_.until(); root["firmware_version"]="1.1.5"; root["uptime_ms"]=now;
     root["boot_healthy"]=boot_confirmed_;root["storage_verified"]=storage_verified_;root["provisioning_active"]=provisioning_.active();
     root["firmware_elf_sha256"]=firmware_elf_sha256_;
     root["guard_loop_max_gap_ms"]=guard_loop_max_gap_ms_;
@@ -464,7 +464,7 @@ void RollerGuard::handleRequest(AsyncWebServerRequest *request) {
   }
   if(request->method()==HTTP_GET&&path=="/taron/state") {
     std::string state; { std::lock_guard<std::mutex> lock(mutex_); state=snapshot_; }
-    auto *r=request->beginResponse(200,"application/json",state); r->addHeader("Cache-Control","no-store"); request->send(r); return;
+    auto *r=request->beginResponse(200,"application/json",state); r->addHeader("Cache-Control","no-store"); r->addHeader("Connection","close"); request->send(r); return;
   }
   if(request->method()!=HTTP_POST||path!="/taron/action") { send_json(request,"405 Method Not Allowed","{\"error\":\"method_not_allowed\"}"); return; }
   const auto origin=request->get_header("Origin"), host=request->get_header("Host"), csrf=request->get_header("X-TarON-CSRF");
