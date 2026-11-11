@@ -1,6 +1,7 @@
 """Verify the real board through its guarded LAN API without fabricating facts."""
 import argparse
 from datetime import datetime,timezone
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -73,9 +74,11 @@ assert request('/taron/action')[0]==405
 assert request('/taron/action',payload={'type':'stop'})[0]==403
 checks['method_and_csrf_gates']=True
 status,html=request('/')
-# C++ translation phase normalizes CRLF even inside a raw string literal.
-# Compare the actual compiled UTF-8 document, independent of Windows checkout EOL.
-expected_ui=hashlib.sha256((root/'firmware/local-ui/index.html').read_bytes().replace(b'\r\n',b'\n')).hexdigest()
+# The local firmware serves the exact source bytes compressed; compare after
+# decompression without normalizing newlines (gzip preserves them verbatim).
+if html.startswith(b'\x1f\x8b'):
+    html=gzip.decompress(html)
+expected_ui=hashlib.sha256((root/'firmware/local-ui/index.html').read_bytes()).hexdigest()
 assert status==200 and hashlib.sha256(html).hexdigest()==expected_ui,f'Local UI mismatch: HTTP {status}, {len(html)} bytes'
 checks['self_contained_local_ui']=True
 assert b'cache-local' in html and b'schedule_cache_local' in html

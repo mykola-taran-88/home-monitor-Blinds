@@ -1,0 +1,42 @@
+{
+  "checked_at": "2026-11-11T21:37:11.232279+00:00",
+  "host": "192.168.0.101",
+  "read_retries": 0,
+  "conditions": "read-only LAN checks",
+  "checks": {
+    "full_elf_identity": true,
+    "storage_clock_and_boot_health": true,
+    "digest_required": true,
+    "http_ota_stock_cover_and_url_wifi_blocked": true,
+    "method_and_csrf_gates": true,
+    "self_contained_local_ui": true,
+    "autonomous_schedule_cache_settings_present": true
+  },
+  "state": {
+    "device_id": "blind-01",
+    "boot_id": "8931672d-cb08-43f0-805b-5967702f91b3",
+    "firmware_version": "1.1.4",
+    "firmware_elf_sha256": "17b0fabd18aeb35dd30bd0bdc35a525dc6bb82215b838c47b4be539bf08b47f2",
+    "uptime_ms": 175159,
+    "state": "idle",
+    "moving": false,
+    "position_pct": null,
+    "position_quality": "unknown",
+    "calibration_valid": false,
+    "config_revision": 1,
+    "boot_healthy": true,
+    "storage_verified": true,
+    "clock_valid": true,
+    "provisioning_active": false,
+    "guard_loop_max_gap_ms": 2324,
+    "guard_loop_max_gap_at_ms": 8843,
+    "guard_loop_max_work_ms": 39,
+    "guard_loop_slowest_work": "state_publish",
+    "output_guard_started": true,
+    "output_guard_samples": 34996,
+    "output_guard_max_gap_ms": 100,
+    "output_guard_max_work_us": 3,
+    "output_guard_heartbeat_limit_ms": 30,
+    "output_guard_dispatch": "iram_isr"
+  }
+}

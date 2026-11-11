@@ -320,7 +320,7 @@ void RollerGuard::publish_guard_state_() {
     if(controller_.target_known())root["target_position_pct"]=controller_.target();else root["target_position_pct"]=nullptr;
     root["fault"]=result_name(controller_.fault()); root["last_result"]=result_name(controller_.last_result());
     root["config_revision"]=record_.revision; root["calibration_valid"]=controller_.calibration().valid(record_.max_on_ms);
-    root["manual_override_until"]=manual_override_.until(); root["firmware_version"]="1.1.3"; root["uptime_ms"]=now;
+    root["manual_override_until"]=manual_override_.until(); root["firmware_version"]="1.1.4"; root["uptime_ms"]=now;
     root["boot_healthy"]=boot_confirmed_;root["storage_verified"]=storage_verified_;root["provisioning_active"]=provisioning_.active();
     root["firmware_elf_sha256"]=firmware_elf_sha256_;
     root["guard_loop_max_gap_ms"]=guard_loop_max_gap_ms_;
@@ -458,7 +458,8 @@ void RollerGuard::handleRequest(AsyncWebServerRequest *request) {
   if(path.starts_with("/cover/")) {send_json(request,"403 Forbidden","{\"error\":\"use_guarded_api\"}");return;}
   if(path=="/wifisave") {send_json(request,"403 Forbidden","{\"error\":\"use_guarded_wifi_config\"}");return;}
   if(request->method()==HTTP_GET&&(path=="/"||path=="/taron")) {
-    auto *r=request->beginResponse(200,"text/html; charset=utf-8",reinterpret_cast<const uint8_t*>(LOCAL_UI),sizeof(LOCAL_UI)-1);
+    auto *r=request->beginResponse(200,"text/html; charset=utf-8",LOCAL_UI_GZIP,sizeof(LOCAL_UI_GZIP));
+    r->addHeader("Content-Encoding","gzip"); r->addHeader("Connection","close");
     r->addHeader("Cache-Control","no-store"); r->addHeader("X-Frame-Options","DENY"); request->send(r); return;
   }
   if(request->method()==HTTP_GET&&path=="/taron/state") {
